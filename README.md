@@ -4,13 +4,14 @@
 
 ## 当前结果
 
-当前最新阶段为 **E0 零样本双塔检索基线已完成**。测试集实测 R@1：
+当前最新阶段为 **E1 文本侧 LoRA 已完成**。测试集实测 R@1：
 
-- 文搜图：62.38%
-- 图搜文：74.00%
+- 文搜图：69.54%（E0 为 62.38%）
+- 图搜文：86.00%（E0 为 74.00%）
 
 详细指标、耗时和官方脚本交叉验证见 [docs/E0_BASELINE.md](docs/E0_BASELINE.md)。
 与正确的 ViT-B/16 官方参考相比，R@1 仅相差 0.32 和 0.60 个百分点。
+E1 训练与显存结果见 [docs/E1_TEXT_LORA.md](docs/E1_TEXT_LORA.md)。
 
 本目录是已完成基线归档的可写交付副本，包含项目环境、Flickr30K-CN、Chinese-CLIP 官方代码与 ViT-B/16 权重。环境与 GPU 推理冒烟测试均已通过。
 
@@ -47,6 +48,10 @@
 运行 E0 基线：
 
     .\.venv\Scripts\python.exe scripts\run_e0.py --split test --batch-size 32 --device cuda --force
+
+E1 适配器位于：
+
+    artifacts/adapters/e1_text_lora/final.pt
 
 ## 数据
 

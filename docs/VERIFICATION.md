@@ -47,7 +47,7 @@ Date: 2026-12-01, Asia/Shanghai
 
 ## Test suite
 
-All 7 tests passed after adding E0 metric tests:
+All 8 tests passed after adding E0/E1 metric tests:
 - Environment versions, project prefix, and CUDA visibility
 - LMDB open and record checks for all splits
 - Local checkpoint loading and GPU inference
@@ -55,6 +55,7 @@ All 7 tests passed after adding E0 metric tests:
 - Gradio Blocks construction was also checked manually
 - E0 perfect-rank metric test
 - E0 multiple-positive-caption MRR test
+- E1 multi-positive contrastive loss test
 
 The full unittest output is in logs/smoke-tests.txt and ignored by Git.
 
@@ -73,7 +74,26 @@ The full unittest output is in logs/smoke-tests.txt and ignored by Git.
 
 Detailed methodology and discrepancy analysis are in docs/E0_BASELINE.md.
 
+## E1 text-side LoRA
+
+- Training split: 29,783 images and 148,915 image-text pairs
+- Image cache: 326.496 seconds, 1,348.4 MiB peak allocated
+- Training: 2,327 steps, 336.735 seconds, 6.91 step/s
+- Trainable LoRA parameters: 294,912 (0.2892% of the text tower)
+- Training peak allocated: 2,250.8 MiB; reserved: 2,280.0 MiB
+- Adapter size: 1,196,117 bytes
+- Checkpoint selection: validation only; final checkpoint selected
+- Test text-to-image R@1: 62.38 -> 69.54 (+7.16 pp)
+- Test image-to-text R@1: 74.00 -> 86.00 (+12.00 pp)
+- Test text-to-image R@10: 92.66 -> 95.44
+- Test image-to-text R@10: 97.00 -> 99.10
+
+Detailed configuration and metrics are in docs/E1_TEXT_LORA.md and
+docs/results/E1_summary.json.
+
 ## Git
 
 - Branch: main
 - Initial baseline commit: 0afc9ef Initial CN-CLIP-Fusion baseline archive
+- E0 baseline commit: fbcd7af Add reproducible E0 retrieval baseline
+- E0 reference correction: 2de6cdb Correct E0 reference model comparison
