@@ -1,327 +1,262 @@
 # CN-CLIP-Fusion 项目交接状态
 
-## 基本信息
+## 文档用途
 
-| 项目 | 内容 |
+本文件是项目当前状态的唯一入口。它回答：
+
+- 项目现在在哪里；
+- 哪些阶段已完成；
+- 当前主模型是什么；
+- 结果如何复现；
+- 哪些限制不能忽略；
+- 下一位开发者或 AI 应从哪一步继续。
+
+完整时间线见 [`docs/PROJECT_TIMELINE.md`](docs/PROJECT_TIMELINE.md)，实验与代码入口
+索引见 [`docs/EXPERIMENT_INDEX.md`](docs/EXPERIMENT_INDEX.md)。
+
+## 一分钟交接
+
+| 项目 | 当前状态 |
 |---|---|
-| 项目简称 | CN-CLIP-Fusion |
-| 方案版本 | V2.0 |
-| 最后更新 | 2026-12-01，Asia/Shanghai |
-| 当前阶段 | E3 listwise softmax 重排已完成；验证与测试均有稳定增益 |
-| 交付目录 | D:/codex file/2026-12-01/new-chat-3/outputs/CN-CLIP-Fusion |
-| 原始课程目录 | D:/harness workspace/01_Coursework/Multimodal_Information_Processing/CN-CLIP-Fusion |
-| 下一步 | E4 在 listwise 基础上加入排名偏置硬负样例 |
+| 当前权威目录 | `D:/codex file/2026-12-01/new-chat-3/outputs/CN-CLIP-Fusion` |
+| Git 分支 | `main` |
+| 当前阶段 | E0/E1/E2/E3 完成；E3 已完成 3 个随机种子复现 |
+| 下一阶段 | E4：在 E3 listwise softmax 上加入排名偏置硬负样例 |
+| GPU | NVIDIA GeForce RTX 4060 Laptop，8 GB |
+| 当前测试主结果 | E3 三种子 T2I R@1 = 72.0533；I2T R@1 = 87.4667 |
+| 当前主重排器 | `artifacts/rerankers/e3_listwise/final.pt`（seed 42） |
+| 测试通过数 | 12 |
+| 工作区状态 | 以最终 Git 提交后的 `git status` 为准 |
 
-## 已完成
-
-- [x] 建立可写交付项目和交接文档。
-- [x] 归档 Flickr30K-CN 原始包与解压数据。
-- [x] 将现有 GPU venv 复制为项目 .venv。
-- [x] 归档 Chinese-CLIP 官方代码和 ViT-B/16 权重。
-- [x] 安装 LMDB、PEFT、jieba、Gradio 及其兼容依赖。
-- [x] 执行环境、LMDB、模型、PEFT 和 Gradio 冒烟测试。
-- [x] 添加资产清单、依赖锁定和复现脚本。
-- [x] 初始化 Git 并建立首次提交：0afc9ef（Initial CN-CLIP-Fusion baseline archive）。
-
-## 项目位置记录
-
-本项目从原课程目录迁移为独立交付副本，后续所有开发和实验均以交付目录为准：
+## 项目位置迁移
 
 | 用途 | 路径 | 状态 |
 |---|---|---|
 | 当前权威项目 | `D:/codex file/2026-12-01/new-chat-3/outputs/CN-CLIP-Fusion` | 可读写、可运行、Git 已初始化 |
-| 原始课程目录 | `D:/harness workspace/01_Coursework/Multimodal_Information_Processing/CN-CLIP-Fusion` | 保留但受 ACL 限制，不再作为当前工作目录 |
-
-位置变化原因：原目录缺少当前沙箱账户修改 ACL 所需的 `WRITE_DAC`。文档、脚本和
-恢复说明中不得继续把原课程目录当作有效执行位置。
-
-## E0 已完成
-
-- [x] 核对官方 Chinese-CLIP 特征提取和 R@K 评测口径。
-- [x] 提取测试集图像与文本特征。
-- [x] 计算文搜图和图搜文的 R@1/5/10、MRR。
-- [x] 记录 GPU、耗时、峰值显存和模型/数据路径。
-- [x] 用官方原脚本独立复跑并交叉核对指标。
-- [x] 写入 `docs/E0_BASELINE.md` 和结构化指标文件。
-- [x] 保存后续重排可复用的 Top-50 候选缓存。
-
-### E0 测试集结果
-
-| 方向 | R@1 | R@5 | R@10 | MRR |
-|---|---:|---:|---:|---:|
-| 文搜图 | 62.38 | 86.60 | 92.66 | 73.13 |
-| 图搜文 | 74.00 | 93.30 | 97.00 | 82.16 |
-
-- 数据规模：1,000 张图片，5,000 条文本，平均每图 5 条描述。
-- 完整特征提取与评测墙钟时间：31.658 秒。
-- 文本推理：14.565 秒；图像推理：13.950 秒；评测：0.252 秒。
-- 峰值显存：已分配 1,034.1 MiB；保留 1,320.0 MiB。
-- 指标文件：`docs/results/E0_test_metrics.json`。
-- 官方脚本指标文件：`docs/results/E0_official_t2i.json`、`docs/results/E0_official_i2t.json`。
-- E0 Git 提交：`fbcd7af`（Add reproducible E0 retrieval baseline）。
-- 特征缓存：`experiments/E0/test_features.npz`。
-- Top-50 缓存：`experiments/E0/test_top50.npz`。
-
-差距检查结论：先前引用的 71.2/81.6 实际是 **ViT-H/14** 的参考值，不是本项目的
-**ViT-B/16** 参考值。正确的 ViT-B/16 官方参考为文搜图
-62.7/86.9/92.8、图搜文 74.6/93.5/97.1。本地对应值只低
-0.32/0.30/0.14 和 0.60/0.20/0.10 个百分点，属于很小的运行级差异。
-官方原脚本与项目实现结果完全一致，因此不存在评测脚本或样本配对错误。
-详细对比见 `docs/results/E0_reference_comparison.json`。
-
-## E1 已完成
-
-- [x] 图像塔冻结并离线缓存 train/valid 图像特征。
-- [x] 文本 BERT 的 `query` 和 `value` 投影加入 LoRA。
-- [x] 完成 100 步小规模 GPU 训练验证。
-- [x] 完成 train split 一轮完整训练。
-- [x] 仅用 valid 比较 500/1000/1500/2000/最终五个检查点。
-- [x] 按预定双向 R@1/5/10 宏平均规则选择最终检查点。
-- [x] 完成 valid/test 最终评测并记录相对 E0 增益。
-
-### E1 配置与资源
-
-| 项目 | 实测值 |
-|---|---:|
-| 训练 pair 数 | 148,915 |
-| 训练步数 | 2,327 步（1 epoch） |
-| batch / 梯度累积 | 64 / 1 |
-| 学习率 / warmup | 1e-4 / 100 步 |
-| LoRA rank / alpha / dropout | 8 / 16 / 0.05 |
-| 可训练参数 | 294,912 |
-| 文本塔参数占比 | 0.2892% |
-| 训练耗时 | 336.735 秒 |
-| 训练峰值已分配显存 | 2,250.8 MiB |
-| 训练峰值保留显存 | 2,280.0 MiB |
-| 适配器大小 | 1,196,117 bytes |
-| 适配器位置 | artifacts/adapters/e1_text_lora/final.pt |
-| E1 Git 提交 | b8c572f（Implement and evaluate E1 text LoRA） |
-
-训练集图像特征缓存耗时 326.496 秒，峰值显存 1,348.4 MiB；valid 缓存耗时
-13.391 秒。8 GB GPU 目标满足，且约有一倍以上显存余量。
-
-### E1 验证集结果
-
-| 模型 | 文搜图 R@1 | 文搜图 R@5 | 文搜图 R@10 | 图搜文 R@1 | 图搜文 R@5 | 图搜文 R@10 |
-|---|---:|---:|---:|---:|---:|---:|
-| E0 | 54.46 | 80.80 | 87.68 | 68.80 | 90.60 | 94.60 |
-| E1 | 62.74 | 86.72 | 92.30 | 82.30 | 96.00 | 98.10 |
-| 增益 | +8.28 | +5.92 | +4.62 | +13.50 | +5.40 | +3.50 |
-
-### E1 测试集结果
-
-| 模型 | 文搜图 R@1 | 文搜图 R@5 | 文搜图 R@10 | 图搜文 R@1 | 图搜文 R@5 | 图搜文 R@10 |
-|---|---:|---:|---:|---:|---:|---:|
-| E0 | 62.38 | 86.60 | 92.66 | 74.00 | 93.30 | 97.00 |
-| E1 | 69.54 | 91.48 | 95.44 | 86.00 | 97.60 | 99.10 |
-| 增益 | +7.16 | +4.88 | +2.78 | +12.00 | +4.30 | +2.10 |
-
-结构化结果：
-
-- `docs/results/E1_summary.json`
-- `docs/results/E1_selection.json`
-- `docs/results/E0_valid_metrics.json`
-- `docs/results/E1_valid_metrics.json`
-- `docs/results/E1_test_metrics.json`
-- 版本化适配器：`artifacts/adapters/e1_text_lora/final.pt`
-
-## E2 已完成
-
-- [x] 缓存 E1 适配后的 train/valid/test 文本特征。
-- [x] 构造 train/valid/test 双向 Top-50 候选。
-- [x] 实现共享的双向门控 MLP 与成对 BCE。
-- [x] 排除同图全部正描述后采样 10 个普通负例。
-- [x] 仅使用 valid 选择检查点。
-- [x] 使用选中的第 15,000 步检查点完成 test 评测。
-
-### E2 候选召回
-
-| split | 文搜图 Top-50 Recall | 图搜文 Top-50 Recall |
-|---|---:|---:|
-| train | 不训练文搜图候选 | 91.6832 |
-| valid | 98.10 | 99.80 |
-| test | 99.08 | 99.90 |
-
-### E2 验证集结果
-
-| 模型 | 文搜图 R@1 | 文搜图 R@5 | 文搜图 R@10 | 图搜文 R@1 | 图搜文 R@5 | 图搜文 R@10 |
-|---|---:|---:|---:|---:|---:|---:|
-| E1 | 62.74 | 86.72 | 92.30 | 82.30 | 96.00 | 98.10 |
-| E2 | 63.02 | 86.22 | 91.68 | 83.80 | 96.60 | 98.40 |
-| 增益 | +0.28 | -0.50 | -0.62 | +1.50 | +0.60 | +0.30 |
-
-### E2 测试集结果
-
-| 模型 | 文搜图 R@1 | 文搜图 R@5 | 文搜图 R@10 | 图搜文 R@1 | 图搜文 R@5 | 图搜文 R@10 |
-|---|---:|---:|---:|---:|---:|---:|
-| E1 | 69.54 | 91.48 | 95.44 | 86.00 | 97.60 | 99.10 |
-| E2 | 69.28 | 90.30 | 94.46 | 85.90 | 97.70 | 98.80 |
-| 增益 | -0.26 | -1.18 | -0.98 | -0.10 | +0.10 | -0.30 |
-
-E2 训练 23,300 步，耗时 336.479 秒；重排器有 2,098,689 个参数，
-峰值显存 88.4 MiB。Top-50 候选上限很高，但直接使用 BCE 分数替换双塔
-排序后在测试集宏平均召回下降约 0.45 个百分点。因此 E2 的核心结论是：
-普通成对 BCE 重排并非稳定增益，E3 应测试 listwise 排序损失，E5 需要
-通过残差融合保留双塔先验。
-
-- `docs/results/E2_summary.json`
-- `docs/results/E2_selection.json`
-- `docs/results/E2_valid_metrics.json`
-- `docs/results/E2_test_metrics.json`
-- `artifacts/rerankers/e2_bce/final.pt`
-- E2 Git 提交：`64124b1`（Implement and evaluate E2 BCE reranker）
-
-## E3 已完成
-
-- [x] 补齐训练集文搜图方向 Top-50 候选。
-- [x] 实现双向完整候选列表的 listwise softmax 损失。
-- [x] 支持同图多正描述联合进入分子。
-- [x] 在 valid 比较 `tau=0.07` 与 `tau=0.10`。
-- [x] 将选中温度延长训练到 20 epoch。
-- [x] 仅依据 valid 选择最终检查点并完成 test 评测。
-
-### E3 候选覆盖
-
-| split | 文搜图 Top-50 | 图搜文 Top-50 |
-|---|---:|---:|
-| train | 77.4307 | 91.6832 |
-| valid | 98.10 | 99.80 |
-| test | 99.08 | 99.90 |
-
-训练只使用至少包含一个正例的候选组：文搜图 115,306 组、图搜文 27,306 组。
-
-### E3 配置与资源
-
-| 项目 | 实测值 |
-|---|---:|
-| 选中温度 | 0.10 |
-| 训练步数 | 2,800 |
-| batch groups | 1,024 |
-| epoch | 20 |
-| 可训练参数 | 2,098,689 |
-| 训练耗时 | 494.427 秒 |
-| 峰值已分配显存 | 1,059.5 MiB |
-| 峰值保留显存 | 1,148.0 MiB |
-| 选中检查点 | experiments/E3/tau_010_long/checkpoints/final.pt |
-| 版本化重排器 | artifacts/rerankers/e3_listwise/final.pt |
-
-### E3 验证集结果
-
-| 模型 | 文搜图 R@1 | 文搜图 R@5 | 文搜图 R@10 | 图搜文 R@1 | 图搜文 R@5 | 图搜文 R@10 |
-|---|---:|---:|---:|---:|---:|---:|
-| E1 | 62.74 | 86.72 | 92.30 | 82.30 | 96.00 | 98.10 |
-| E2 | 63.02 | 86.22 | 91.68 | 83.80 | 96.60 | 98.40 |
-| E3 | 65.50 | 87.52 | 93.24 | 84.90 | 97.00 | 98.60 |
-
-### E3 测试集结果
-
-| 模型 | 文搜图 R@1 | 文搜图 R@5 | 文搜图 R@10 | 图搜文 R@1 | 图搜文 R@5 | 图搜文 R@10 |
-|---|---:|---:|---:|---:|---:|---:|
-| E1 | 69.54 | 91.48 | 95.44 | 86.00 | 97.60 | 99.10 |
-| E2 | 69.28 | 90.30 | 94.46 | 85.90 | 97.70 | 98.80 |
-| E3 | 72.16 | 91.56 | 95.62 | 87.30 | 97.80 | 99.10 |
-
-相对 E1，E3 的文搜图 R@1 提升 2.62 个百分点，图搜文 R@1 提升 1.30 个百分点；
-相对 E2 分别提升 2.88 和 1.40 个百分点。listwise 优化明显优于普通 BCE 直接替换。
-
-- `docs/results/E3_summary.json`
-- `docs/results/E3_selection.json`
-- `docs/results/E3_valid_metrics.json`
-- `docs/results/E3_test_metrics.json`
-- `artifacts/rerankers/e3_listwise/final.pt`
-- E3 Git 提交：`6e1857a`（Implement and evaluate E3 listwise reranker）
-
-## 数据校验
-
-- 原始包大小：2,506,410,265 bytes（约 2.334 GiB）
-- SHA-256：9980372e81437eaed30dd7145c886fe3a50e537345d4ca44cebf8ab9febb1ee0
-- 解压文件：18 个
-- 解压后大小：3,425,260,930 bytes（约 3.19 GiB）
-- 数据目录：datasets/Flickr30k-CN
-
-LMDB 记录数：
-
-| split | images | pairs |
-|---|---:|---:|
-| train | 29,783 | 148,915 |
-| valid | 1,000 | 5,000 |
-| test | 1,000 | 5,000 |
-
-## 资产校验
-
-- 官方代码包
-  - 文件：code/vendor/Chinese-CLIP-master.zip
-  - SHA-256：bbb9a2d84248b6a30b6119fcaabf71926bb233a967c332fa126b507aced549c8
-- ViT-B/16 权重
-  - 文件：pretrained_weights/chinese-clip-vit-b16/clip_cn_vit-b-16.pt
-  - 大小：753,196,934 bytes
-  - SHA-256：5997ef32c50de18f3ac06eb5d746c324a639053c3bed8f2986f97ebb22b2ecde
-
-## 环境
-
-- 项目 Python：.venv/Scripts/python.exe
-- Python：3.9.25
-- PyTorch：1.12.1+cu113
-- torchvision：0.13.1+cu113
-- Transformers：4.30.2
-- timm：1.0.27
-- lmdb：1.3.0
-- PEFT：0.4.0
-- jieba：0.42.1
-- Gradio：4.44.1
-- CUDA：可用
-- GPU：NVIDIA GeForce RTX 4060 Laptop GPU
-- sys.prefix：已确认指向项目 .venv
-
-## 验证结果
-
-完整冒烟测试 12 项全部通过：
-
-- 环境版本、项目前缀和 CUDA
-- train/valid/test LMDB 打开与首条记录
-- 本地权重加载和 GPU 推理
-- PEFT LoRA 前向与反向传播
-- Gradio Blocks 构建另行验证通过
-- E0 正样本排序与多正例 MRR 单元测试
-- E1 多正例对比损失单元测试
-- E2 配对特征、门控网络与候选重排单元测试
-- E3 listwise 正例偏好与多正例测试
-
-模型样例输出：
-
-- 杰尼龟：0.001251
-- 妙蛙种子：0.054901
-- 小火龙：0.000691
-- 皮卡丘：0.943359
-- 峰值显存：380.7 MiB
-
-验证日志：logs/smoke-tests.txt
-结构化结果：outputs/model_smoke.json
-完整资产清单：docs/asset-manifest.json
-
-## 已知风险
-
-- PEFT 0.4.0 的包元数据声明 torch>=1.13.0，但本项目保留已验证的 torch 1.12.1+cu113，因此 pip check 会报告该元数据差异。E1 已完成 100 步试点和 2,327 步完整训练，LoRA 前向、反向、保存、加载和评估均通过。
-- 原 .venv 的 Python 3.9.13 基础运行时无法加载 SSL。项目复制环境改用同 minor ABI 的 Python 3.9.25 加载器，已在 .venv/pyvenv.cfg 中记录，原配置保存为 .venv/pyvenv.cfg.before-dl。
-- 原课程目录 ACL 所有者是 CodexSandboxOnline，当前沙箱账户没有 WRITE_DAC，导致授权刷新失败。交付镜像绕开了该阻塞，并包含迁移命令。
-- Gradio 有一个 python-multipart 导入路径的 PendingDeprecationWarning，不影响当前导入和 Blocks 创建。
-
-## 复现入口
-
-    .\.venv\Scripts\python.exe scripts\check_assets.py
-    .\.venv\Scripts\python.exe scripts\run_smoke_tests.py
-    powershell -ExecutionPolicy Bypass -File scripts\bootstrap.ps1
-
-## 同步回原始课程目录
-
-在具备原目录 WRITE_DAC 或写权限的终端中执行：
-
-    robocopy "D:/codex file/2026-12-01/new-chat-3/outputs/CN-CLIP-Fusion" "D:/harness workspace/01_Coursework/Multimodal_Information_Processing/CN-CLIP-Fusion" /E /COPY:DAT /R:1 /W:1
-
-不要用 /MIR；当前交付镜像是权威副本，迁移后用 Git 与资产清单再次核对。
-
-## 交接结论
-
-基线、E0、E1、E2 与 E3 阶段已完成。E3 的 listwise softmax 在 valid 和 test
-上均超过 E1/E2，证明完整候选列表竞争比普通 BCE 直接替换更有效。后续进入
-E4 排名偏置硬负样例，并继续在每个实验阶段更新 Git、指标和资源记录。
+| 原始课程目录 | `D:/harness workspace/01_Coursework/Multimodal_Information_Processing/CN-CLIP-Fusion` | 保留；ACL 限制，不再作为执行位置 |
+
+迁移原因：原目录所有者是 `CodexSandboxOnline`，当前沙箱账户无法修改其 ACL
+（缺少 `WRITE_DAC`）。所有后续命令、文档、结果和 Git 操作必须以当前权威目录为准。
+
+## 实验总览
+
+| ID | 方法 | 状态 | 测试文搜图 R@1 | 测试图搜文 R@1 | 结论 |
+|---|---|---:|---:|---:|---|
+| E0 | Chinese-CLIP ViT-B/16 零样本双塔 | 完成 | 62.38 | 74.00 | 正确参考为 62.7/74.6；本地为近似复现 |
+| E1 | 文本侧 LoRA | 完成 | 69.54 | 86.00 | 双向均显著优于 E0 |
+| E2 | Top-50 门控 MLP + BCE | 完成，负结果 | 69.28 | 85.90 | 直接替换双塔分数不稳定 |
+| E3 | Top-50 listwise softmax | 完成 | 72.16 | 87.30 | seed-42 主结果；多种子均值见下 |
+
+E3 三种子测试均值：
+
+| 指标 | E1 基线 | E3 均值 ± 标准差 | E3 95% t 区间 |
+|---|---:|---:|---:|
+| 文搜图 R@1 | 69.58 | 72.0533 ± 0.2759 | [71.3679, 72.7388] |
+| 图搜文 R@1 | 86.00 | 87.4667 ± 0.2887 | [86.7496, 88.1838] |
+| 双向宏平均召回 | 89.86 | 90.5222 ± 0.2358 | [89.9366, 91.1079] |
+
+两个方向的 R@1 与 MRR 区间均排除零。图搜文 R@5/R@10 的提升跨种子不稳定，
+不能在报告中宣称所有 R@K 指标均有稳健提升。
+
+## 数据状态
+
+Flickr30K-CN 位于 `datasets/Flickr30k-CN`：
+
+| 项目 | 值 |
+|---|---|
+| 原始压缩包 | `downloads/Flickr30k-CN.zip` |
+| 原始包大小 | 2,506,410,265 bytes |
+| 原始包 SHA-256 | `9980372e81437eaed30dd7145c886fe3a50e537345d4ca44cebf8ab9febb1ee0` |
+| 解压文件数 | 18 |
+| 解压后大小 | 3,425,260,930 bytes |
+| train | 29,783 images / 148,915 pairs |
+| valid | 1,000 images / 5,000 pairs |
+| test | 1,000 images / 5,000 pairs |
+
+数据来源与校验细节见 [`docs/asset-manifest.json`](docs/asset-manifest.json) 和
+[`datasets/Flickr30k-CN/README.md`](datasets/Flickr30k-CN/README.md)。
+
+## 环境状态
+
+| 组件 | 版本/状态 |
+|---|---|
+| 项目 Python | `.venv/Scripts/python.exe` |
+| Python | 3.9.25 |
+| PyTorch | 1.12.1+cu113 |
+| torchvision | 0.13.1+cu113 |
+| Transformers | 4.30.2 |
+| timm | 1.0.27 |
+| lmdb | 1.3.0 |
+| PEFT | 0.4.0 |
+| jieba | 0.42.1 |
+| Gradio | 4.44.1 |
+| CUDA | 可用 |
+| GPU | NVIDIA GeForce RTX 4060 Laptop GPU |
+
+注意：原复制环境的 Python 3.9.13 无法加载 SSL；项目改为同 minor ABI 的
+Python 3.9.25 加载器。原始 `pyvenv.cfg` 保存为 `.venv/pyvenv.cfg.before-dl`。
+
+PEFT 0.4.0 的元数据要求 torch>=1.13，但 E1-E3 已在 torch 1.12.1 上完成
+训练、保存、加载与评测。该元数据差异仍存在，报告复现时应保留同一环境。
+
+## E0 交接
+
+- 目的：零样本双塔基线与正确参考核对。
+- 数据：1,000 images / 5,000 texts。
+- 测试指标：T2I `62.38/86.60/92.66`，I2T `74.00/93.30/97.00`。
+- MRR：T2I `73.1313`，I2T `82.1620`。
+- 耗时：31.658 秒；峰值已分配显存 1,034.1 MiB。
+- 官方原脚本复跑得到完全相同的 R@K。
+- 先前误用的 `71.2/81.6` 是 ViT-H/14；正确的 ViT-B/16 是
+  `62.7/86.9/92.8` 和 `74.6/93.5/97.1`。
+- 详细报告：[`docs/E0_BASELINE.md`](docs/E0_BASELINE.md)
+- 指标：[`docs/results/E0_test_metrics.json`](docs/results/E0_test_metrics.json)
+- 参考修正：[`docs/results/E0_reference_comparison.json`](docs/results/E0_reference_comparison.json)
+
+## E1 交接
+
+- 图像塔冻结，train/valid 图像特征离线缓存。
+- 文本 BERT 的 `query/value` 加 LoRA：rank 8、alpha 16、dropout 0.05。
+- 训练 148,915 pairs，2,327 steps，1 epoch。
+- 可训练参数 294,912；训练耗时 336.735 秒。
+- 训练峰值显存：2,250.8 MiB allocated / 2,280.0 MiB reserved。
+- 最终检查点由 valid 选择。
+- 测试指标：T2I `69.54/91.48/95.44`，I2T `86.00/97.60/99.10`。
+- 测试 R@1 增益：T2I `+7.16pp`，I2T `+12.00pp`。
+- 适配器：[`artifacts/adapters/e1_text_lora/final.pt`](artifacts/adapters/e1_text_lora/final.pt)
+- 详细报告：[`docs/E1_TEXT_LORA.md`](docs/E1_TEXT_LORA.md)
+- 汇总：[`docs/results/E1_summary.json`](docs/results/E1_summary.json)
+
+## E2 交接
+
+- 方法：Top-50 候选，2,048 维成对特征，门控 MLP，pointwise BCE。
+- 同图全部文本从负样本中排除；每个正例采样 10 个普通负例。
+- 重排器参数 2,098,689；训练 23,300 steps；耗时 336.479 秒。
+- 训练峰值显存 88.4 MiB。
+- valid Top-50 Recall：T2I 98.10%，I2T 99.80%。
+- test Top-50 Recall：T2I 99.08%，I2T 99.90%。
+- 测试结果：T2I `69.28/90.30/94.46`，I2T `85.90/97.70/98.80`。
+- 结论：普通 BCE 分数直接替换双塔排序，未在测试集形成稳定提升。
+- 重排器：[`artifacts/rerankers/e2_bce/final.pt`](artifacts/rerankers/e2_bce/final.pt)
+- 详细报告：[`docs/E2_BCE_RERANKER.md`](docs/E2_BCE_RERANKER.md)
+- 汇总：[`docs/results/E2_summary.json`](docs/results/E2_summary.json)
+
+## E3 交接
+
+- 方法：完整 Top-50 列表的 listwise softmax；同图多正例共存。
+- 训练同时包含显式双向候选组，而不是只交换成对特征。
+- 温度选择：`tau=0.07` 与 `0.10`；短训练选择 `0.10`。
+- 选中模型：`tau=0.10`，20 epochs，2,800 steps，batch 1,024 groups。
+- 重排器参数 2,098,689；训练耗时 494.427 秒。
+- 训练峰值显存：1,059.5 MiB allocated / 1,148.0 MiB reserved。
+- seed-42 测试结果：T2I `72.16/91.56/95.62`，I2T `87.30/97.80/99.10`。
+- seed-42 相对 E1：T2I R@1 `+2.62pp`，I2T R@1 `+1.30pp`。
+- 主重排器：[`artifacts/rerankers/e3_listwise/final.pt`](artifacts/rerankers/e3_listwise/final.pt)
+- seed-43：[`artifacts/rerankers/e3_listwise/seed_43.pt`](artifacts/rerankers/e3_listwise/seed_43.pt)
+- seed-44：[`artifacts/rerankers/e3_listwise/seed_44.pt`](artifacts/rerankers/e3_listwise/seed_44.pt)
+- 详细报告：[`docs/E3_LISTWISE.md`](docs/E3_LISTWISE.md)
+- 多种子报告：[`docs/E3_REPLICATION.md`](docs/E3_REPLICATION.md)
+- 汇总：[`docs/results/E3_summary.json`](docs/results/E3_summary.json)
+- 多种子汇总：[`docs/results/E3_multiseed_summary.json`](docs/results/E3_multiseed_summary.json)
+
+## 关键资产哈希
+
+| 资产 | SHA-256 |
+|---|---|
+| Flickr30K-CN.zip | `9980372e81437eaed30dd7145c886fe3a50e537345d4ca44cebf8ab9febb1ee0` |
+| Chinese-CLIP code zip | `bbb9a2d84248b6a30b6119fcaabf71926bb233a967c332fa126b507aced549c8` |
+| ViT-B/16 weight | `5997ef32c50de18f3ac06eb5d746c324a639053c3bed8f2986f97ebb22b2ecde` |
+| E1 text LoRA | `68ff147f4222e8342a00c04e918bf4e61c277a0e973a8e8ba73d5f43b7cefb58` |
+| E2 BCE reranker | `ad843ea21a9c812c57c1b326d0d50217f679220464df40e1e7a30cc0c0e4331c` |
+| E3 listwise seed 42 | `886d4dba9c4447fec646f34513d185dee4dd6f1d3b6f19ecaee4d4d976432855` |
+| E3 listwise seed 43 | `2a2c56ab603e0bafcead4ae622a6e602ae998a94df1d2350f17d066bd5815c` |
+| E3 listwise seed 44 | `883d29672ae21e276bbbbf6d87114aae5cf3ac5ce780cdf4dc99475818e13467` |
+
+## 复现顺序
+
+```powershell
+cd "D:\codex file\2026-12-01\new-chat-3\outputs\CN-CLIP-Fusion"
+.\.venv\Scripts\python.exe scripts\check_assets.py
+.\.venv\Scripts\python.exe scripts\run_smoke_tests.py
+
+# E0
+.\.venv\Scripts\python.exe scripts\run_e0.py --split test --batch-size 32 --device cuda
+
+# E1
+.\.venv\Scripts\python.exe scripts\prepare_e1.py --splits train,valid --batch-size 64
+.\.venv\Scripts\python.exe scripts\train_e1.py --batch-size 64 --max-epochs 1 --seed 42
+.\.venv\Scripts\python.exe scripts\evaluate_e1.py --checkpoint artifacts\adapters\e1_text_lora\final.pt --splits valid,test
+
+# E2
+.\.venv\Scripts\python.exe scripts\prepare_e2.py --text-splits train,valid --candidate-splits train,valid
+.\.venv\Scripts\python.exe scripts\train_e2.py --batch-images 128 --max-epochs 100 --seed 42
+.\.venv\Scripts\python.exe scripts\select_e2_checkpoint.py --checkpoint-dir experiments\E2\bce_long100\checkpoints
+.\.venv\Scripts\python.exe scripts\evaluate_e2.py --checkpoint artifacts\rerankers\e2_bce\final.pt --splits test
+
+# E3
+.\.venv\Scripts\python.exe scripts\prepare_e3.py --splits train,valid
+.\.venv\Scripts\python.exe scripts\train_e3.py --output-dir experiments\E3\tau_010_long --temperature 0.10 --batch-groups 1024 --max-epochs 20 --seed 42
+.\.venv\Scripts\python.exe scripts\select_e3_checkpoint.py --run-dirs experiments\E3\tau_007 experiments\E3\tau_010 experiments\E3\tau_010_long
+.\.venv\Scripts\python.exe scripts\evaluate_e3.py --checkpoint artifacts\rerankers\e3_listwise\final.pt --splits valid,test
+
+# E3 seeds 43/44
+.\.venv\Scripts\python.exe scripts\train_e3.py --output-dir experiments\E3\seed_43 --temperature 0.10 --batch-groups 1024 --max-epochs 20 --seed 43
+.\.venv\Scripts\python.exe scripts\train_e3.py --output-dir experiments\E3\seed_44 --temperature 0.10 --batch-groups 1024 --max-epochs 20 --seed 44
+.\.venv\Scripts\python.exe scripts\summarize_e3_seeds.py
+```
+
+测试集只在每个实验最终检查点固定后使用。不要根据 test 结果回调超参数。
+
+## 验证状态
+
+- 12 个自动测试全部通过。
+- E0 官方脚本与项目实现指标完全一致。
+- E1 训练、保存、加载、valid/test 评测完成。
+- E2 候选、重排、valid 选择、test 评测完成。
+- E3 双向候选、listwise 训练、valid 选择、test 评测完成。
+- E3 seeds 42/43/44 使用固定配置完成复现。
+- 当前测试日志：`logs/smoke-tests.txt`。
+
+验证细节见 [`docs/VERIFICATION.md`](docs/VERIFICATION.md)。
+
+## 已知限制
+
+1. E3 只有 3 个种子；95% t 区间较宽，主要是用于稳健性检查。
+2. E3 的图搜文 R@5/R@10 并未在所有种子上高于 E1；不要过度宣称全部指标提升。
+3. 训练候选召回低于评测候选召回：train T2I 77.4307%，train I2T 91.6832%；
+   没有正例的候选组在训练时被跳过。
+4. `tau=0.07` 与 `0.10` 的 3-epoch 结果非常接近；最终只延长训练了 `0.10`。
+5. E2 是负结果，不应从仓库删除；它是 E3 和 E5 的必要对照。
+6. 原始课程目录仍不可写；只能从当前权威目录向原始目录执行有权限的同步。
+
+## 交接规程
+
+每个新阶段或故障修复都必须执行：
+
+1. 在 `docs/PROJECT_TIMELINE.md` 追加带时间的记录。
+2. 新建或更新对应阶段报告 `docs/E<N>_*.md`。
+3. 将指标保存到 `docs/results/E<N>_*.json`。
+4. 在 `docs/EXPERIMENT_INDEX.md` 增加代码入口、结果和限制。
+5. 更新本文件中的当前阶段、主模型、指标和已知限制。
+6. 运行 `scripts/run_smoke_tests.py`。
+7. 确认 `git diff --check` 和 `git status` 后提交。
+
+任何文档若无代码入口、指标文件、资源占用、选点规则和 Git 提交，视为未完成交接。
+
+## Git 记录
+
+| Commit | Summary |
+|---|---|
+| `0afc9ef` | Initial CN-CLIP-Fusion baseline archive |
+| `9fa3b95` | Record verified baseline handoff |
+| `fbcd7af` | Add reproducible E0 retrieval baseline |
+| `c2e984a` | Record E0 handoff commit |
+| `2de6cdb` | Correct E0 reference model comparison |
+| `b8c572f` | Implement and evaluate E1 text LoRA |
+| `af3f621` | Record E1 handoff commit |
+| `64124b1` | Implement and evaluate E2 BCE reranker |
+| `67c0229` | Record E2 handoff commit |
+| `6e1857a` | Implement and evaluate E3 listwise reranker |
+| `7ec7d50` | Record E3 handoff commit |
+
+最新的 E3 多种子复现提交将在完成后补充到时间线和本表。

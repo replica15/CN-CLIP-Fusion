@@ -2,6 +2,14 @@
 
 面向电商素材库的低资源中文图文双向检索与融合重排系统。课程基线采用 Chinese-CLIP ViT-B/16，在 Flickr30K-CN 上先复现双塔检索，再逐步加入文本侧 LoRA、硬负样例重排、listwise softmax、残差融合和属性感知特征。
 
+## 文档导航
+
+- 当前状态与继续入口：[PROJECT_STATUS.md](PROJECT_STATUS.md)
+- 完整工作时间线：[docs/PROJECT_TIMELINE.md](docs/PROJECT_TIMELINE.md)
+- 实验、代码与结果索引：[docs/EXPERIMENT_INDEX.md](docs/EXPERIMENT_INDEX.md)
+- 验证证据：[docs/VERIFICATION.md](docs/VERIFICATION.md)
+- 已知限制：[docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md)
+
 ## 当前结果
 
 当前最新阶段为 **E3 Top-50 listwise softmax 重排已完成**。测试集 R@1：
@@ -11,6 +19,13 @@
 
 E3 listwise 重排在六个测试 R@K 指标上均不低于 E1，双向 R@1 均提升。
 详细配置、温度和对照结果见 [docs/E3_LISTWISE.md](docs/E3_LISTWISE.md)。
+
+三个随机种子的测试 R@1 均值：
+
+- 文搜图：72.0533 ± 0.2759（95% CI 71.3679–72.7388）
+- 图搜文：87.4667 ± 0.2887（95% CI 86.7496–88.1838）
+
+完整统计见 [docs/E3_REPLICATION.md](docs/E3_REPLICATION.md)。
 
 详细指标、耗时和官方脚本交叉验证见 [docs/E0_BASELINE.md](docs/E0_BASELINE.md)。
 与正确的 ViT-B/16 官方参考相比，R@1 仅相差 0.32 和 0.60 个百分点。

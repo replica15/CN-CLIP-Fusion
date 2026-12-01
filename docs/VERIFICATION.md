@@ -128,6 +128,19 @@ candidate omission. This motivates E3 listwise ranking and E5 residual fusion.
 The selected reranker is packaged at
 `artifacts/rerankers/e3_listwise/final.pt`.
 
+## E3 multi-seed replication
+
+- Seeds: 42, 43, 44 with an identical fixed configuration
+- Test T2I R@1: 72.0533 mean, 0.2759 sample std, 95% CI [71.3679, 72.7388]
+- Test I2T R@1: 87.4667 mean, 0.2887 sample std, 95% CI [86.7496, 88.1838]
+- Test macro mean recall: 90.5222 mean, 0.2358 sample std, 95% CI [89.9366, 91.1079]
+- E1 test baselines: 69.58 T2I R@1, 86.00 I2T R@1, 89.86 macro recall
+- Both R@1 delta confidence intervals exclude zero
+- I2T R@5/R@10 improvements are not consistent across every seed
+
+Seed checkpoints are `final.pt` (seed 42), `seed_43.pt` and `seed_44.pt` under
+`artifacts/rerankers/e3_listwise`.
+
 ## Git
 
 - Branch: main

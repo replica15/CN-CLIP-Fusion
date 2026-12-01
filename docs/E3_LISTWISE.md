@@ -32,10 +32,26 @@ direction. E3 builds and trains explicit lists in both directions:
 
 This removes the E2 approximation before evaluating the listwise objective.
 
+Prepare the explicit bidirectional caches:
+
+    .\.venv\Scripts\python.exe scripts\prepare_e3.py --splits train,valid
+
 ## Temperature selection
 
 The planned temperature values are `tau=0.07` and `tau=0.10`. Both models are
 selected only on validation data; test is evaluated once with the chosen model.
+
+Train either temperature:
+
+    .\.venv\Scripts\python.exe scripts\train_e3.py --output-dir experiments\E3\tau_010 --temperature 0.10 --batch-groups 1024 --max-epochs 3 --seed 42
+
+Compare checkpoints and temperatures:
+
+    .\.venv\Scripts\python.exe scripts\select_e3_checkpoint.py --run-dirs experiments\E3\tau_007 experiments\E3\tau_010
+
+Evaluate a selected checkpoint:
+
+    .\.venv\Scripts\python.exe scripts\evaluate_e3.py --checkpoint experiments\E3\tau_010_long\checkpoints\final.pt --splits test
 
 ## Status
 
@@ -98,6 +114,15 @@ checkpoint reached valid macro mean recall 87.7933 and was selected.
 E3 improves over E1 by +2.62 T2I R@1 and +1.30 I2T R@1. It also improves over
 E2 by +2.88 and +1.40 respectively.
 
+## Multi-seed check
+
+Seeds 42, 43 and 44 used the same fixed configuration. Mean test R@1 is
+72.0533 for text-to-image and 87.4667 for image-to-text. The corresponding
+95% t intervals are [71.3679, 72.7388] and [86.7496, 88.1838], and both
+intervals lie above the E1 baseline. The macro mean recall is 90.5222 versus
+89.86 for E1. Full seed and confidence-interval statistics are in
+`docs/results/E3_multiseed_summary.json`.
+
 ## Artifacts
 
 - Structured summary: `docs/results/E3_summary.json`
@@ -105,3 +130,5 @@ E2 by +2.88 and +1.40 respectively.
 - Validation metrics: `docs/results/E3_valid_metrics.json`
 - Test metrics: `docs/results/E3_test_metrics.json`
 - Packaged reranker: `artifacts/rerankers/e3_listwise/final.pt`
+- Seed 43 checkpoint: `artifacts/rerankers/e3_listwise/seed_43.pt`
+- Seed 44 checkpoint: `artifacts/rerankers/e3_listwise/seed_44.pt`
