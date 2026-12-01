@@ -1,0 +1,55 @@
+# CN-CLIP-Fusion
+
+面向电商素材库的低资源中文图文双向检索与融合重排系统。课程基线采用 Chinese-CLIP ViT-B/16，在 Flickr30K-CN 上先复现双塔检索，再逐步加入文本侧 LoRA、硬负样例重排、listwise softmax、残差融合和属性感知特征。
+
+## 当前结果
+
+本目录是已完成基线归档的可写交付副本，包含项目环境、Flickr30K-CN、Chinese-CLIP 官方代码与 ViT-B/16 权重。环境与 GPU 推理冒烟测试均已通过。
+
+原课程目录仍保留且未破坏；由于原目录 ACL 无法由当前沙箱刷新，基线归档与验证在本目录完成。迁移说明和详细测试记录见 PROJECT_STATUS.md 与 docs/VERIFICATION.md。
+
+## 目录结构
+
+    CN-CLIP-Fusion/
+    ├─ code/vendor/Chinese-CLIP/       # Chinese-CLIP 官方代码
+    ├─ datasets/Flickr30k-CN/          # TSV、JSONL 和 LMDB 数据
+    ├─ pretrained_weights/             # ViT-B/16 权重及校验文件
+    ├─ src/cn_clip_fusion/             # 项目自有代码
+    ├─ scripts/                        # 数据检查、训练和评测入口
+    ├─ tests/                          # 冒烟测试
+    ├─ experiments/                    # 训练输出，不进入 Git
+    ├─ logs/                           # 运行日志，不进入 Git
+    └─ outputs/                        # 评测结果和演示，不进入 Git
+
+## 环境
+
+项目使用项目内 .venv：
+
+- Python 3.9.13
+- PyTorch 1.12.1+cu113
+- torchvision 0.13.1+cu113
+- CUDA 可用，目标显卡为 RTX 4060 Laptop 8 GB
+
+激活环境：
+
+    ./.venv/Scripts/Activate.ps1
+
+## 数据
+
+Flickr30K-CN 原始包 SHA-256：
+
+    9980372e81437eaed30dd7145c886fe3a50e537345d4ca44cebf8ab9febb1ee0
+
+数据包含 train、valid、test 的图片/文本记录以及对应 LMDB。大数据和模型权重由 .gitignore 排除，仓库只提交校验清单、读取脚本和实验代码。
+
+## 复现原则
+
+- 训练集用于参数拟合。
+- 验证集用于学习率、温度和融合系数选择。
+- 测试集只用于最终报告。
+- 商品定性集不参与训练或调参。
+- 每次实验保留配置、Git 提交、指标和资源占用记录。
+
+## 许可
+
+官方代码、模型和数据来源及许可注意事项见 THIRD_PARTY.md。

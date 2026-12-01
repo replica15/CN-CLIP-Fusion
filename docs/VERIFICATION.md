@@ -1,0 +1,57 @@
+# Verification Record
+
+Date: 2026-12-01, Asia/Shanghai
+
+## Asset verification
+
+- Flickr30K-CN files: 18
+- Processed dataset bytes: 3,425,260,930
+- Dataset zip SHA-256: passed
+- Chinese-CLIP archive SHA-256: passed
+- ViT-B/16 weight SHA-256: passed
+- Source/destination copy sizes:
+  - Dataset: 21 files including download and README, 5,931,672,064 bytes
+  - Official code: 80 files, 3,667,744 bytes
+  - Initial venv copy: 36,133 files, 4,827,739,233 bytes
+
+## LMDB records
+
+- train: 29,783 images, 148,915 pairs
+- valid: 1,000 images, 5,000 pairs
+- test: 1,000 images, 5,000 pairs
+
+## Environment
+
+- Python 3.9.25
+- PyTorch 1.12.1+cu113
+- torchvision 0.13.1+cu113
+- Transformers 4.30.2
+- timm 1.0.27
+- lmdb 1.3.0
+- peft 0.4.0
+- jieba 0.42.1
+- gradio 4.44.1
+- CUDA available: yes
+- GPU: NVIDIA GeForce RTX 4060 Laptop GPU
+- sys.prefix points to the project .venv
+
+## Model smoke test
+
+- Loaded local ViT-B/16 checkpoint
+- Ran GPU inference with the vendored Chinese-CLIP code
+- 杰尼龟: 0.001251
+- 妙蛙种子: 0.054901
+- 小火龙: 0.000691
+- 皮卡丘: 0.943359
+- Peak allocated VRAM: 380.7 MiB
+
+## Test suite
+
+All 5 tests passed:
+- Environment versions, project prefix, and CUDA visibility
+- LMDB open and record checks for all splits
+- Local checkpoint loading and GPU inference
+- PEFT LoRA wrapper forward/backward
+- Gradio Blocks construction was also checked manually
+
+The full unittest output is in logs/smoke-tests.txt and ignored by Git.

@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Project-local environment
+.venv/
+.conda/
+
+# Large local assets
+datasets/Flickr30k-CN/downloads/*
+datasets/Flickr30k-CN/processed/*
+!datasets/Flickr30k-CN/downloads/*.sha256
+!datasets/Flickr30k-CN/downloads/README.md
+pretrained_weights/**/*.pt
+pretrained_weights/**/*.pth
+pretrained_weights/**/*.bin
+pretrained_weights/**/*.safetensors
+cache/
+
+# Generated artifacts
+experiments/*
+!experiments/.gitkeep
+logs/*
+!logs/.gitkeep
+outputs/*
+!outputs/.gitkeep
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
