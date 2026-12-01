@@ -258,5 +258,6 @@ cd "D:\codex file\2026-12-01\new-chat-3\outputs\CN-CLIP-Fusion"
 | `67c0229` | Record E2 handoff commit |
 | `6e1857a` | Implement and evaluate E3 listwise reranker |
 | `7ec7d50` | Record E3 handoff commit |
+| `4a9a141` | Add E3 multi-seed replication and detailed handoff |
 
-最新的 E3 多种子复现提交将在完成后补充到时间线和本表。
+当前交接文档、E3 多种子统计和 seed 43/44 检查点已进入 `4a9a141`。

@@ -33,6 +33,7 @@ confidence interval over seeds 42, 43 and 44 for both validation and test metric
 - [x] Seed 43 trained and evaluated.
 - [x] Seed 44 trained and evaluated.
 - [x] Aggregate statistics written to `docs/results/E3_multiseed_summary.json`.
+- [x] Seed 43/44 checkpoints and replication report committed in `4a9a141`.
 
 ## Test R@1 by seed
 

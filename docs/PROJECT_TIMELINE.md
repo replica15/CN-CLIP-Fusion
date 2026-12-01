@@ -124,3 +124,12 @@ listwise objective. Before E4:
 3. Read `docs/E3_LISTWISE.md` and `docs/E3_REPLICATION.md`.
 4. Reuse the existing E1/E2 feature and candidate caches.
 5. Select only on valid; do not inspect test until the final checkpoint is fixed.
+
+## 10. Handoff documentation upgrade
+
+| Time | Work | Evidence |
+|---|---|---|
+| 23:04 | Replaced the summary-only handoff with a structured status entry point. | `PROJECT_STATUS.md` now includes location, results, assets, commands, limits and Git history. |
+| 23:04 | Added a chronological record from project selection through E3 multi-seed replication. | `docs/PROJECT_TIMELINE.md`. |
+| 23:04 | Added a code/result index for every experiment and a documented E3 preparation command. | `docs/EXPERIMENT_INDEX.md`, `scripts/prepare_e3.py`. |
+| 23:10 | Added E3 seed-43/44 checkpoints and aggregate confidence intervals. | Commit `4a9a141`. |

@@ -150,3 +150,4 @@ Seed checkpoints are `final.pt` (seed 42), `seed_43.pt` and `seed_44.pt` under
 - E1 training and evaluation: b8c572f Implement and evaluate E1 text LoRA
 - E2 BCE reranker: 64124b1 Implement and evaluate E2 BCE reranker
 - E3 listwise reranker: 6e1857a Implement and evaluate E3 listwise reranker
+- E3 multi-seed replication and handoff upgrade: 4a9a141
