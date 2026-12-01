@@ -21,7 +21,7 @@
 - [x] 安装 LMDB、PEFT、jieba、Gradio 及其兼容依赖。
 - [x] 执行环境、LMDB、模型、PEFT 和 Gradio 冒烟测试。
 - [x] 添加资产清单、依赖锁定和复现脚本。
-- [x] 初始化 Git 并建立首次提交。
+- [x] 初始化 Git 并建立首次提交：0afc9ef（Initial CN-CLIP-Fusion baseline archive）。
 
 ## 数据校验
 
@@ -107,3 +107,7 @@ LMDB 记录数：
     robocopy "D:/codex file/2026-12-01/new-chat-3/outputs/CN-CLIP-Fusion" "D:/harness workspace/01_Coursework/Multimodal_Information_Processing/CN-CLIP-Fusion" /E /COPY:DAT /R:1 /W:1
 
 不要用 /MIR；当前交付镜像是权威副本，迁移后用 Git 与资产清单再次核对。
+
+## 交接结论
+
+基线归档阶段已完成。当前不是“下载完成但未整理”的半成品，而是可直接激活、校验和运行模型冒烟测试的独立项目副本。后续开发应从 E0 零样本双塔检索基线开始，并继续按 PROJECT_STATUS.md 的方式在每个实验阶段更新 Git 与指标记录。

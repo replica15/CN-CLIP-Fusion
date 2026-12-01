@@ -55,3 +55,8 @@ All 5 tests passed:
 - Gradio Blocks construction was also checked manually
 
 The full unittest output is in logs/smoke-tests.txt and ignored by Git.
+
+## Git
+
+- Branch: main
+- Initial baseline commit: 0afc9ef Initial CN-CLIP-Fusion baseline archive
