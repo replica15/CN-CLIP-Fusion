@@ -229,6 +229,7 @@ E2 训练 23,300 步，耗时 336.479 秒；重排器有 2,098,689 个参数，
 - `docs/results/E3_valid_metrics.json`
 - `docs/results/E3_test_metrics.json`
 - `artifacts/rerankers/e3_listwise/final.pt`
+- E3 Git 提交：`6e1857a`（Implement and evaluate E3 listwise reranker）
 
 ## 数据校验
 
