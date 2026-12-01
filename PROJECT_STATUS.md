@@ -58,6 +58,7 @@
 - 峰值显存：已分配 1,034.1 MiB；保留 1,320.0 MiB。
 - 指标文件：`docs/results/E0_test_metrics.json`。
 - 官方脚本指标文件：`docs/results/E0_official_t2i.json`、`docs/results/E0_official_i2t.json`。
+- E0 Git 提交：`fbcd7af`（Add reproducible E0 retrieval baseline）。
 - 特征缓存：`experiments/E0/test_features.npz`。
 - Top-50 缓存：`experiments/E0/test_top50.npz`。
 
