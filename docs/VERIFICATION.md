@@ -68,6 +68,8 @@ The full unittest output is in logs/smoke-tests.txt and ignored by Git.
 - Total wall time: 31.658 seconds
 - Peak allocated VRAM: 1,034.1 MiB
 - Original Chinese-CLIP scripts confirmed the same metrics
+- Correct ViT-B/16 reference R@1: 62.7 text-to-image, 74.6 image-to-text
+- Local minus reference: -0.32 and -0.60 percentage points
 
 Detailed methodology and discrepancy analysis are in docs/E0_BASELINE.md.
 

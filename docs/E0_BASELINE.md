@@ -67,7 +67,7 @@ Cached reruns omit `--force` and complete metric evaluation in under one second.
 
 The large feature and candidate files are intentionally excluded from Git.
 
-## Cross-check and discrepancy
+## Cross-check and reference comparison
 
 The project metric implementation and the original Chinese-CLIP scripts produce
 identical values:
@@ -75,14 +75,28 @@ identical values:
 - Text-to-image: 62.38 / 86.60 / 92.66
 - Image-to-text: 74.00 / 93.30 / 97.00
 
-The published Chinese-CLIP ViT-B/16 zero-shot table reports R@1 of 71.2 for
-text-to-image and 81.6 for image-to-text. The current local result is therefore a
-valid, reproducible local baseline but is not yet a numerical reproduction of the
-public table. Candidate causes are the ModelScope checkpoint mirror, translation
-version of the Flickr30K-CN test set, or the upstream evaluation release. This
-must be resolved before making a paper-reproduction claim.
+The earlier concern incorrectly compared these results with the ViT-H/14 row.
+The correct Chinese-CLIP ViT-B/16 reference in the vendored `Results.md` is:
+
+| Direction | Metric | Local | Official ViT-B/16 | Difference |
+|---|---|---:|---:|---:|
+| Text-to-image | R@1 | 62.38 | 62.7 | -0.32 pp |
+| Text-to-image | R@5 | 86.60 | 86.9 | -0.30 pp |
+| Text-to-image | R@10 | 92.66 | 92.8 | -0.14 pp |
+| Image-to-text | R@1 | 74.00 | 74.6 | -0.60 pp |
+| Image-to-text | R@5 | 93.30 | 93.5 | -0.20 pp |
+| Image-to-text | R@10 | 97.00 | 97.1 | -0.10 pp |
+
+The maximum R@K difference is 0.60 percentage points. The local result is a close
+reproduction of the correct ViT-B/16 reference. The 71.2/81.6 pair belongs to
+ViT-H/14 and is not an appropriate comparator for the current checkpoint.
+
+The small remaining gap is consistent with hardware kernels, decoder/resampling
+differences and the published run's environment. No data or checkpoint replacement
+is justified by this evidence.
 
 ## Decision for downstream experiments
 
-Use the measured local E0 values as the comparison baseline for E1-E7. Do not
-substitute the published table for local E0.
+Use the measured local E0 values as the comparison baseline for E1-E7. The correct
+ViT-B/16 reference is 62.7/86.9/92.8 and 74.6/93.5/97.1; do not use the ViT-H/14
+row for comparisons.
