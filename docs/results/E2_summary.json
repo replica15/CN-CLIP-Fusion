@@ -1,0 +1,158 @@
+{
+  "experiment": "E2-top50-bce",
+  "project_root": "D:/codex file/2026-12-01/new-chat-3/outputs/CN-CLIP-Fusion",
+  "selected_checkpoint": "experiments\\E2\\bce_long100\\checkpoints\\step_015000.pt",
+  "packaged_checkpoint": "artifacts/rerankers/e2_bce/final.pt",
+  "checkpoint_sha256": "ad843ea21a9c812c57c1b326d0d50217f679220464df40e1e7a30cc0c0e4331c",
+  "training": {
+    "steps": 23300,
+    "seconds": 336.479,
+    "peak_allocated_mib": 88.4,
+    "peak_reserved_mib": 128.0,
+    "trainable_parameters": 2098689,
+    "batch_images": 128,
+    "negatives_per_positive": 10,
+    "epochs": 100,
+    "learning_rate": 0.001,
+    "positive_weight": 5.0,
+    "train_top50_recall": 91.68317496558439
+  },
+  "selection": {
+    "split": "valid",
+    "metric": "mean of text-to-image and image-to-text R@1/R@5/R@10",
+    "mean_recall": 86.62
+  },
+  "valid": {
+    "top50_recall": {
+      "text_to_image": 98.1,
+      "image_to_text": 99.8
+    },
+    "baseline": {
+      "count": {
+        "images": 1000,
+        "texts": 5000,
+        "average_captions_per_image": 5.0
+      },
+      "text_to_image": {
+        "R@1": 62.72,
+        "R@5": 86.72,
+        "R@10": 92.32,
+        "MRR": 73.342,
+        "median_rank": 1,
+        "mean_rank": 5.4012
+      },
+      "image_to_text": {
+        "R@1": 82.4,
+        "R@5": 96.0,
+        "R@10": 98.1,
+        "MRR": 88.4348,
+        "median_rank": 1,
+        "mean_rank": 1.727
+      }
+    },
+    "reranked": {
+      "count": {
+        "images": 1000,
+        "texts": 5000,
+        "average_captions_per_image": 5.0
+      },
+      "text_to_image": {
+        "R@1": 63.02,
+        "R@5": 86.22,
+        "R@10": 91.68,
+        "MRR": 73.2941,
+        "median_rank": 1,
+        "mean_rank": 5.571
+      },
+      "image_to_text": {
+        "R@1": 83.8,
+        "R@5": 96.6,
+        "R@10": 98.4,
+        "MRR": 89.0283,
+        "median_rank": 1,
+        "mean_rank": 1.708
+      }
+    },
+    "delta_vs_E1": {
+      "text_to_image": {
+        "R@1": 0.28,
+        "R@5": -0.5,
+        "R@10": -0.62,
+        "MRR": -0.0577
+      },
+      "image_to_text": {
+        "R@1": 1.5,
+        "R@5": 0.6,
+        "R@10": 0.3,
+        "MRR": 0.6518
+      }
+    }
+  },
+  "test": {
+    "top50_recall": {
+      "text_to_image": 99.08,
+      "image_to_text": 99.9
+    },
+    "baseline": {
+      "count": {
+        "images": 1000,
+        "texts": 5000,
+        "average_captions_per_image": 5.0
+      },
+      "text_to_image": {
+        "R@1": 69.58,
+        "R@5": 91.48,
+        "R@10": 95.44,
+        "MRR": 79.0425,
+        "median_rank": 1,
+        "mean_rank": 3.3712
+      },
+      "image_to_text": {
+        "R@1": 86.0,
+        "R@5": 97.6,
+        "R@10": 99.1,
+        "MRR": 90.9545,
+        "median_rank": 1,
+        "mean_rank": 1.492
+      }
+    },
+    "reranked": {
+      "count": {
+        "images": 1000,
+        "texts": 5000,
+        "average_captions_per_image": 5.0
+      },
+      "text_to_image": {
+        "R@1": 69.28,
+        "R@5": 90.3,
+        "R@10": 94.46,
+        "MRR": 78.5674,
+        "median_rank": 1,
+        "mean_rank": 3.5392
+      },
+      "image_to_text": {
+        "R@1": 85.9,
+        "R@5": 97.7,
+        "R@10": 98.8,
+        "MRR": 91.0074,
+        "median_rank": 1,
+        "mean_rank": 1.503
+      }
+    },
+    "delta_vs_E1": {
+      "text_to_image": {
+        "R@1": -0.26,
+        "R@5": -1.18,
+        "R@10": -0.98,
+        "MRR": -0.4551
+      },
+      "image_to_text": {
+        "R@1": -0.1,
+        "R@5": 0.1,
+        "R@10": -0.3,
+        "MRR": 0.0524
+      }
+    }
+  },
+  "conclusion": "Direct BCE reranker replacement is mixed and does not improve overall test performance; residual fusion remains necessary."
+}

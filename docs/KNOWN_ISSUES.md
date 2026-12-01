@@ -30,3 +30,11 @@ terminal that has write permission on the original folder.
 
 Gradio 4.44.1 imports and creates a Blocks object. It emits a PendingDeprecation
 warning for the python-multipart import path, which does not block functionality.
+
+## E2 training candidate coverage
+
+The train image-to-text Top-50 recall is 91.6832%, lower than the 99.80% valid
+recall because the training caption pool has 148,915 texts while each evaluation
+pool has 5,000. Training therefore skips images whose captions are all outside the
+Top-50. This is documented rather than hidden; E4 should check whether hard-negative
+sampling or larger training candidate depth changes the result.

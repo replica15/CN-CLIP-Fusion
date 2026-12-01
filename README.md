@@ -4,10 +4,15 @@
 
 ## 当前结果
 
-当前最新阶段为 **E1 文本侧 LoRA 已完成**。测试集实测 R@1：
+当前最新阶段为 **E2 Top-50 BCE 重排已完成**。E1 测试集 R@1：
 
 - 文搜图：69.54%（E0 为 62.38%）
 - 图搜文：86.00%（E0 为 74.00%）
+
+E2 直接替换双塔分数后，测试集 R@1 为文搜图 69.28%、图搜文 85.90%，
+整体没有稳定增益。Top-50 召回上限达到 99.08% 和 99.90%，因此问题主要
+在重排分数的直接替换，而不是候选漏召回。详细结论见
+[docs/E2_BCE_RERANKER.md](docs/E2_BCE_RERANKER.md)。
 
 详细指标、耗时和官方脚本交叉验证见 [docs/E0_BASELINE.md](docs/E0_BASELINE.md)。
 与正确的 ViT-B/16 官方参考相比，R@1 仅相差 0.32 和 0.60 个百分点。
@@ -52,6 +57,10 @@ E1 训练与显存结果见 [docs/E1_TEXT_LORA.md](docs/E1_TEXT_LORA.md)。
 E1 适配器位于：
 
     artifacts/adapters/e1_text_lora/final.pt
+
+E2 重排器位于：
+
+    artifacts/rerankers/e2_bce/final.pt
 
 ## 数据
 

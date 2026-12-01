@@ -47,7 +47,7 @@ Date: 2026-12-01, Asia/Shanghai
 
 ## Test suite
 
-All 8 tests passed after adding E0/E1 metric tests:
+All 10 tests passed after adding E0/E1/E2 metric tests:
 - Environment versions, project prefix, and CUDA visibility
 - LMDB open and record checks for all splits
 - Local checkpoint loading and GPU inference
@@ -56,6 +56,8 @@ All 8 tests passed after adding E0/E1 metric tests:
 - E0 perfect-rank metric test
 - E0 multiple-positive-caption MRR test
 - E1 multi-positive contrastive loss test
+- E2 pair-feature shape and gated-network output test
+- E2 candidate reranking rank test
 
 The full unittest output is in logs/smoke-tests.txt and ignored by Git.
 
@@ -90,6 +92,23 @@ Detailed methodology and discrepancy analysis are in docs/E0_BASELINE.md.
 
 Detailed configuration and metrics are in docs/E1_TEXT_LORA.md and
 docs/results/E1_summary.json.
+
+## E2 Top-50 BCE reranker
+
+- Training Top-50 recall, image-to-text: 91.6832%
+- Valid Top-50 recall: 98.10% text-to-image, 99.80% image-to-text
+- Test Top-50 recall: 99.08% text-to-image, 99.90% image-to-text
+- Reranker parameters: 2,098,689
+- Training: 23,300 steps, 336.479 seconds
+- Peak allocated VRAM: 88.4 MiB
+- Selected checkpoint: step 15,000
+- Test T2I R@1: 69.54 -> 69.28 (-0.26 pp)
+- Test I2T R@1: 86.00 -> 85.90 (-0.10 pp)
+- Test macro R@1/R@5/R@10: E1 89.86, E2 89.41 (-0.45 pp)
+
+E2 is a negative result for direct BCE score replacement. Candidate recall is high,
+so the loss is primarily caused by replacing the dual-tower ranking rather than
+candidate omission. This motivates E3 listwise ranking and E5 residual fusion.
 
 ## Git
 
