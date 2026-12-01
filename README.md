@@ -4,9 +4,18 @@
 
 ## 当前结果
 
+当前最新阶段为 **E0 零样本双塔检索基线已完成**。测试集实测 R@1：
+
+- 文搜图：62.38%
+- 图搜文：74.00%
+
+详细指标、耗时和官方脚本交叉验证见 [docs/E0_BASELINE.md](docs/E0_BASELINE.md)。
+
 本目录是已完成基线归档的可写交付副本，包含项目环境、Flickr30K-CN、Chinese-CLIP 官方代码与 ViT-B/16 权重。环境与 GPU 推理冒烟测试均已通过。
 
 原课程目录仍保留且未破坏；由于原目录 ACL 无法由当前沙箱刷新，基线归档与验证在本目录完成。迁移说明和详细测试记录见 PROJECT_STATUS.md 与 docs/VERIFICATION.md。
+
+项目权威位置和迁移规则见 [PROJECT_LOCATION.md](PROJECT_LOCATION.md)。
 
 ## 目录结构
 
@@ -25,7 +34,7 @@
 
 项目使用项目内 .venv：
 
-- Python 3.9.13
+- Python 3.9.25
 - PyTorch 1.12.1+cu113
 - torchvision 0.13.1+cu113
 - CUDA 可用，目标显卡为 RTX 4060 Laptop 8 GB
@@ -33,6 +42,10 @@
 激活环境：
 
     ./.venv/Scripts/Activate.ps1
+
+运行 E0 基线：
+
+    .\.venv\Scripts\python.exe scripts\run_e0.py --split test --batch-size 32 --device cuda --force
 
 ## 数据
 

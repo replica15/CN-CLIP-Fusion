@@ -47,14 +47,29 @@ Date: 2026-12-01, Asia/Shanghai
 
 ## Test suite
 
-All 5 tests passed:
+All 7 tests passed after adding E0 metric tests:
 - Environment versions, project prefix, and CUDA visibility
 - LMDB open and record checks for all splits
 - Local checkpoint loading and GPU inference
 - PEFT LoRA wrapper forward/backward
 - Gradio Blocks construction was also checked manually
+- E0 perfect-rank metric test
+- E0 multiple-positive-caption MRR test
 
 The full unittest output is in logs/smoke-tests.txt and ignored by Git.
+
+## E0 retrieval baseline
+
+- Split: Flickr30K-CN test
+- Images: 1,000
+- Captions: 5,000
+- Text-to-image: R@1 62.38, R@5 86.60, R@10 92.66, MRR 73.13
+- Image-to-text: R@1 74.00, R@5 93.30, R@10 97.00, MRR 82.16
+- Total wall time: 31.658 seconds
+- Peak allocated VRAM: 1,034.1 MiB
+- Original Chinese-CLIP scripts confirmed the same metrics
+
+Detailed methodology and discrepancy analysis are in docs/E0_BASELINE.md.
 
 ## Git
 
