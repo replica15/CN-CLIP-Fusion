@@ -95,6 +95,7 @@
 | 训练峰值保留显存 | 2,280.0 MiB |
 | 适配器大小 | 1,196,117 bytes |
 | 适配器位置 | artifacts/adapters/e1_text_lora/final.pt |
+| E1 Git 提交 | b8c572f（Implement and evaluate E1 text LoRA） |
 
 训练集图像特征缓存耗时 326.496 秒，峰值显存 1,348.4 MiB；valid 缓存耗时
 13.391 秒。8 GB GPU 目标满足，且约有一倍以上显存余量。

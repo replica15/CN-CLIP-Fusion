@@ -97,3 +97,4 @@ docs/results/E1_summary.json.
 - Initial baseline commit: 0afc9ef Initial CN-CLIP-Fusion baseline archive
 - E0 baseline commit: fbcd7af Add reproducible E0 retrieval baseline
 - E0 reference correction: 2de6cdb Correct E0 reference model comparison
+- E1 training and evaluation: b8c572f Implement and evaluate E1 text LoRA
