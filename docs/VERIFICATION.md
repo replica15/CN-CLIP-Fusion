@@ -47,7 +47,7 @@ Date: 2026-12-01, Asia/Shanghai
 
 ## Test suite
 
-All 10 tests passed after adding E0/E1/E2 metric tests:
+All 12 tests passed after adding E0/E1/E2/E3 metric tests:
 - Environment versions, project prefix, and CUDA visibility
 - LMDB open and record checks for all splits
 - Local checkpoint loading and GPU inference
@@ -58,6 +58,8 @@ All 10 tests passed after adding E0/E1/E2 metric tests:
 - E1 multi-positive contrastive loss test
 - E2 pair-feature shape and gated-network output test
 - E2 candidate reranking rank test
+- E3 listwise positive-preference test
+- E3 multiple-positive listwise test
 
 The full unittest output is in logs/smoke-tests.txt and ignored by Git.
 
@@ -109,6 +111,22 @@ docs/results/E1_summary.json.
 E2 is a negative result for direct BCE score replacement. Candidate recall is high,
 so the loss is primarily caused by replacing the dual-tower ranking rather than
 candidate omission. This motivates E3 listwise ranking and E5 residual fusion.
+
+## E3 listwise softmax reranker
+
+- Selected temperature: 0.10
+- Training: 2,800 steps, 20 epochs, 494.427 seconds
+- Trainable parameters: 2,098,689
+- Peak allocated VRAM: 1,059.5 MiB
+- Validation macro mean recall: 87.7933
+- Test T2I R@1: 69.54 -> 72.16 (+2.62 pp)
+- Test I2T R@1: 86.00 -> 87.30 (+1.30 pp)
+- Test T2I R@5/R@10: 91.48/95.44 -> 91.56/95.62
+- Test I2T R@5/R@10: 97.60/99.10 -> 97.80/99.10
+- E3 improves over E2 by +2.88 T2I R@1 and +1.40 I2T R@1
+
+The selected reranker is packaged at
+`artifacts/rerankers/e3_listwise/final.pt`.
 
 ## Git
 

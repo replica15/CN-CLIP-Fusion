@@ -617,6 +617,7 @@ def evaluate_reranker_split(
     checkpoint: Path,
     batch_rows: int = 8192,
     output_path: Path | None = None,
+    experiment_name: str = "E2-top50-bce",
 ) -> Dict[str, Any]:
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     if device.type == "cuda":
@@ -694,7 +695,7 @@ def evaluate_reranker_split(
         },
     }
     result = {
-        "experiment": "E2-top50-bce",
+        "experiment": experiment_name,
         "split": split,
         "checkpoint": str(checkpoint),
         "device": str(device),
