@@ -117,3 +117,4 @@ candidate omission. This motivates E3 listwise ranking and E5 residual fusion.
 - E0 baseline commit: fbcd7af Add reproducible E0 retrieval baseline
 - E0 reference correction: 2de6cdb Correct E0 reference model comparison
 - E1 training and evaluation: b8c572f Implement and evaluate E1 text LoRA
+- E2 BCE reranker: 64124b1 Implement and evaluate E2 BCE reranker

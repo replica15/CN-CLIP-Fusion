@@ -169,6 +169,7 @@ E2 训练 23,300 步，耗时 336.479 秒；重排器有 2,098,689 个参数，
 - `docs/results/E2_valid_metrics.json`
 - `docs/results/E2_test_metrics.json`
 - `artifacts/rerankers/e2_bce/final.pt`
+- E2 Git 提交：`64124b1`（Implement and evaluate E2 BCE reranker）
 
 ## 数据校验
 
