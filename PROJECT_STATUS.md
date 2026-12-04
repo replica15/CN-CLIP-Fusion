@@ -282,7 +282,10 @@ PEFT 0.4.0 的元数据要求 torch>=1.13，但 E1-E5 已在 torch 1.12.1 上完
 - 新增 `contribution.txt` 模板，记录 GitHub 负责人和职责；其他成员信息待项目组补充。
 - 新增 `results/experiments_summary.csv` 和 `results/metrics_comparison.png`。
 - 新增方案 PDF：`docs/CN-CLIP-Fusion_V2_Proposal.pdf`。
-- 当前目标 GitHub 仓库：`replica15/CN-CLIP-Fusion`，计划使用 Private 可见性。
+- GitHub 仓库：`https://github.com/replica15/CN-CLIP-Fusion`，Private 可见。
+- 首次完整推送：`main` 跟踪 `origin/main`，远程与本地在 `0685513` 一致。
+- Topics：multimodal-learning、image-text-retrieval、chinese-clip、flickr30k-cn、lora、pytorch、course-project。
+- Git 凭据由 Git Credential Manager 保存，未写入仓库或文档。
 - 项目级开源许可证未声明；公开仓库前需项目组确认许可策略。
 
 
@@ -447,6 +450,8 @@ cd "D:\codex file\2026-12-01\new-chat-3\outputs\CN-CLIP-Fusion"
 | `9741c09` | Clarify final project commit summary |
 | `b888342` | Add closeout validation and rank analysis |
 | `8a40f3e` | Document project closeout and validation evidence |
+| `185219b` | Finalize closeout handoff references |
+| `0685513` | Structure repository for GitHub delivery |
 | `c48a857` | Finalize E6 handoff references |
 
 E4 代码、CLI、测试和多种子汇总脚本已进入 `c41f359`；E4 结果、检查点和

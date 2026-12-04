@@ -236,6 +236,18 @@ The full suite after E6 integration passed 21 tests in 9.419 seconds.
 The final closeout validation must be rerun after all closeout documents are
 finalized.
 
+## GitHub publication verification
+
+- Repository: `https://github.com/replica15/CN-CLIP-Fusion`
+- Visibility: Private
+- Local and remote first-push SHA: `0685513`
+- Branch tracking: `main -> origin/main`
+- Remote history: 30 commits
+- README rendered on GitHub with project structure, result chart, commands and report links.
+- Repository topics configured: multimodal-learning, image-text-retrieval,
+  chinese-clip, flickr30k-cn, lora, pytorch, course-project.
+- GitHub OAuth token stored only in Git Credential Manager.
+
 ## GitHub repository presentation
 
 - Root README rewritten with project overview, directory map, responsibilities,

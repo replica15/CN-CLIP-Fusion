@@ -56,6 +56,7 @@ If the directory changes again:
 ## Current markers
 
 - Git branch: `main`
+- GitHub remote: `https://github.com/replica15/CN-CLIP-Fusion.git` (Private)
 - Environment: `.venv/Scripts/python.exe`
 - Data: `datasets/Flickr30k-CN`
 - Official code: `code/vendor/Chinese-CLIP`
