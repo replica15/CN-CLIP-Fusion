@@ -294,3 +294,8 @@ Output:
 - E6: rejected on validation; no test result.
 - Main remaining work: final report, presentation/demo and independent qualitative
   examples. No further test-driven tuning is planned.
+
+## Closeout Git
+
+- Rank analysis and validation implementation: `b888342`.
+- Closeout runbook, rank report and validation evidence: `8a40f3e`.

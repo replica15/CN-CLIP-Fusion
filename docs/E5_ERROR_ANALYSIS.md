@@ -61,3 +61,8 @@ query text for text-to-image cases.
 
 The analysis loaded the fixed test bundle in 3.040 seconds and peaked at 152.0 MiB
 allocated / 166.0 MiB reserved.
+
+## Git
+
+- Fixed-model rank analysis implementation: `b888342`.
+- Closeout report and evidence: `8a40f3e`.

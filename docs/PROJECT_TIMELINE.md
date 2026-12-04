@@ -174,7 +174,7 @@ E5 multiseed conclusion:
 | 2026-12-04 12:19-12:25 | Selected beta on validation for all three seeds. | Beta=0 selected; beta=0.05 macro recall 88.3144 versus 88.3211 for E5. |
 | 2026-12-04 12:25 | Stopped before test preparation/evaluation. | Rejected E6 is exactly E5 at beta=0; test cannot inform a new method decision. |
 | 2026-12-04 12:26 | Recorded negative-result summary and detailed handoff. | `docs/results/E6_summary.json`, `docs/E6_HANDOFF.md`; commit `29cb9d0`. |
-| 2026-12-04 15:50 | Added closeout runbook, rank analysis and machine-readable validation. | Closeout handoff commit. |
+| 2026-12-04 15:50 | Added closeout runbook, rank analysis and machine-readable validation. | Closeout handoff commit `8a40f3e`. |
 
 E6 conclusion:
 

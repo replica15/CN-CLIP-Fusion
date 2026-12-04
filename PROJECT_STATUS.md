@@ -433,6 +433,10 @@ cd "D:\codex file\2026-12-01\new-chat-3\outputs\CN-CLIP-Fusion"
 | `b25243e` | Implement E6 structured attribute fusion |
 | `29cb9d0` | Record E6 attribute negative result and handoff |
 | `c48a857` | Finalize E6 handoff references |
+| `9741c09` | Clarify final project commit summary |
+| `b888342` | Add closeout validation and rank analysis |
+| `8a40f3e` | Document project closeout and validation evidence |
+| `c48a857` | Finalize E6 handoff references |
 
 E4 代码、CLI、测试和多种子汇总脚本已进入 `c41f359`；E4 结果、检查点和
 交接文档已进入 `d42d7bd`。
@@ -441,4 +445,5 @@ E5 基础实现、结果与迁移交接进入 `859262b`、`82202e0`、`32b87aa`�
 细网格稳定性脚本和实现级交接进入 `7d62a54`、`a5d0a07`、`45a4082`。
 
 E6 属性实现进入 `b25243e`；valid-only 负结果、测试停止规则和详细交接进入
-`29cb9d0`、`c48a857`。当前主方法仍为 E5。
+`29cb9d0`、`c48a857`、`9741c09`。结项 rank 分析、运行手册和机器可读校验
+进入 `b888342`、`8a40f3e`。当前主方法仍为 E5。

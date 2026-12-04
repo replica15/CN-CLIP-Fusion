@@ -255,3 +255,4 @@ finalized.
 - E6 implementation and tests: b25243e
 - E6 rejection results and handoff: 29cb9d0
 - Closeout rank analysis and validation code: b888342
+- Closeout runbook and validation evidence: 8a40f3e
