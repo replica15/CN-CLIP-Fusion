@@ -93,3 +93,8 @@ stated.
 - Per-seed validation: `docs/results/seeds/E4_seed*_valid.json`
 - Per-seed test: `docs/results/seeds/E4_seed*_test.json`
 - Packaged checkpoints: `artifacts/rerankers/e4_hard_negatives/`
+
+## Git
+
+- Fixed E4 training and multiseed aggregation code: `c41f359`.
+- Seed results, checkpoints and this replication report: `d42d7bd`.

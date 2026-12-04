@@ -159,3 +159,8 @@ conclusion is:
 
 Detailed seed statistics and checkpoint choices are in
 `docs/E4_REPLICATION.md`.
+
+## Git
+
+- E4 implementation, CLIs, tests and aggregation script: `c41f359`.
+- E4 results, checkpoints and handoff documentation: `d42d7bd`.

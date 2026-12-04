@@ -17,3 +17,7 @@
 
 Evaluation still scores all 50 candidates. The hard-negative subset is used only
 during training.
+
+Implementation commit: `c41f359`.
+
+Packaged checkpoint and result commit: `d42d7bd`.

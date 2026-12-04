@@ -315,6 +315,7 @@ cd "D:\codex file\2026-12-01\new-chat-3\outputs\CN-CLIP-Fusion"
 | `4a9a141` | Add E3 multi-seed replication and detailed handoff |
 | `7a16b68` | Finalize multiseed handoff timeline |
 | `c41f359` | Implement E4 rank-biased hard-negative reranker |
+| `d42d7bd` | Record E4 results and handoff |
 
 E4 代码、CLI、测试和多种子汇总脚本已进入 `c41f359`；E4 结果、检查点和
-交接文档随后提交。
+交接文档已进入 `d42d7bd`。

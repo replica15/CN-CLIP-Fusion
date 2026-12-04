@@ -178,3 +178,4 @@ checkpoints and SHA-256 values are under `artifacts/rerankers/e4_hard_negatives`
 - E3 listwise reranker: 6e1857a Implement and evaluate E3 listwise reranker
 - E3 multi-seed replication and handoff upgrade: 4a9a141
 - E4 implementation and tests: c41f359
+- E4 results, checkpoints and handoff: d42d7bd
