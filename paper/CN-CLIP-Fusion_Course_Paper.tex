@@ -739,15 +739,6 @@ Top-50 候选限制了可恢复正例的范围，可进一步研究更深的候�
 但无法充分适应查询难度差异，可探索更低参数的分数校准方法；E6 的属性假设尚未得到图像侧验证，
 可引入视觉属性置信度作为门控条件。上述改进仍应以验证集增益和多种子稳定性作为判断依据。
 
-\vspace{0.5em}
-\noindent\textbf{作者贡献：}
-张博钰负责总体方案与实验路线设计，Chinese-CLIP 基线、文本侧 LoRA、BCE/listwise 重排和门控重排器实现，
-以及论文方法、实验和结果部分撰写；陶冶负责数据预处理与候选缓存、困难负例和残差融合实验、多种子统计与错误分析，
-以及结果图表、README 维护和论文审校。两位作者共同完成课题选题、方案讨论、实验结论分析和最终检查。
-
-\vspace{0.5em}
-\noindent\textbf{代码仓库：}\url{https://github.com/replica15/CN-CLIP-Fusion}
-
 \footnotesize
 \begin{thebibliography}{99}
 
@@ -829,5 +820,53 @@ Proceedings of the 34th International Conference on Machine Learning (ICML).
 2017: 1321--1330.
 
 \end{thebibliography}
+
+\clearpage
+\section*{附录 A：成员分工与修改点}
+\addcontentsline{toc}{section}{附录 A：成员分工与修改点}
+\markboth{附录 A：成员分工与修改点}{}
+
+\subsection*{A.1\quad 成员分工}
+
+\begin{table}[H]
+\centering
+\caption{课程项目成员分工}
+\label{tab:author-contribution}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.4cm} Y}
+\toprule
+成员 & 主要工作 \\
+\midrule
+张博钰 &
+负责项目总体方案与实验路线设计；完成 Chinese-CLIP 基线、文本侧 LoRA、BCE/listwise 重排和门控重排器实现；
+承担主要实验训练与结果整理；撰写论文的方法、实验和结果部分。 \\
+陶冶 &
+负责数据预处理与候选缓存管理；完成困难负例、残差融合和属性负实验；负责评测流程、多随机种子统计、
+置信区间与错误分析；整理结果图表、维护 README 并参与论文审校。 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+两位成员共同完成课题选题、方案讨论、实验结论分析、代码检查和论文最终校对。
+
+\subsection*{A.2\quad 相对参考文献的主要修改点}
+
+\begin{enumerate}
+  \item \textbf{参数高效适配：}在冻结图像塔的条件下，仅对文本塔 Q/V 投影加入 LoRA，
+  降低训练成本和显存占用。
+  \item \textbf{候选级列表排序：}将 pointwise BCE 扩展为完整 Top-50 候选的 listwise softmax，
+  并将同一图像的多条 caption 全部视为正例。
+  \item \textbf{困难负例训练：}在保留全部正例的基础上，加入当前最难 16 个负例和 8 个随机控制负例，
+  使优化集中于高混淆候选，同时保留随机对照。
+  \item \textbf{双塔先验残差融合：}对重排 logit 和双塔相似度分别做逐查询 z-score，
+  以 \mbox{$z(E4)+0.20z(E1)$} 的方式恢复全局先验并减少重排误伤。
+  \item \textbf{实验与应用改进：}所有超参数只在验证集选择，采用三种子配对区间；
+  进一步讨论电商素材检索、图搜文辅助和可信度分层复核等应用方案。
+\end{enumerate}
+
+\subsection*{A.3\quad 代码仓库}
+
+本项目的代码、配置和实验结果位于：
+\url{https://github.com/replica15/CN-CLIP-Fusion}。
 
 \end{document}
