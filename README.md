@@ -9,6 +9,7 @@
 - 实验、代码与结果索引：[docs/EXPERIMENT_INDEX.md](docs/EXPERIMENT_INDEX.md)
 - 验证证据：[docs/VERIFICATION.md](docs/VERIFICATION.md)
 - 已知限制：[docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md)
+- E5 实现级交接：[docs/E5_HANDOFF.md](docs/E5_HANDOFF.md)
 
 ## 当前结果
 
@@ -31,7 +32,7 @@ E5 三个随机种子的测试 R@1 均值：
 - 双向宏召回：90.9122（E4 为 90.7778）
 
 文搜图 R@1 和 MRR 相对 E4 的配对区间排除零；图搜文 R@1 与宏召回差值区间仍
-跨零。融合系数只在 valid 上选择。方法见
+跨零。融合系数只在 valid 上选择；细网格与三次留一种子验证均再次选中 0.20。方法见
 [docs/E5_RESIDUAL_FUSION.md](docs/E5_RESIDUAL_FUSION.md)，完整统计见
 [docs/E5_REPLICATION.md](docs/E5_REPLICATION.md)。
 

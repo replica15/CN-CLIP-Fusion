@@ -78,6 +78,7 @@
 - Weight selection: `scripts/select_e5_residual.py`
 - Fixed-weight evaluation: `scripts/evaluate_e5.py`
 - Multiseed aggregation: `scripts/summarize_e5_seeds.py`
+- Fine-grid stability analysis: `scripts/analyze_e5_stability.py`
 - Core code: `src/cn_clip_fusion/e5.py`
 - Formula: `z(E4_reranker_logits) + 0.20 * z(E1_Top50_scores)`
 - Normalization: independent per-query z-score over each Top-50 list
@@ -85,9 +86,15 @@
 - Single-seed result: `docs/results/E5_summary.json`
 - Multiseed result: `docs/results/E5_multiseed_summary.json`
 - Seed result files: `docs/results/seeds/E5_seed*_{valid,test}_metrics.json`
+- Fine-grid selection: `docs/results/E5_refinement_selection.json`
+- Stability analysis: `docs/results/E5_refinement_analysis.json`
 - Fusion config: `artifacts/fusion/e5_residual/config.json`
+- Detailed handoff: `docs/E5_HANDOFF.md`
 - Interpretation: T2I R@1/MRR improvements against E4 are statistically separated
   from zero; I2T R@1 and overall macro intervals still cross zero.
+- Stability: fine-grid selection and all three leave-one-seed-out folds choose
+  0.20; direction-specific tuning adds only +0.0078 validation macro recall and
+  is intentionally not adopted.
 
 ## Reproduction order
 

@@ -19,7 +19,10 @@
 - I2T R@1: 88.0000 -> 88.1667
 - Macro recall: 90.7778 -> 90.9122
 
-The configuration is stored in `config.json`. E5 does not add a neural-network
+Fine-grid and leave-one-seed-out checks also selected 0.20. Direction-specific
+weights offered only +0.0078 validation macro recall and were not adopted. The
+configuration is stored in `config.json`; detailed behavior is in
+`docs/E5_HANDOFF.md`. E5 does not add a neural-network
 checkpoint; the fusion rule is applied deterministically to E4 logits and cached
 E1 Top-50 scores.
 

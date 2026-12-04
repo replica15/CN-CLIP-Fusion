@@ -71,6 +71,7 @@ The selected weight is **0.20**.
 - [x] Evaluate the fixed weight for all three seeds.
 - [x] Generate single-seed and multiseed summaries.
 - [x] Package the textual fusion configuration.
+- [x] Re-select on a fine grid and run leave-one-seed-out stability checks.
 
 ## Validation selection
 
@@ -128,6 +129,23 @@ Image-to-text R@10 has a three-seed mean of 98.9333, which is slightly below E1'
 99.10. E5 should not be described as uniformly improving every metric over every
 prior stage.
 
+## Refinement stability
+
+A second validation-only refinement used the fine grid:
+
+```text
+0.025 step through 0.30, plus 0.35, 0.40 and 0.50
+```
+
+The global optimum remained `lambda=0.20`. Three leave-one-seed-out selections
+also chose 0.20 every time. Direction-specific tuning selected 0.35 for
+text-to-image and 0.20 for image-to-text, but its estimated validation gain over
+the shared weight was only +0.0078 macro recall. That gain is below the practical
+selection threshold, so the simpler shared weight remains authoritative.
+
+Full formulas, data flow, interfaces, result schema, failure modes and stability
+evidence are in `docs/E5_HANDOFF.md`.
+
 ## Resources
 
 - No model training.
@@ -137,6 +155,10 @@ prior stage.
 - Per-split test bundle times: 1.23-1.38 seconds per checkpoint.
 
 ## Artifacts
+
+- Fine-grid selection: `docs/results/E5_refinement_selection.json`
+- Stability analysis: `docs/results/E5_refinement_analysis.json`
+- Detailed implementation handoff: `docs/E5_HANDOFF.md`
 
 - Weight selection and full validation curve: `docs/results/E5_selection.json`
 - Single-seed summary: `docs/results/E5_summary.json`

@@ -20,7 +20,7 @@
 |---|---|
 | 当前权威目录 | `D:/codex file/2026-12-04/new-chat/outputs/CN-CLIP-Fusion` |
 | Git 分支 | `main` |
-| 当前阶段 | E0/E1/E2/E3/E4/E5 完成；E5 已完成 3 个随机种子融合评测 |
+| 当前阶段 | E0/E1/E2/E3/E4/E5 完成；E5 已完成细网格与留一种子稳定性复核 |
 | 下一阶段 | E6：属性感知或结构化文本辅助的双向重排 |
 | GPU | NVIDIA GeForce RTX 4060 Laptop，8 GB |
 | 当前测试主结果 | E5 三种子 T2I R@1 = 72.7733；I2T R@1 = 88.1667 |
@@ -217,6 +217,9 @@ PEFT 0.4.0 的元数据要求 torch>=1.13，但 E1-E5 已在 torch 1.12.1 上完
 - 三种子测试 R@1：T2I 72.7733，I2T 88.1667；macro 90.9122。
 - 资源：无训练；评测峰值 152.0 MiB allocated / 166.0 MiB reserved。
 - 融合配置：[`artifacts/fusion/e5_residual/config.json`](artifacts/fusion/e5_residual/config.json)
+- 细网格选择：[`docs/results/E5_refinement_selection.json`](docs/results/E5_refinement_selection.json)
+- 稳定性分析：[`docs/results/E5_refinement_analysis.json`](docs/results/E5_refinement_analysis.json)
+- 实现级交接：[`docs/E5_HANDOFF.md`](docs/E5_HANDOFF.md)
 - 详细报告：[`docs/E5_RESIDUAL_FUSION.md`](docs/E5_RESIDUAL_FUSION.md)
 - 多种子报告：[`docs/E5_REPLICATION.md`](docs/E5_REPLICATION.md)
 - 选择曲线：[`docs/results/E5_selection.json`](docs/results/E5_selection.json)
@@ -303,7 +306,8 @@ cd "D:\codex file\2026-12-01\new-chat-3\outputs\CN-CLIP-Fusion"
 - E3 seeds 42/43/44 使用固定配置完成复现。
 - E4 硬负样例选择、多正例损失和三种子训练/评测完成。
 - E4 seed 42/43/44 各自只用 valid 选点，随后评测固定检查点。
-- E5 残差函数、系数选择、三种子评测和配置工件完成。
+- E5 残差函数、粗/细网格选择、三种子评测和配置工件完成。
+- E5 三次留一种子验证均选择 λ=0.20；方向特异权重未采用。
 - 当前测试日志：`logs/smoke-tests.txt`。
 
 验证细节见 [`docs/VERIFICATION.md`](docs/VERIFICATION.md)。

@@ -186,9 +186,13 @@ checkpoints and SHA-256 values are under `artifacts/rerankers/e4_hard_negatives`
 - Test I2T R@1 paired delta vs E4: +0.1667, 95% CI [-0.7057, 1.0391]
 - Test macro paired delta vs E4: +0.1344, 95% CI [-0.0102, 0.2791]
 - Peak evaluation allocation: 152.0 MiB; reservation: 166.0 MiB
+- Fine validation grid: 16 weights from 0 to 0.50; selected 0.20 again
+- Leave-one-seed-out folds: 42, 43 and 44 all select 0.20
+- Direction-specific peaks: T2I 0.35, I2T 0.20
+- Direction-specific validation gain over shared weight: +0.0078 macro recall
 - No model training was performed for E5
 
-The final migrated-checkout test run logged 17 passing tests in 15.641 seconds.
+The final migrated-checkout test run logged 17 passing tests in 11.358 seconds.
 Asset and split verification passed in `scripts/check_assets.py`.
 
 ## Git
@@ -205,3 +209,4 @@ Asset and split verification passed in `scripts/check_assets.py`.
 - E4 results, checkpoints and handoff: d42d7bd
 - E5 implementation and tests: 859262b
 - E5 results, migration and handoff: 82202e0
+- E5 fine-grid and stability analysis code: 7d62a54

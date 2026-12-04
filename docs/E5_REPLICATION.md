@@ -50,6 +50,23 @@ At the selected weight:
 The validation macro interval excludes zero, which motivated selecting 0.20.
 Test uncertainty is larger, as expected.
 
+## Fine-grid and selection stability
+
+The fine validation grid selected 0.20 again. Leave-one-seed-out results:
+
+| Held-out seed | Weight selected by other two seeds | Held-out macro recall |
+|---:|---:|---:|
+| 42 | 0.20 | 88.3867 |
+| 43 | 0.20 | 88.2400 |
+| 44 | 0.20 | 88.3367 |
+
+Direction-specific peaks were 0.35 for text-to-image and 0.20 for image-to-text.
+Their theoretical combined validation macro recall is 88.3289, only +0.0078 over
+the shared 0.20 result. The extra direction parameter is therefore not adopted.
+
+Detailed selection behavior and the complete fine-grid curve are in
+`docs/E5_HANDOFF.md` and `docs/results/E5_refinement_analysis.json`.
+
 ## Limitations
 
 - Only three seeds are available.
@@ -63,6 +80,10 @@ Test uncertainty is larger, as expected.
   still requires copying or regenerating those ignored experiment assets.
 
 ## Artifacts
+
+- Fine-grid selection: `docs/results/E5_refinement_selection.json`
+- Stability analysis: `docs/results/E5_refinement_analysis.json`
+- Detailed handoff: `docs/E5_HANDOFF.md`
 
 - Selection: `docs/results/E5_selection.json`
 - Single-seed summary: `docs/results/E5_summary.json`

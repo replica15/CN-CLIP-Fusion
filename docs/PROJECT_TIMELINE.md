@@ -147,7 +147,9 @@ E4 multiseed conclusion:
 | 2026-12-04 11:06-11:15 | Evaluated lambda grid on validation only for three seeds. | Selected lambda 0.20; validation macro recall 88.1456 -> 88.3211. |
 | 2026-12-04 11:16-11:20 | Evaluated the fixed lambda on valid/test for seeds 42/43/44. | Test T2I R@1 mean 72.7733; I2T R@1 mean 88.1667. |
 | 2026-12-04 11:20-11:25 | Generated single-seed, multiseed and fusion-config artifacts. | `docs/results/E5_*.json`, `artifacts/fusion/e5_residual/config.json`. |
-| 2026-12-04 11:25-11:40 | Re-ran complete tests and asset verification in the migrated checkout. | 17 tests passed in 15.641 s; assets and all LMDB split counts passed. |
+| 2026-12-04 11:25-11:40 | Re-ran complete tests and asset verification in the migrated checkout. | 17 tests passed in 11.358 s; assets and all LMDB split counts passed. |
+| 2026-12-04 11:42-12:10 | Ran E5 fine-grid, direction-specific and leave-one-seed-out stability analysis. | Global weight remains 0.20; all three leave-one-seed-out folds select 0.20. |
+| 2026-12-04 12:10 | Added implementation-level E5 handoff with formulas, data flow, interfaces, schemas and failure modes. | `docs/E5_HANDOFF.md`, `docs/results/E5_refinement_analysis.json`. |
 
 E5 multiseed conclusion:
 
@@ -159,6 +161,9 @@ E5 multiseed conclusion:
 - Test macro recall: 90.7778 -> 90.9122, paired delta +0.1344 with 95% CI
   [-0.0102, 0.2791].
 - Image-to-text R@10 remains slightly below E1 and must not be hidden.
+- Fine-grid and leave-one-seed-out checks re-select the shared weight 0.20.
+- Direction-specific weights add only +0.0078 validation macro recall and are not
+  adopted.
 
 ## 11. Current handoff state
 
@@ -183,3 +188,4 @@ bidirectional reranking. Before E6:
 | 23:10 | Added E3 seed-43/44 checkpoints and aggregate confidence intervals. | Commit `4a9a141`. |
 | 2026-12-04 10:40 | Added E4 reports, seed results, checkpoint notes, status, index, timeline and verification updates. | E4 handoff commit `d42d7bd`. |
 | 2026-12-04 11:40 | Added E5 reports, migration notes, result summaries and validation records. | E5 handoff commit `82202e0`. |
+| 2026-12-04 12:10 | Added fine-grid stability evidence and implementation-level E5 handoff. | E5 refinement handoff commit. |

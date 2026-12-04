@@ -15,24 +15,40 @@
       "path": "artifacts/rerankers/e4_hard_negatives/final.pt",
       "sha256": "35f26ec2f4fcec68f35efaca9c4429e332e37161aeff7b91886c08810dbd0caa",
       "bundle_seconds": 4.394,
-      "peak_allocated_mib": 152.0,
-      "peak_reserved_mib": 166.0
+      "peak_allocated_mib": 152,
+      "peak_reserved_mib": 166
     },
     "43": {
       "path": "artifacts/rerankers/e4_hard_negatives/seed_43.pt",
       "sha256": "75dcccf93c98391dcf9a33271ee01ad7414c2bbedf90b45d321f8e3777618429",
       "bundle_seconds": 1.533,
-      "peak_allocated_mib": 152.0,
-      "peak_reserved_mib": 166.0
+      "peak_allocated_mib": 152,
+      "peak_reserved_mib": 166
     },
     "44": {
       "path": "artifacts/rerankers/e4_hard_negatives/seed_44.pt",
       "sha256": "d18ee922d02f8ffddd582fac155dcff20f1fab06e35073a56659bccacbb9cabc",
       "bundle_seconds": 1.423,
-      "peak_allocated_mib": 152.0,
-      "peak_reserved_mib": 166.0
+      "peak_allocated_mib": 152,
+      "peak_reserved_mib": 166
     }
   },
   "single_seed_summary": "docs/results/E5_summary.json",
-  "multiseed_summary": "docs/results/E5_multiseed_summary.json"
+  "multiseed_summary": "docs/results/E5_multiseed_summary.json",
+  "refinement": {
+    "global_weight_reselected": 0.2,
+    "fine_grid_file": "docs/results/E5_refinement_selection.json",
+    "analysis_file": "docs/results/E5_refinement_analysis.json",
+    "leave_one_seed_out_weights": [
+      0.2,
+      0.2,
+      0.2
+    ],
+    "direction_specific_optima": {
+      "text_to_image": 0.35,
+      "image_to_text": 0.2
+    },
+    "direction_specific_gain_over_shared": 0.0078,
+    "decision": "Keep shared weight 0.20; direction-specific gain is below practical threshold."
+  }
 }

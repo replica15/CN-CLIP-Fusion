@@ -55,6 +55,15 @@ Top-50. This is documented rather than hidden. E4 retained this candidate depth
 and focused on rank-biased hard-negative selection; it did not test deeper
 training candidates.
 
+## E5 weight stability
+
+The fine-grid global optimum is 0.20, and every leave-one-seed-out fold selects
+0.20. Direction-specific weights select 0.35 for T2I and 0.20 for I2T, but the
+estimated combined validation macro gain is only +0.0078 over the shared weight.
+That is too small to justify an additional tuned parameter. Do not change the
+shared weight based on test metrics or on this negligible direction-specific
+validation difference.
+
 ## E5 evidence against E4
 
 E5 improves the three-seed point estimates, but the statistical evidence is not
