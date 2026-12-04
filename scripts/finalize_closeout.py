@@ -1,0 +1,198 @@
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+from pathlib import Path
+from typing import Any
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+RESULTS = PROJECT_ROOT / "docs" / "results"
+DESTINATION = RESULTS / "CLOSEOUT_validation.json"
+
+
+def sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(8 * 1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def read_json(path: Path) -> dict:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def relative(path: Path) -> str:
+    return path.relative_to(PROJECT_ROOT).as_posix()
+
+
+def markdown_files() -> list[Path]:
+    output = []
+    for path in PROJECT_ROOT.rglob("*.md"):
+        relative_parts = set(path.relative_to(PROJECT_ROOT).parts)
+        if relative_parts.intersection({".git", ".venv", "vendor", "node_modules"}):
+            continue
+        output.append(path)
+    return sorted(output)
+
+
+def check_markdown_links() -> dict:
+    missing = []
+    checked = 0
+    for path in markdown_files():
+        text = path.read_text(encoding="utf-8")
+        for match in re.finditer(r"!?\[[^\]]*\]\(([^)]+)\)", text):
+            target = match.group(1).strip()
+            if target.startswith("<") and target.endswith(">"):
+                target = target[1:-1]
+            if re.match(r"^(https?:|#|mailto:|codex:|file:)", target):
+                continue
+            target = re.split(r"[?#]", target, maxsplit=1)[0]
+            if not target:
+                continue
+            checked += 1
+            resolved = Path(target)
+            if not resolved.is_absolute():
+                resolved = path.parent / target
+            if not resolved.exists():
+                missing.append(
+                    {
+                        "file": relative(path),
+                        "target": target,
+                    }
+                )
+    return {
+        "markdown_files": len(markdown_files()),
+        "relative_links": checked,
+        "missing": missing,
+    }
+
+
+def main() -> None:
+    required = [
+        "PROJECT_LOCATION.md",
+        "PROJECT_STATUS.md",
+        "docs/E5_HANDOFF.md",
+        "docs/E6_HANDOFF.md",
+        "docs/results/E4_multiseed_summary.json",
+        "docs/results/E5_multiseed_summary.json",
+        "docs/results/E5_refinement_analysis.json",
+        "docs/results/E5_error_analysis.json",
+        "docs/results/E6_summary.json",
+        "artifacts/fusion/e5_residual/config.json",
+        "artifacts/fusion/e6_attributes/config.json",
+        "artifacts/rerankers/e4_hard_negatives/final.pt",
+    ]
+    missing_required = [
+        value for value in required if not (PROJECT_ROOT / value).is_file()
+    ]
+
+    json_errors = []
+    json_files = sorted(RESULTS.rglob("*.json"))
+    for path in json_files:
+        try:
+            read_json(path)
+        except Exception as error:
+            json_errors.append({"path": relative(path), "error": str(error)})
+
+    link_check = check_markdown_links()
+    e5_summary = read_json(RESULTS / "E5_multiseed_summary.json")
+    e6_summary = read_json(RESULTS / "E6_summary.json")
+    e5_config = read_json(PROJECT_ROOT / "artifacts/fusion/e5_residual/config.json")
+    e6_config = read_json(PROJECT_ROOT / "artifacts/fusion/e6_attributes/config.json")
+
+    artifact_paths = [
+        PROJECT_ROOT / "artifacts/adapters/e1_text_lora/final.pt",
+        PROJECT_ROOT / "artifacts/rerankers/e2_bce/final.pt",
+        PROJECT_ROOT / "artifacts/rerankers/e3_listwise/final.pt",
+        PROJECT_ROOT / "artifacts/rerankers/e3_listwise/seed_43.pt",
+        PROJECT_ROOT / "artifacts/rerankers/e3_listwise/seed_44.pt",
+        PROJECT_ROOT / "artifacts/rerankers/e4_hard_negatives/final.pt",
+        PROJECT_ROOT / "artifacts/rerankers/e4_hard_negatives/seed_43.pt",
+        PROJECT_ROOT / "artifacts/rerankers/e4_hard_negatives/seed_44.pt",
+    ]
+    artifacts = {
+        relative(path): {
+            "size": path.stat().st_size,
+            "sha256": sha256_file(path),
+        }
+        for path in artifact_paths
+    }
+
+    semantic_errors = []
+    if e5_config.get("residual_weight") != 0.2:
+        semantic_errors.append("E5 primary residual weight is not 0.20")
+    if e5_summary.get("macro_mean_recall", {}).get("test", {}).get("mean") != 90.9122:
+        semantic_errors.append("E5 test macro recall does not match 90.9122")
+    if e6_summary.get("selected_attribute_weight") != 0:
+        semantic_errors.append("E6 selected weight is not zero")
+    if e6_summary.get("test_evaluated") is not False:
+        semantic_errors.append("E6 unexpectedly evaluated test")
+    if e6_config.get("status") != "rejected":
+        semantic_errors.append("E6 config status is not rejected")
+    if (RESULTS / "E6_test_metrics.json").exists():
+        semantic_errors.append("Unexpected E6 test metrics file exists")
+
+    checks = {
+        "required_files": {
+            "ok": not missing_required,
+            "missing": missing_required,
+        },
+        "json_parse": {
+            "ok": not json_errors,
+            "files": len(json_files),
+            "errors": json_errors,
+        },
+        "markdown_links": {
+            "ok": not link_check["missing"],
+            **link_check,
+        },
+        "semantics": {
+            "ok": not semantic_errors,
+            "errors": semantic_errors,
+        },
+    }
+    output: dict[str, Any] = {
+        "experiment": "CN-CLIP-Fusion-closeout-validation",
+        "project_root": str(PROJECT_ROOT),
+        "checks": checks,
+        "overall_ok": all(check["ok"] for check in checks.values()),
+        "primary_method": {
+            "name": "E5 residual fusion",
+            "residual_weight": 0.2,
+            "test_t2i_R1": e5_summary["aggregates"]["test"][
+                "text_to_image"
+            ]["R@1"]["mean"],
+            "test_i2t_R1": e5_summary["aggregates"]["test"][
+                "image_to_text"
+            ]["R@1"]["mean"],
+            "test_macro_recall": e5_summary["macro_mean_recall"]["test"][
+                "mean"
+            ],
+        },
+        "rejected_method": {
+            "name": "E6 structured attributes",
+            "selected_weight": e6_summary["selected_attribute_weight"],
+            "test_evaluated": e6_summary["test_evaluated"],
+            "reason": e6_summary["test_not_evaluated_reason"],
+        },
+        "artifacts": artifacts,
+        "key_result_files": {
+            "E5 selection": "docs/results/E5_selection.json",
+            "E5 refinement": "docs/results/E5_refinement_analysis.json",
+            "E5 error analysis": "docs/results/E5_error_analysis.json",
+            "E5 multiseed": "docs/results/E5_multiseed_summary.json",
+            "E6 selection": "docs/results/E6_selection.json",
+            "E6 negative summary": "docs/results/E6_summary.json",
+        },
+    }
+    DESTINATION.write_text(
+        json.dumps(output, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    print(json.dumps(output, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()

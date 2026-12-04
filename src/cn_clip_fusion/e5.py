@@ -166,10 +166,10 @@ def build_fusion_score_bundle(
     )
 
 
-def metrics_from_fusion_bundle(
+def ranks_from_fusion_bundle(
     bundle: FusionScoreBundle,
     residual_weight: float,
-) -> Dict[str, Any]:
+) -> Dict[str, np.ndarray]:
     i2t_fused = fuse_residual_scores(
         bundle.i2t_reranker_scores,
         bundle.i2t.scores,
@@ -180,20 +180,29 @@ def metrics_from_fusion_bundle(
         bundle.t2i.scores,
         residual_weight,
     )
-    i2t_ranks = _candidate_reranked_ranks(
-        i2t_fused,
-        bundle.i2t.positive_mask,
-        bundle.baseline_ranks["i2t_ranks"],
-    )
-    t2i_ranks = _candidate_reranked_ranks(
-        t2i_fused,
-        bundle.t2i.positive_mask,
-        bundle.baseline_ranks["t2i_ranks"],
-    )
+    return {
+        "i2t_ranks": _candidate_reranked_ranks(
+            i2t_fused,
+            bundle.i2t.positive_mask,
+            bundle.baseline_ranks["i2t_ranks"],
+        ),
+        "t2i_ranks": _candidate_reranked_ranks(
+            t2i_fused,
+            bundle.t2i.positive_mask,
+            bundle.baseline_ranks["t2i_ranks"],
+        ),
+    }
+
+
+def metrics_from_fusion_bundle(
+    bundle: FusionScoreBundle,
+    residual_weight: float,
+) -> Dict[str, Any]:
+    ranks = ranks_from_fusion_bundle(bundle, residual_weight)
     return {
         "count": bundle.baseline_metrics["count"],
-        "text_to_image": _rank_summary(t2i_ranks),
-        "image_to_text": _rank_summary(i2t_ranks),
+        "text_to_image": _rank_summary(ranks["t2i_ranks"]),
+        "image_to_text": _rank_summary(ranks["i2t_ranks"]),
     }
 
 
