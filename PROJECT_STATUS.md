@@ -20,12 +20,12 @@
 |---|---|
 | 当前权威目录 | `D:/codex file/2026-12-01/new-chat-3/outputs/CN-CLIP-Fusion` |
 | Git 分支 | `main` |
-| 当前阶段 | E0/E1/E2/E3 完成；E3 已完成 3 个随机种子复现 |
-| 下一阶段 | E4：在 E3 listwise softmax 上加入排名偏置硬负样例 |
+| 当前阶段 | E0/E1/E2/E3/E4 完成；E4 已完成 3 个随机种子复现 |
+| 下一阶段 | E5：探索 E3/E4 重排分数与双塔先验的残差融合 |
 | GPU | NVIDIA GeForce RTX 4060 Laptop，8 GB |
-| 当前测试主结果 | E3 三种子 T2I R@1 = 72.0533；I2T R@1 = 87.4667 |
-| 当前主重排器 | `artifacts/rerankers/e3_listwise/final.pt`（seed 42） |
-| 测试通过数 | 12 |
+| 当前测试主结果 | E4 三种子 T2I R@1 = 72.3400；I2T R@1 = 88.0000 |
+| 当前主重排器 | `artifacts/rerankers/e4_hard_negatives/final.pt`（seed 42，step 600） |
+| 测试通过数 | 14 |
 | 工作区状态 | 以最终 Git 提交后的 `git status` 为准 |
 
 ## 项目位置迁移
@@ -46,6 +46,7 @@
 | E1 | 文本侧 LoRA | 完成 | 69.54 | 86.00 | 双向均显著优于 E0 |
 | E2 | Top-50 门控 MLP + BCE | 完成，负结果 | 69.28 | 85.90 | 直接替换双塔分数不稳定 |
 | E3 | Top-50 listwise softmax | 完成 | 72.16 | 87.30 | seed-42 主结果；多种子均值见下 |
+| E4 | E3 热启动 + 排名偏置硬负样例 | 完成 | 72.30 | 88.20 | seed-42 主结果；三种子均值见下 |
 
 E3 三种子测试均值：
 
@@ -57,6 +58,18 @@ E3 三种子测试均值：
 
 两个方向的 R@1 与 MRR 区间均排除零。图搜文 R@5/R@10 的提升跨种子不稳定，
 不能在报告中宣称所有 R@K 指标均有稳健提升。
+
+E4 三种子测试均值：
+
+| 指标 | E1 基线 | E4 均值 ± 标准差 | E4 95% t 区间 | 对 E3 配对差值 | 差值 95% 区间 |
+|---|---:|---:|---:|---:|---:|
+| 文搜图 R@1 | 69.58 | 72.3400 ± 0.0529 | [72.2086, 72.4714] | +0.2867 | [-0.5226, 1.0960] |
+| 图搜文 R@1 | 86.00 | 88.0000 ± 0.2000 | [87.5032, 88.4968] | +0.5333 | [-0.3391, 1.4057] |
+| 双向宏平均召回 | 89.86 | 90.7778 ± 0.0574 | [90.6352, 90.9203] | +0.2556 | [-0.2910, 0.8021] |
+
+三个种子的 R@1 和宏平均点估计均高于 E3，但对 E3 的配对 95% 区间仍跨零。
+因此当前结论是 E4 对 E1 稳健，对 E3 呈一致性正向信号，尚不足以宣称统计
+显著优于 E3。
 
 ## 数据状态
 
@@ -96,7 +109,7 @@ Flickr30K-CN 位于 `datasets/Flickr30k-CN`：
 注意：原复制环境的 Python 3.9.13 无法加载 SSL；项目改为同 minor ABI 的
 Python 3.9.25 加载器。原始 `pyvenv.cfg` 保存为 `.venv/pyvenv.cfg.before-dl`。
 
-PEFT 0.4.0 的元数据要求 torch>=1.13，但 E1-E3 已在 torch 1.12.1 上完成
+PEFT 0.4.0 的元数据要求 torch>=1.13，但 E1-E4 已在 torch 1.12.1 上完成
 训练、保存、加载与评测。该元数据差异仍存在，报告复现时应保留同一环境。
 
 ## E0 交接
@@ -159,6 +172,26 @@ PEFT 0.4.0 的元数据要求 torch>=1.13，但 E1-E3 已在 torch 1.12.1 上完
 - 汇总：[`docs/results/E3_summary.json`](docs/results/E3_summary.json)
 - 多种子汇总：[`docs/results/E3_multiseed_summary.json`](docs/results/E3_multiseed_summary.json)
 
+## E4 交接
+
+- 方法：从固定 E3 seed-42 检查点热启动，保留全部正例。
+- 负例选择：当前模型 detached logits 中最难的 16 个负例，加 8 个均匀随机
+  对照负例；其余负例仅在训练该步屏蔽。
+- 训练目标：采样子集上的 listwise softmax，温度 0.10。
+- 训练：10 epochs、1,400 steps、batch 1,024 groups、学习率 0.0002。
+- seed-42 选中 step 600；valid 宏召回 88.1800，相对 E3 +0.3867。
+- seed-42 测试：T2I `72.30/91.68/95.78`，I2T `88.20/98.20/98.90`。
+- seed-42 相对 E3：T2I R@1 +0.14、I2T R@1 +0.90；I2T R@10 -0.20。
+- 三种子测试 R@1 均值：T2I 72.3400，I2T 88.0000。
+- 硬件：训练峰值 1,059.5 MiB allocated；评测峰值 152.0 MiB。
+- 主重排器：[`artifacts/rerankers/e4_hard_negatives/final.pt`](artifacts/rerankers/e4_hard_negatives/final.pt)
+- seed-43：[`artifacts/rerankers/e4_hard_negatives/seed_43.pt`](artifacts/rerankers/e4_hard_negatives/seed_43.pt)
+- seed-44：[`artifacts/rerankers/e4_hard_negatives/seed_44.pt`](artifacts/rerankers/e4_hard_negatives/seed_44.pt)
+- 详细报告：[`docs/E4_HARD_NEGATIVES.md`](docs/E4_HARD_NEGATIVES.md)
+- 多种子报告：[`docs/E4_REPLICATION.md`](docs/E4_REPLICATION.md)
+- 单种子汇总：[`docs/results/E4_summary.json`](docs/results/E4_summary.json)
+- 多种子汇总：[`docs/results/E4_multiseed_summary.json`](docs/results/E4_multiseed_summary.json)
+
 ## 关键资产哈希
 
 | 资产 | SHA-256 |
@@ -171,6 +204,9 @@ PEFT 0.4.0 的元数据要求 torch>=1.13，但 E1-E3 已在 torch 1.12.1 上完
 | E3 listwise seed 42 | `886d4dba9c4447fec646f34513d185dee4dd6f1d3b6f19ecaee4d4d976432855` |
 | E3 listwise seed 43 | `2a2c56ab603e0bafcead4ae622a6e602ae998a94df1d2350f17d066bd5815c` |
 | E3 listwise seed 44 | `883d29672ae21e276bbbbf6d87114aae5cf3ac5ce780cdf4dc99475818e13467` |
+| E4 hard-negative seed 42 | `35f26ec2f4fcec68f35efaca9c4429e332e37161aeff7b91886c08810dbd0caa` |
+| E4 hard-negative seed 43 | `75dcccf93c98391dcf9a33271ee01ad7414c2bbedf90b45d321f8e3777618429` |
+| E4 hard-negative seed 44 | `d18ee922d02f8ffddd582fac155dcff20f1fab06e35073a56659bccacbb9cabc` |
 
 ## 复现顺序
 
@@ -203,18 +239,32 @@ cd "D:\codex file\2026-12-01\new-chat-3\outputs\CN-CLIP-Fusion"
 .\.venv\Scripts\python.exe scripts\train_e3.py --output-dir experiments\E3\seed_43 --temperature 0.10 --batch-groups 1024 --max-epochs 20 --seed 43
 .\.venv\Scripts\python.exe scripts\train_e3.py --output-dir experiments\E3\seed_44 --temperature 0.10 --batch-groups 1024 --max-epochs 20 --seed 44
 .\.venv\Scripts\python.exe scripts\summarize_e3_seeds.py
+
+# E4 seeds 42/43/44
+.\.venv\Scripts\python.exe scripts\train_e4.py --output-dir experiments\E4\seed_42 --seed 42 --max-epochs 10
+.\.venv\Scripts\python.exe scripts\train_e4.py --output-dir experiments\E4\seed_43 --seed 43 --max-epochs 10
+.\.venv\Scripts\python.exe scripts\train_e4.py --output-dir experiments\E4\seed_44 --seed 44 --max-epochs 10
+.\.venv\Scripts\python.exe scripts\select_e4_checkpoint.py --run-dirs experiments\E4\seed_42 --output docs\results\seeds\E4_seed42_selection.json
+.\.venv\Scripts\python.exe scripts\select_e4_checkpoint.py --run-dirs experiments\E4\seed_43 --output docs\results\seeds\E4_seed43_selection.json
+.\.venv\Scripts\python.exe scripts\select_e4_checkpoint.py --run-dirs experiments\E4\seed_44 --output docs\results\seeds\E4_seed44_selection.json
+.\.venv\Scripts\python.exe scripts\evaluate_e4.py --checkpoint experiments\E4\seed_42\checkpoints\step_000600.pt --splits valid,test --output-dir docs\results\seeds --prefix E4_seed42
+.\.venv\Scripts\python.exe scripts\evaluate_e4.py --checkpoint experiments\E4\seed_43\checkpoints\step_001300.pt --splits valid,test --output-dir docs\results\seeds --prefix E4_seed43
+.\.venv\Scripts\python.exe scripts\evaluate_e4.py --checkpoint experiments\E4\seed_44\checkpoints\step_000200.pt --splits valid,test --output-dir docs\results\seeds --prefix E4_seed44
+.\.venv\Scripts\python.exe scripts\summarize_e4_seeds.py
 ```
 
 测试集只在每个实验最终检查点固定后使用。不要根据 test 结果回调超参数。
 
 ## 验证状态
 
-- 12 个自动测试全部通过。
+- 14 个自动测试全部通过。
 - E0 官方脚本与项目实现指标完全一致。
 - E1 训练、保存、加载、valid/test 评测完成。
 - E2 候选、重排、valid 选择、test 评测完成。
 - E3 双向候选、listwise 训练、valid 选择、test 评测完成。
 - E3 seeds 42/43/44 使用固定配置完成复现。
+- E4 硬负样例选择、多正例损失和三种子训练/评测完成。
+- E4 seed 42/43/44 各自只用 valid 选点，随后评测固定检查点。
 - 当前测试日志：`logs/smoke-tests.txt`。
 
 验证细节见 [`docs/VERIFICATION.md`](docs/VERIFICATION.md)。
@@ -228,6 +278,10 @@ cd "D:\codex file\2026-12-01\new-chat-3\outputs\CN-CLIP-Fusion"
 4. `tau=0.07` 与 `0.10` 的 3-epoch 结果非常接近；最终只延长训练了 `0.10`。
 5. E2 是负结果，不应从仓库删除；它是 E3 和 E5 的必要对照。
 6. 原始课程目录仍不可写；只能从当前权威目录向原始目录执行有权限的同步。
+7. E4 三种子的 R@1 点估计均高于 E3，但同种子配对 95% 区间跨零；不能写成
+   已经证明 E4 显著优于 E3。
+8. E4 选中检查点在 step 200 至 1,300 之间变化，说明验证轨迹仍有明显种子差异。
+9. E4 的图搜文 R@10 三种子均值略低于 E3，不能宣称所有 R@K 指标全面提升。
 
 ## 交接规程
 
@@ -259,5 +313,8 @@ cd "D:\codex file\2026-12-01\new-chat-3\outputs\CN-CLIP-Fusion"
 | `6e1857a` | Implement and evaluate E3 listwise reranker |
 | `7ec7d50` | Record E3 handoff commit |
 | `4a9a141` | Add E3 multi-seed replication and detailed handoff |
+| `7a16b68` | Finalize multiseed handoff timeline |
+| `c41f359` | Implement E4 rank-biased hard-negative reranker |
 
-当前交接文档、E3 多种子统计和 seed 43/44 检查点已进入 `4a9a141`。
+E4 代码、CLI、测试和多种子汇总脚本已进入 `c41f359`；E4 结果、检查点和
+交接文档随后提交。

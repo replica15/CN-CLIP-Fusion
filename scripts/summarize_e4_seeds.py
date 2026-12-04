@@ -84,12 +84,24 @@ def read_json(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def seed_result_path(seed: int, split: str) -> Path:
+    candidates = (
+        SEED_RESULTS / f"E4_seed{seed}_{split}.json",
+        SEED_RESULTS / f"E4_seed{seed}_{split}_metrics.json",
+    )
+    for path in candidates:
+        if path.is_file():
+            return path
+    raise FileNotFoundError(
+        f"Missing E4 seed {seed} {split} result; tried: "
+        + ", ".join(str(path) for path in candidates)
+    )
+
+
 def main() -> None:
     e4_results = {
         seed: {
-            split: read_json(
-                SEED_RESULTS / f"E4_seed{seed}_{split}.json"
-            )
+            split: read_json(seed_result_path(seed, split))
             for split in SPLITS
         }
         for seed in SEEDS

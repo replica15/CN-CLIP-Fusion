@@ -1,6 +1,6 @@
 # Verification Record
 
-Date: 2026-12-01, Asia/Shanghai
+Date: 2026-12-01 through 2026-12-04, Asia/Shanghai
 
 ## Asset verification
 
@@ -47,7 +47,7 @@ Date: 2026-12-01, Asia/Shanghai
 
 ## Test suite
 
-All 12 tests passed after adding E0/E1/E2/E3 metric tests:
+All 14 tests passed after adding E0/E1/E2/E3/E4 metric and reranker tests:
 - Environment versions, project prefix, and CUDA visibility
 - LMDB open and record checks for all splits
 - Local checkpoint loading and GPU inference
@@ -60,6 +60,8 @@ All 12 tests passed after adding E0/E1/E2/E3 metric tests:
 - E2 candidate reranking rank test
 - E3 listwise positive-preference test
 - E3 multiple-positive listwise test
+- E4 positive retention and hardest-negative selection test
+- E4 finite multi-positive hard-negative sampled loss and backward test
 
 The full unittest output is in logs/smoke-tests.txt and ignored by Git.
 
@@ -141,6 +143,30 @@ The selected reranker is packaged at
 Seed checkpoints are `final.pt` (seed 42), `seed_43.pt` and `seed_44.pt` under
 `artifacts/rerankers/e3_listwise`.
 
+## E4 rank-biased hard negatives
+
+- Initialization: fixed E3 seed-42 final checkpoint
+- Per group: all positives, 16 current hardest negatives, 8 uniform controls
+- Training: 10 epochs, 1,400 steps, batch 1,024 groups, learning rate 0.0002
+- Seed selected checkpoints: 42/43/44 = step 600/1,300/200
+- Training peak allocated: 1,059.5 MiB for every seed
+- Evaluated checkpoint peak allocated: 152.0 MiB
+- Seed-42 validation macro recall: 88.1800 versus 87.7933 for E3
+- Seed-42 test T2I R@1: 72.16 -> 72.30
+- Seed-42 test I2T R@1: 87.30 -> 88.20
+- Three-seed test T2I R@1: 72.3400 mean; paired delta vs E3 +0.2867 with
+  95% CI [-0.5226, 1.0960]
+- Three-seed test I2T R@1: 88.0000 mean; paired delta vs E3 +0.5333 with
+  95% CI [-0.3391, 1.4057]
+- Three-seed test macro recall: 90.7778 mean; paired delta vs E3 +0.2556 with
+  95% CI [-0.2910, 0.8021]
+- E4 R@1 confidence intervals remain above the E1 baseline
+- Every seed has positive R@1 point-estimate deltas against E3, but the paired
+  intervals cross zero
+
+The final test suite run logged 14 passing tests in 7.613 seconds. Packaged E4
+checkpoints and SHA-256 values are under `artifacts/rerankers/e4_hard_negatives`.
+
 ## Git
 
 - Branch: main
@@ -151,3 +177,4 @@ Seed checkpoints are `final.pt` (seed 42), `seed_43.pt` and `seed_44.pt` under
 - E2 BCE reranker: 64124b1 Implement and evaluate E2 BCE reranker
 - E3 listwise reranker: 6e1857a Implement and evaluate E3 listwise reranker
 - E3 multi-seed replication and handoff upgrade: 4a9a141
+- E4 implementation and tests: c41f359

@@ -11,9 +11,10 @@ All experiments run from:
 E2 adds a lightweight pointwise BCE reranker on top of the E1 dual encoder. It
 answers whether local image-text pair interaction helps after text-side LoRA.
 
-Hard-negative rank-biased sampling is deliberately reserved for E4. E2 samples
-uniform negative texts from the Top-50 candidates while excluding every caption
-belonging to the query image.
+Hard-negative rank-biased sampling was deliberately reserved for E4, now
+documented in `docs/E4_HARD_NEGATIVES.md`. E2 samples uniform negative texts
+from the Top-50 candidates while excluding every caption belonging to the query
+image.
 
 ## Features
 

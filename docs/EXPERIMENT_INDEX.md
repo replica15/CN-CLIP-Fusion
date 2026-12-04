@@ -8,6 +8,7 @@
 | E1 | Decoupled text-side LoRA | Complete | Test T2I/I2T R@1 = 69.54 / 86.00 | `docs/E1_TEXT_LORA.md` |
 | E2 | Top-50 gated MLP with pointwise BCE | Complete, negative | Direct score replacement did not improve test macro recall | `docs/E2_BCE_RERANKER.md` |
 | E3 | Top-50 listwise softmax | Complete | 3-seed test T2I/I2T R@1 = 72.0533 / 87.4667 | `docs/E3_LISTWISE.md`, `docs/E3_REPLICATION.md` |
+| E4 | E3 initialized rank-biased hard negatives | Complete | 3-seed test T2I/I2T R@1 = 72.3400 / 88.0000 | `docs/E4_HARD_NEGATIVES.md`, `docs/E4_REPLICATION.md` |
 
 ## E0
 
@@ -53,6 +54,24 @@
 - Seed result files: `docs/results/seeds/`
 - Packaged checkpoints: `artifacts/rerankers/e3_listwise/`
 
+## E4
+
+- Training: `scripts/train_e4.py`
+- Checkpoint selection: `scripts/select_e4_checkpoint.py`
+- Evaluation: `scripts/evaluate_e4.py`
+- Multiseed aggregation: `scripts/summarize_e4_seeds.py`
+- Core code: `src/cn_clip_fusion/e4.py`
+- Initialization: E3 seed-42 final checkpoint
+- Objective: listwise softmax on all positives, 16 current hardest negatives and
+  8 uniform control negatives
+- Single-seed result: `docs/results/E4_summary.json`
+- Multiseed result: `docs/results/E4_multiseed_summary.json`
+- Selection: `docs/results/E4_selection.json`
+- Seed result files: `docs/results/seeds/E4_seed*_{valid,test,selection}.json`
+- Packaged checkpoints: `artifacts/rerankers/e4_hard_negatives/`
+- Interpretation: E4 is positive over E1 and positive versus E3 for every seed's
+  R@1 point estimates; paired E4-minus-E3 intervals still cross zero.
+
 ## Reproduction order
 
 1. Run environment and asset checks.
@@ -63,6 +82,10 @@
    temperature and run valid/test evaluation.
 6. Run seed 43 and seed 44 with the fixed E3 configuration.
 7. Run `python scripts/summarize_e3_seeds.py`.
+8. Initialize E4 from the E3 seed-42 final checkpoint and train seeds 42/43/44
+   with the fixed hard-negative configuration.
+9. Select each E4 checkpoint on valid, evaluate the fixed checkpoints, and run
+   `python scripts/summarize_e4_seeds.py`.
 
 ## Test-set discipline
 
@@ -74,3 +97,6 @@
   choose a different model.
 - E2 and E3 test evaluations were performed only after the corresponding valid
   checkpoint or temperature decision.
+- E4 ranks hard negatives with detached current-model logits during training.
+  Validation selects each seed's checkpoint; test results do not alter sampling
+  counts, learning rate or initialization.

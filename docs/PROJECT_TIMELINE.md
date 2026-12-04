@@ -2,9 +2,9 @@
 
 Timezone: Asia/Shanghai
 
-All times from 2026-12-01 are derived from Git author timestamps and result-file
-modification times. Earlier work is recorded at date-level precision where exact
-timestamps are not available.
+The 2026-12-01 entries are derived from Git author timestamps and result-file
+modification times. E4 entries use 2026-12-04 execution timestamps. Earlier work
+is recorded at date-level precision where exact timestamps are not available.
 
 ## 1. Project selection and proposal
 
@@ -114,18 +114,42 @@ Multi-seed conclusion:
 - I2T R@5/R@10 improvements are not stable across every seed and should not be
   overclaimed.
 
-## 9. Current handoff state
+## 9. E4 rank-biased hard negatives
 
-The next stage is E4: rank-biased hard-negative mining on top of the fixed E3
-listwise objective. Before E4:
+| Time | Work | Evidence / decision |
+|---|---|---|
+| 2026-12-04 10:15 | Re-confirmed the clean E3 handoff and reused the existing E1/E2 caches. | `git status`, `PROJECT_STATUS.md`, `EXPERIMENT_INDEX.md`. |
+| 2026-12-04 10:18-10:21 | Implemented E4 selection and unit tests. | Keep all positives, 16 hardest current negatives and 8 uniform controls; `src/cn_clip_fusion/e4.py`. |
+| 2026-12-04 10:21 | Ran a 20-step GPU pilot. | Loss about 2.03; 25.42 selected candidates per group; 1,059.5 MiB peak. |
+| 2026-12-04 10:22-10:28 | Trained E4 seed 42 for 1,400 steps. | 360.311 s; selected step 600 on valid. |
+| 2026-12-04 10:28 | Evaluated the fixed seed-42 checkpoint on valid and test. | T2I/I2T R@1 = 72.30 / 88.20. |
+| 2026-12-04 10:29-10:34 | Trained and selected seeds 43 and 44 with the same configuration. | Selected steps 1,300 and 200; peak VRAM unchanged. |
+| 2026-12-04 10:34-10:36 | Evaluated both fixed seed checkpoints on valid and test. | All six seed-direction R@1 point estimates exceed E3. |
+| 2026-12-04 10:37-10:40 | Aggregated paired statistics and packaged three checkpoints. | `docs/results/E4_multiseed_summary.json`, `artifacts/rerankers/e4_hard_negatives/`. |
+| 2026-12-04 10:40 | Re-ran all tests after E4 changes. | 14 tests passed in 7.613 s. |
+
+E4 multiseed conclusion:
+
+- Test T2I R@1 mean: 72.3400 versus 72.0533 for E3.
+- Test I2T R@1 mean: 88.0000 versus 87.4667 for E3.
+- Test macro recall mean: 90.7778 versus 90.5222 for E3.
+- The direction is positive for every seed, but paired 95% intervals against E3
+  cross zero. E4 is robust over E1, while the relative E4-E3 advantage is not
+  statistically conclusive with three seeds.
+
+## 10. Current handoff state
+
+The next stage is E5: residual fusion of the dual-tower prior with the E3/E4
+reranking scores. Before E5:
 
 1. Confirm a clean Git worktree.
 2. Re-run `scripts/run_smoke_tests.py`.
-3. Read `docs/E3_LISTWISE.md` and `docs/E3_REPLICATION.md`.
-4. Reuse the existing E1/E2 feature and candidate caches.
-5. Select only on valid; do not inspect test until the final checkpoint is fixed.
+3. Read `docs/E4_HARD_NEGATIVES.md` and `docs/E4_REPLICATION.md`.
+4. Reuse the fixed E1/E2 caches, E3 checkpoint and E4 checkpoints.
+5. Select any fusion coefficient only on valid; keep test evaluation after the
+   coefficient and checkpoint are fixed.
 
-## 10. Handoff documentation upgrade
+## 11. Handoff documentation upgrade
 
 | Time | Work | Evidence |
 |---|---|---|
@@ -133,3 +157,4 @@ listwise objective. Before E4:
 | 23:04 | Added a chronological record from project selection through E3 multi-seed replication. | `docs/PROJECT_TIMELINE.md`. |
 | 23:04 | Added a code/result index for every experiment and a documented E3 preparation command. | `docs/EXPERIMENT_INDEX.md`, `scripts/prepare_e3.py`. |
 | 23:10 | Added E3 seed-43/44 checkpoints and aggregate confidence intervals. | Commit `4a9a141`. |
+| 2026-12-04 10:40 | Added E4 reports, seed results, checkpoint notes, status, index, timeline and verification updates. | E4 handoff commit. |

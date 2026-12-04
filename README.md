@@ -12,20 +12,24 @@
 
 ## 当前结果
 
-当前最新阶段为 **E3 Top-50 listwise softmax 重排已完成**。测试集 R@1：
+当前最新阶段为 **E4 Top-50 排名偏置硬负样例重排已完成**。E4 seed-42
+测试集 R@1：
 
-- 文搜图：72.16%（E1 为 69.54%）
-- 图搜文：87.30%（E1 为 86.00%）
+- 文搜图：72.30%（E3 为 72.16%）
+- 图搜文：88.20%（E3 为 87.30%）
 
-E3 listwise 重排在六个测试 R@K 指标上均不低于 E1，双向 R@1 均提升。
-详细配置、温度和对照结果见 [docs/E3_LISTWISE.md](docs/E3_LISTWISE.md)。
+E4 从 E3 检查点热启动，在每组中保留全部正例、16 个当前最难负例和 8 个
+均匀随机负例，再执行 listwise softmax。推理仍对完整 Top-50 重排。详细方法
+与单种子结果见 [docs/E4_HARD_NEGATIVES.md](docs/E4_HARD_NEGATIVES.md)。
 
-三个随机种子的测试 R@1 均值：
+E4 三个随机种子的测试 R@1 均值：
 
-- 文搜图：72.0533 ± 0.2759（95% CI 71.3679–72.7388）
-- 图搜文：87.4667 ± 0.2887（95% CI 86.7496–88.1838）
+- 文搜图：72.3400 ± 0.0529（95% CI 72.2086–72.4714）
+- 图搜文：88.0000 ± 0.2000（95% CI 87.5032–88.4968）
 
-完整统计见 [docs/E3_REPLICATION.md](docs/E3_REPLICATION.md)。
+三种子对 E3 的同种子配对 R@1 差值均值分别为 +0.2867 和 +0.5333，
+但 95% 区间仍跨零。因此目前应表述为一致性正向信号，而不是已建立统计显著
+优势。完整统计见 [docs/E4_REPLICATION.md](docs/E4_REPLICATION.md)。
 
 详细指标、耗时和官方脚本交叉验证见 [docs/E0_BASELINE.md](docs/E0_BASELINE.md)。
 与正确的 ViT-B/16 官方参考相比，R@1 仅相差 0.32 和 0.60 个百分点。
@@ -78,6 +82,10 @@ E2 重排器位于：
 E3 重排器位于：
 
     artifacts/rerankers/e3_listwise/final.pt
+
+当前主重排器与三种子检查点位于：
+
+    artifacts/rerankers/e4_hard_negatives/
 
 ## 数据
 

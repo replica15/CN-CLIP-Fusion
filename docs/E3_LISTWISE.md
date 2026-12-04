@@ -13,7 +13,8 @@ and gated MLP. The only intended method change is the training objective:
 
 - E2: pointwise BCE on one positive and ten sampled negatives.
 - E3: listwise softmax over a complete candidate list.
-- E4: hard-negative ranking-biased sampling.
+- E4: hard-negative ranking-biased sampling, now completed in
+  `docs/E4_HARD_NEGATIVES.md`.
 
 For list `L` with positive positions `P` and reranker logits `s`, the training loss
 is:
