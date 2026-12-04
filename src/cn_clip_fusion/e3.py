@@ -22,7 +22,7 @@ from .paths import PROJECT_ROOT
 
 
 E3_ROOT = PROJECT_ROOT / "experiments" / "E3"
-E3_RESULTS_ROOT = PROJECT_ROOT / "docs" / "results"
+E3_RESULTS_ROOT = PROJECT_ROOT / "results" / "data"
 
 
 def listwise_softmax_loss(

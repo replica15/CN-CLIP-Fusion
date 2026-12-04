@@ -26,7 +26,7 @@ from .paths import DATASET_ROOT, PROJECT_ROOT
 
 
 E2_ROOT = PROJECT_ROOT / "experiments" / "E2"
-E2_RESULTS_ROOT = PROJECT_ROOT / "docs" / "results"
+E2_RESULTS_ROOT = PROJECT_ROOT / "results" / "data"
 E1_ADAPTER = PROJECT_ROOT / "artifacts" / "adapters" / "e1_text_lora" / "final.pt"
 TOPK = 50
 

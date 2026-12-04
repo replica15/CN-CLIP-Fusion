@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-RESULTS = PROJECT_ROOT / "docs" / "results"
+RESULTS = PROJECT_ROOT / "results" / "data"
 SELECTION_PATH = RESULTS / "E5_refinement_selection.json"
 OUTPUT_PATH = RESULTS / "E5_refinement_analysis.json"
 SEEDS = ("42", "43", "44")

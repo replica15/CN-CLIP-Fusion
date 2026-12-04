@@ -9,7 +9,7 @@
   "best_nonzero_weight": 0.05,
   "best_nonzero_macro_recall": 88.3144,
   "test_evaluated": false,
-  "selection": "docs/results/E6_selection.json",
-  "summary": "docs/results/E6_summary.json",
+  "selection": "results/data/E6_selection.json",
+  "summary": "results/data/E6_summary.json",
   "decision": "Do not adopt E6; keep E5 as current main method."
 }

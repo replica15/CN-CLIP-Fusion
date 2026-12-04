@@ -26,7 +26,7 @@ from .paths import PROJECT_ROOT
 
 E5_SEEDS = (42, 43, 44)
 E5_ROOT = PROJECT_ROOT / "experiments" / "E5"
-E5_RESULTS_ROOT = PROJECT_ROOT / "docs" / "results"
+E5_RESULTS_ROOT = PROJECT_ROOT / "results" / "data"
 E5_CHECKPOINTS = {
     42: PROJECT_ROOT / "artifacts" / "rerankers" / "e4_hard_negatives" / "final.pt",
     43: PROJECT_ROOT / "artifacts" / "rerankers" / "e4_hard_negatives" / "seed_43.pt",

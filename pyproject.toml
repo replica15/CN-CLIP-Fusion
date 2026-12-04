@@ -6,6 +6,11 @@ build-backend = "setuptools.build_meta"
 name = "cn-clip-fusion"
 version = "0.1.0"
 description = "Low-resource Chinese image-text retrieval and fusion reranking coursework"
+readme = "README.md"
+authors = [
+  { name = "张博钰" },
+  { name = "陶冶" },
+]
 requires-python = ">=3.9,<3.10"
 dependencies = [
   "numpy==1.24.3",

@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Any
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-RESULTS = PROJECT_ROOT / "docs" / "results"
+RESULTS = PROJECT_ROOT / "results" / "data"
 DESTINATION = RESULTS / "CLOSEOUT_validation.json"
 
 
@@ -72,20 +72,17 @@ def check_markdown_links() -> dict:
 def main() -> None:
     required = [
         "README.md",
+        "paper/CN-CLIP-Fusion_课程论文.pdf",
+        "paper/CN-CLIP-Fusion_课程论文.tex",
         "requirements.txt",
-        "contribution.txt",
         "results/experiments_summary.csv",
         "results/metrics_comparison.png",
-        "docs/CN-CLIP-Fusion_V2_Proposal.pdf",
-        "PROJECT_LOCATION.md",
-        "PROJECT_STATUS.md",
-        "docs/E5_HANDOFF.md",
-        "docs/E6_HANDOFF.md",
-        "docs/results/E4_multiseed_summary.json",
-        "docs/results/E5_multiseed_summary.json",
-        "docs/results/E5_refinement_analysis.json",
-        "docs/results/E5_error_analysis.json",
-        "docs/results/E6_summary.json",
+        "results/data/asset-manifest.json",
+        "results/data/E4_multiseed_summary.json",
+        "results/data/E5_multiseed_summary.json",
+        "results/data/E5_refinement_analysis.json",
+        "results/data/E5_error_analysis.json",
+        "results/data/E6_summary.json",
         "artifacts/fusion/e5_residual/config.json",
         "artifacts/fusion/e6_attributes/config.json",
         "artifacts/rerankers/e4_hard_negatives/final.pt",
@@ -127,6 +124,15 @@ def main() -> None:
     }
 
     semantic_errors = []
+    project_markdown = [
+        relative(path)
+        for path in markdown_files()
+        if path.name != "README.md" or path.parent != PROJECT_ROOT
+    ]
+    if project_markdown:
+        semantic_errors.append(
+            "Unexpected project documentation: " + ", ".join(project_markdown)
+        )
     if e5_config.get("residual_weight") != 0.2:
         semantic_errors.append("E5 primary residual weight is not 0.20")
     if e5_summary.get("macro_mean_recall", {}).get("test", {}).get("mean") != 90.9122:
@@ -185,12 +191,12 @@ def main() -> None:
         },
         "artifacts": artifacts,
         "key_result_files": {
-            "E5 selection": "docs/results/E5_selection.json",
-            "E5 refinement": "docs/results/E5_refinement_analysis.json",
-            "E5 error analysis": "docs/results/E5_error_analysis.json",
-            "E5 multiseed": "docs/results/E5_multiseed_summary.json",
-            "E6 selection": "docs/results/E6_selection.json",
-            "E6 negative summary": "docs/results/E6_summary.json",
+            "E5 selection": "results/data/E5_selection.json",
+            "E5 refinement": "results/data/E5_refinement_analysis.json",
+            "E5 error analysis": "results/data/E5_error_analysis.json",
+            "E5 multiseed": "results/data/E5_multiseed_summary.json",
+            "E6 selection": "results/data/E6_selection.json",
+            "E6 negative summary": "results/data/E6_summary.json",
         },
     }
     DESTINATION.write_text(

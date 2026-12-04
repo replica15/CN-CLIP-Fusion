@@ -1,0 +1,829 @@
+% !TEX program = xelatex
+\RequirePackage{iftex}
+\ifXeTeX
+  \PassOptionsToClass{fontset=fandol}{ctexart}
+\fi
+\documentclass[UTF8,a4paper,zihao=-4]{ctexart}
+
+\usepackage[margin=2.5cm,top=2.4cm,bottom=2.4cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{hyperref}
+\usepackage{indentfirst}
+\usetikzlibrary{arrows.meta,positioning,fit,shapes.geometric}
+
+\hypersetup{
+  hidelinks,
+  pdftitle={面向低资源中文图文检索的LoRA与双塔先验残差融合方法},
+  pdfauthor={张博钰, 陶冶}
+}
+\captionsetup{font=small,labelsep=quad}
+\setlength{\parindent}{2em}
+\linespread{1.28}
+\setlist[itemize]{leftmargin=2em,itemsep=2pt,topsep=4pt}
+\setlist[enumerate]{leftmargin=2em,itemsep=2pt,topsep=4pt}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+
+\title{
+\bfseries 面向低资源中文图文检索的 LoRA 与\\[2mm]
+双塔先验残差融合方法
+\vspace{2mm}\\
+\large A Low-Resource Chinese Image--Text Retrieval Method with LoRA and Dual-Tower Prior Residual Fusion
+}
+\author{
+张博钰 \quad 陶冶\\
+\small 多模态信息处理课程
+}
+\date{2026 年 12 月}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+针对中文图文双向检索中标注与计算资源有限、单一双塔模型排序能力不足、复杂跨模态融合代价较高等问题，
+本文提出并实现一套面向 8 GB 显存环境的低资源检索与重排方案。系统以 Chinese-CLIP ViT-B/16 为视觉语言基础模型，
+冻结图像塔，仅在文本塔的 query/value 投影上引入 LoRA；随后在全局 Top-50 候选上训练门控成对重排器，
+采用 listwise softmax 与排名偏置硬负样例提高细粒度排序能力，最后将重排器分数与双塔相似度进行逐查询 z-score
+残差融合。与直接使用双塔或单一交叉编码器相比，该方案在不扩大候选集合、不重新训练图像塔的条件下，
+同时保留高召回双塔与轻量重排器的优势。Flickr30K-CN 三种子实验表明，最终 E5 方法的文搜图与图搜文 R@1
+分别达到 72.7733 和 88.1667，双向宏召回达到 90.9122。与零样本 Chinese-CLIP 相比，
+两项 R@1 分别提高 10.3933 和 14.1667 个百分点。本文进一步明确说明相对于参考文献方法所作的
+参数高效适配、listwise 硬负样例重排、归一化残差融合、验证集选型与面向业务的分层应用改进；
+同时报告置信门控和多种子集成等补充探索未能在验证集上超过固定 E5，避免将未获证实的结构包装为性能增益。
+\end{abstract}
+
+\vspace{-1mm}
+\noindent\textbf{关键词：}中文图文检索；Chinese-CLIP；LoRA；listwise 排序；硬负样例；残差融合；低资源多模态学习
+
+\vspace{2mm}
+\begin{footnotesize}
+\noindent\textbf{Abstract:}
+This paper presents a low-resource Chinese image--text retrieval system for an 8 GB GPU.
+The image tower of Chinese-CLIP ViT-B/16 is frozen while text-side LoRA adapts the query/value projections.
+A gated reranker is trained on Top-50 candidates with listwise softmax and rank-biased hard negatives,
+and its logits are fused with dual-tower similarities through query-wise z-score normalization.
+On Flickr30K-CN, the three-seed E5 model reaches 72.7733 text-to-image R@1 and 88.1667 image-to-text R@1,
+with a bidirectional macro recall of 90.9122. The methodological and application modifications are stated explicitly,
+while negative or neutral exploratory results are reported without unsupported performance claims.
+
+\vspace{2mm}
+\noindent\textbf{Keywords:} Chinese image--text retrieval; Chinese-CLIP; LoRA; listwise ranking; hard negatives; residual fusion
+\end{footnotesize}
+
+\setcounter{tocdepth}{1}
+\tableofcontents
+\newpage
+
+\section{引言}
+
+图文检索需要在统一语义空间中完成文本到图像（text-to-image, T2I）与图像到文本（image-to-text, I2T）的双向匹配。
+近几年，大规模视觉语言预训练显著提升了零样本迁移能力。CLIP 通过图文对比学习获得可迁移的双塔表示
+\cite{clip}，Chinese-CLIP 进一步针对中文场景构建图文预训练模型，并提供了适配中文数据的训练和评测工具
+\cite{chineseclip}。然而，将通用双塔模型直接用于具体业务仍面临三个问题：其一，中文领域语义和业务描述分布可能
+与预训练语料不同；其二，双塔编码器为了保证检索速度而独立编码两侧内容，难以对查询和候选进行细粒度交互；
+其三，完整微调视觉塔或部署大型交叉编码器通常超出低资源设备的显存和时延预算。
+
+从任务结构看，中文图文检索还具有明显的“一对多”特征：同一图像通常对应多条中文描述，
+同一语义也可能使用不同措辞。若只把一个 caption 视为唯一正例，容易产生假负例；
+若只依据全局向量排序，又难以区分包含相似实体、场景或服饰但语义关系不同的候选。
+因此，低资源场景下的关键不只是“能否编码”，而是能否在有限候选范围内正确处理多正例、
+困难负例和双塔先验之间的关系。
+
+围绕上述问题，本文重点回答三点：冻结视觉塔时，文本侧低秩适配能否有效完成中文语义适配；
+列表级排序与硬负样例能否在 Top-50 候选内形成稳定收益；在不重新训练双塔的前提下，
+如何通过可解释的分数融合保留全局先验，并避免重排器对原有排序造成过度破坏。
+
+本文基于已完成的 CN-CLIP-Fusion 工程展开论文级总结。该工程以 Flickr30K-CN 为公开评测集，
+在 RTX 4060 Laptop 8 GB 显存上依次实现零样本基线、文本侧 LoRA、Top-50 BCE 重排、listwise 重排、
+排名偏置硬负样例和双塔先验残差融合。与文献中的通用图文预训练方法相比，本文不是简单复现 Chinese-CLIP，
+而是围绕\textbf{低资源适配、候选内细粒度重排、可解释分数融合和业务落地}进行系统改造，并通过多随机种子、
+置信区间和固定测试集报告降低结论过度解释的风险。
+
+本文的主要工作如下。
+
+\begin{enumerate}
+  \item 构建“冻结视觉塔 + 文本侧 LoRA + Top-50 候选重排”的低资源中文图文检索流程，
+  在 8 GB 显存内完成训练、选型和双向评测。
+  \item 将 pointwise BCE 替换为 listwise softmax，并引入“全部正例 + 当前最难 16 个负例 + 8 个随机控制负例”
+  的硬负样例策略，使重排目标更接近列表级排序。
+  \item 提出逐查询 z-score 的 E4 重排分数与 E1 双塔先验残差融合，在不改变候选覆盖的条件下恢复双塔所携带的相对排序信息。
+  \item 明确给出相对参考文献的方法改进点，并扩展出面向电商素材检索、图像描述生成、元数据合规与人工复核的分层应用方案。
+  \item 所有超参数仅在验证集选择；补充的置信门控和多种子集成实验若未取得验证集增益，则明确作为负/中性结果报告。
+\end{enumerate}
+
+\section{研究现状}
+
+\subsection{视觉语言预训练与双塔检索}
+
+CLIP 使用大规模图文对进行对比学习，以图像编码器和文本编码器分别产生归一化向量，并通过点积表示相似度
+\cite{clip}。ALIGN 展示了扩大噪声图文数据规模对视觉语言表示学习的价值 \cite{jalign}。
+在视觉编码结构方面，Vision Transformer 将图像划分为 patch 并进行全局注意力建模，成为 CLIP 类模型的重要基础
+\cite{vit}。Chinese-CLIP 将类似范式迁移到中文图文预训练，在中文图文检索和零样本任务上形成了较完整的模型族
+\cite{chineseclip}。
+
+双塔模型的优势是支持离线建立图像索引、在线仅编码查询并快速进行近邻检索，适合大规模素材库。其局限在于
+图像和文本在编码阶段彼此隔离，缺少候选级交互。仅依赖全局向量时，包含相似物体、相同场景或相近颜色但语义不同的
+素材容易发生排序混淆。因此，双塔通常需要与二阶段重排或后期分数融合配合使用。
+
+\subsection{跨模态重排与分数融合}
+
+ALBEF 在图文对齐后利用多模态编码器进行融合，提升了细粒度跨模态理解能力 \cite{albef}；BLIP 进一步发展了
+统一理解与生成框架 \cite{blip}。这类方法通常具有更强的交互能力，但候选级交叉编码会显著增加在线计算量。
+密集检索研究也采用“先召回、再重排”的级联结构，在效率与精度之间进行权衡 \cite{dpr}。
+
+本文关注一种更轻量的折中：保留 Chinese-CLIP 双塔作为候选生成器，只对 Top-50 候选计算轻量成对特征。
+后续融合同时使用重排器输出和原始双塔相似度，而不是完全以重排器替换双塔。该设计借鉴多路检索与重排思想，
+但通过逐查询标准化解决不同分数尺度不一致的问题。
+
+\subsection{参数高效适配与排序目标}
+
+LoRA 将权重更新分解为低秩矩阵乘积，在冻结原模型参数的同时训练少量新增参数 \cite{lora}。
+相比完整微调，LoRA 更适合显存有限、下游样本规模不大的课程实验。排序学习方面，pointwise BCE 将每个候选独立
+分类，容易忽略同一候选列表内部的相对关系；ListNet 等 listwise 方法直接对整张候选列表建模 \cite{listnet}。
+视觉语义嵌入中的硬负样例也被证明能够提升区分能力 \cite{vsepp}。
+
+现有研究仍存在两个缺口。第一，许多跨模态融合方法依赖大型交叉编码器，难以直接部署在低资源设备上；
+第二，部分实验只在单一随机种子上报告点估计，容易放大小样本差异。本文据此采用轻量重排、少参数融合、
+三种子重复实验和测试集后置评测。
+
+\subsection{双向检索的评价与误差来源}
+
+Flickr30K 的评测以图像—描述关系为基础，同一图像的多个 caption 都可以视为正例
+\cite{young2014}。因此，图文检索不能简单等同于一对一分类：文搜图关注每条描述能否找到正确图像，
+图搜文则要求图像找回首相关文本。R@K 衡量前 K 个结果能否覆盖至少一个正例，MRR 对首个正例的位置更敏感；
+宏召回同时汇总两个方向和多个 K 值，可以减少单一指标的偶然波动。
+
+检索误差也不只来自排序。第一阶段若没有把正确候选召回，后续重排器无法恢复；反之，即使候选覆盖充分，
+重排器仍可能把原本正确的 Top-1 降级。本文分别报告 Top-50 候选召回和最终 R@K，以便区分召回上限与重排收益。
+在统计层面，不同随机种子改变了模型初始化和训练轨迹，单次运行的点估计不足以代表稳定效果；
+采用同种子配对差值和区间估计更符合比较需求 \cite{dietterich}，但三种子提供的区间仍然较宽，仍需谨慎解释。
+
+\section{实现方法}
+
+\subsection{任务定义与总体框架}
+
+设图像集合为 $\mathcal{I}$，文本集合为 $\mathcal{T}$。对给定文本 $t_q$，文搜图需要从图像库中检索语义匹配图像；
+对给定图像 $v_q$，图搜文需要从文本库中检索匹配描述。第 $q$ 个候选列表为
+$\mathcal{C}_q=\{c_{q,1},\ldots,c_{q,K}\}$，本文固定候选深度 $K=50$。对每个候选计算分数后按降序排列，
+并统计 R@1、R@5、R@10 与 MRR。
+
+系统总体流程如图 \ref{fig:framework} 所示。Chinese-CLIP 和文本侧 LoRA 负责第一阶段特征表示及高召回候选生成；
+E3/E4 重排器在候选内部学习相对排序；E5 将重排器分数与 E1 双塔相似度融合，形成最终排序。
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  scale=0.82, transform shape,
+  node distance=8mm and 7mm,
+  box/.style={draw=black!55, rounded corners=2pt, align=center, minimum height=11mm,
+              text width=27mm, fill=gray!5, font=\small},
+  data/.style={draw=blue!45, rounded corners=2pt, align=center, minimum height=11mm,
+               text width=30mm, fill=blue!5, font=\small},
+  final/.style={draw=red!55, rounded corners=2pt, align=center, minimum height=11mm,
+                text width=31mm, fill=red!5, font=\small},
+  arrow/.style={-{Latex[length=2mm]}, thick, draw=black!65}
+]
+\node[box] (clip) {Chinese-CLIP\\ViT-B/16};
+\node[box, right=of clip] (lora) {冻结图像塔\\文本侧 LoRA};
+\node[box, right=of lora] (cache) {E1 图文特征\\Top-50 候选};
+\node[box, right=of cache] (rerank) {门控 MLP\\listwise 重排};
+
+\node[data, below=13mm of clip] (t2i) {文本查询\\或图像查询};
+\node[data, right=of t2i] (pair) {候选级 2048 维\\成对特征};
+\node[data, right=of pair] (hard) {全部正例 +\\16 困难负例\\8 随机负例};
+\node[box, right=of hard] (e4) {E4 重排分数\\$r_i$};
+
+\node[box, below=15mm of hard] (prior) {E1 双塔相似度\\$b_i$};
+\node[final, left=of prior] (zscore) {逐查询 z-score\\$z_r(i),z_b(i)$};
+\node[final, left=of zscore] (fusion) {残差融合\\$z_r(i)+0.20z_b(i)$};
+\node[final, left=of fusion] (result) {双向检索结果\\R@K / MRR};
+
+\draw[arrow] (clip) -- (lora);
+\draw[arrow] (lora) -- (cache);
+\draw[arrow] (cache) -- (rerank);
+\draw[arrow] (t2i) -- (pair);
+\draw[arrow] (pair) -- (hard);
+\draw[arrow] (hard) -- (e4);
+\draw[arrow] (rerank) -- (hard);
+\draw[arrow] (prior) -- (zscore);
+\draw[arrow] (e4) |- (zscore);
+\draw[arrow] (zscore) -- (fusion);
+\draw[arrow] (fusion) -- (result);
+\end{tikzpicture}
+\caption{总体架构。第一阶段生成 Top-50 候选，第二阶段执行 listwise 重排与残差融合。}
+\label{fig:framework}
+\end{figure}
+
+\subsection{零样本基线与文本侧 LoRA}
+
+E0 使用 Chinese-CLIP ViT-B/16 的图像和文本编码器生成归一化特征，并以点积作为相似度。
+在 Flickr30K-CN 测试集上，E0 的 T2I/I2T R@1 分别为 62.38 和 74.00，作为后续实验的零样本基线。
+
+E1 冻结全部图像塔参数和大部分文本塔参数，仅在 BERT 文本编码器的 Q/V 投影中加入 LoRA。
+若原权重为 $W_0$，LoRA 参数为 $A$、$B$，则更新后的投影为
+\begin{equation}
+  W = W_0 + \frac{\alpha}{r}BA,
+\end{equation}
+其中秩 $r=8$、缩放参数 $\alpha=16$、dropout 为 0.05。该设置仅引入 294,912 个可训练参数，
+约为文本塔参数的 0.2892\%。图文相似度采用归一化向量点积，并通过图文对对比损失进行优化。
+与完整微调相比，冻结图像塔有两个直接好处：保留预训练视觉表示，避免小数据集过拟合；显著降低显存和更新参数量。
+
+\subsection{Top-50 候选与门控重排器}
+
+E2 为每条查询保留全局 Top-50 候选。对于一条文本对应的同一图像下的多句描述，系统将全部相关 caption 视为正例，
+并在构造负样本时排除同一图像的所有 caption，以减少假负例。每个候选的输入特征为
+\begin{equation}
+  \mathbf{x}_i =
+  \left[
+  \mathbf{v}_i;\,
+  \mathbf{t}_i;\,
+  \mathbf{v}_i\odot\mathbf{t}_i;\,
+  |\mathbf{v}_i-\mathbf{t}_i|
+  \right]\in\mathbb{R}^{2048},
+\end{equation}
+因此重排器能够同时看到图像特征、文本特征、共现分量和差异分量。
+
+门控重排器包含两层门控感知的多层感知机：
+\begin{align}
+  \mathbf{h} &= \operatorname{GELU}(W_p\mathbf{x})\odot
+                 \sigma(W_g\mathbf{x}),\\
+  r &= \mathbf{w}_o^\top \operatorname{Dropout}(\mathbf{h}),
+\end{align}
+其中 hidden size 为 512，最终参数量为 2,098,689。E2 使用 pointwise BCE 对每个候选独立分类。
+验证结果显示，E2 的测试 T2I/I2T R@1 为 69.28/85.90，略低于 E1 的 69.54/86.00，说明直接用重排器替换双塔会损失原模型中的有效排序信息。
+
+\subsection{Listwise softmax 与硬负样例}
+
+E3 将候选列表整体作为训练样本。设候选组中正例集合为 $\mathcal{P}$，候选集合为 $\mathcal{C}$，
+温度为 $\tau$，listwise softmax 损失为
+\begin{equation}
+  \mathcal{L}_{\mathrm{list}}
+  =
+  -\frac{1}{|\mathcal{G}|}
+  \sum_{q\in\mathcal{G}}
+  \log
+  \frac{
+    \sum_{j\in\mathcal{P}_q}\exp(r_{qj}/\tau)
+  }{
+    \sum_{j\in\mathcal{C}_q}\exp(r_{qj}/\tau)
+  },
+\end{equation}
+其中 $\mathcal{G}$ 为有效候选组，$r_{qj}$ 为重排器对候选 $j$ 的输出。验证集选择温度 $\tau=0.10$，
+E3 三随机种子的测试 T2I/I2T R@1 提升至 72.0533/87.4667。
+
+E4 从 E3 seed-42 检查点热启动，并保留每个候选组的全部正例。每个正例额外加入当前模型最难区分的 16 个负例，
+再加入 8 个均匀随机负例作为控制组。训练时其余负例在该步骤被屏蔽，但推理仍使用完整 Top-50 列表。
+该策略既集中优化高价值困难区域，又保留随机控制负例，避免训练目标完全围绕偶然困难样本。
+E4 的三种子测试 T2I/I2T R@1 达到 72.3400/88.0000，其中对 E3 呈一致性正向点估计，
+但三种子配对置信区间仍未完全排除零。
+
+\subsection{训练流程与优化细节}
+
+E1 使用 AdamW 优化器 \cite{loshchilov}，学习率 $1\times10^{-4}$，weight decay 为 0.01，
+前 100 步进行 warmup。E2 的学习率为 $1\times10^{-3}$，正例损失权重设为 5.0，以缓解候选集合中
+负例数量远多于正例的问题；E3 保持相同学习率并将完整候选组输入 listwise softmax；
+E4 使用较低的学习率 $2\times10^{-4}$，避免从 E3 热启动后出现较大参数漂移。
+
+重排训练阶段复用 E1 的离线图文特征，图像塔和文本塔不再更新，候选对的 2048 维特征在批内按需拼接。
+E4 的困难负例由当前模型在关闭梯度计算的条件下选出，随后只对“全部正例、16 个困难负例和 8 个随机控制负例”
+计算损失。这样既避免把负例选择过程纳入梯度图，也减少了不必要的候选行计算。
+E2、E3 和 E4 分别回答三个递进问题：独立二分类是否足够、列表级目标是否更合适、
+以及候选内部是否需要把优化预算集中在困难区域。
+
+\subsection{双塔先验残差融合}
+
+仅使用 E4 重排器会遗忘 E1 在全局双塔空间中形成的排序信息。E5 对每个候选列表分别标准化两种分数：
+\begin{align}
+  z_r(i) &= \frac{r_i-\mu_r}{\max(\sigma_r,10^{-6})},\\
+  z_b(i) &= \frac{b_i-\mu_b}{\max(\sigma_b,10^{-6})},
+\end{align}
+其中 $r_i$ 为 E4 重排 logit，$b_i$ 为 E1 Top-50 候选的双塔相似度，
+$\mu$ 和 $\sigma$ 均在单个查询的候选列表内计算。最终融合分数为
+\begin{equation}
+  s_i = z_r(i) + \lambda z_b(i),\qquad \lambda=0.20.
+\end{equation}
+
+逐查询标准化的目的不是改变每一路内部的候选顺序，而是平衡两路分数的方差和尺度。
+若 $\lambda=0$，排序严格等价于纯 E4；若使用全局统一尺度，则某些查询的分布差异会使单一来源主导融合结果。
+$\lambda$ 只在验证集上以三种子平均的双向宏召回进行选择，粗网格、细网格和三次留一种子检查均得到 0.20。
+最终模型不增加候选，不改变 Top-50 召回上限，也不需要新增训练。
+
+\subsection{复杂度与资源分析}
+
+设图像库规模为 $N$、图像和文本嵌入维度为 $d$、候选深度为 $K$。双塔检索可预先计算并索引全部图像向量，
+单条文本查询的主要开销为一次文本编码和 $O(Nd)$ 的向量检索；这部分的复杂度随素材库规模增长，
+但不需要对每个图文组合运行交叉编码器。重排阶段固定只处理 $K=50$ 个候选，
+其成对特征维度为 $4d$，计算量约为 $O(Kd)$，随后融合操作仅为 $O(K)$。
+因此，本文方法把高成本的候选级交互限制在一个很小的常数量上。
+
+在参数方面，文本侧 LoRA 仅包含 294,912 个可训练参数，E1 适配器约 1.14 MiB；
+门控 MLP 包含 2,098,689 个参数，单检查点约 8.0 MiB。E5 不再新增神经网络参数，
+只保存 $\lambda$、标准化与融合规则。相比部署多个交叉编码器，这种设计更适合显存有限、
+素材索引可离线构建的环境，也便于定位召回阶段与重排阶段的性能边界。
+
+\subsection{相对参考文献的主要改进点}
+
+表 \ref{tab:modifications} 将本文方案与代表性参考文献基线进行对照，并明确说明实际修改点。
+
+\begin{table}[H]
+\centering
+\caption{相对于参考文献方法的主要方法与应用改进}
+\label{tab:modifications}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.1cm} Y Y}
+\toprule
+维度 & 参考文献中的典型做法 & 本文修改点及目的 \\
+\midrule
+基础表示 &
+CLIP/Chinese-CLIP 仅使用零样本双塔相似度 \cite{clip,chineseclip} &
+保留中文双塔作为召回器，再增加候选级重排；兼顾速度与细粒度排序 \\
+领域适配 &
+完整微调预训练模型，参数和显存开销较大 &
+冻结视觉塔，仅在文本塔 Q/V 投影加入 LoRA；降低训练成本并保留视觉能力 \\
+排序目标 &
+pointwise BCE 或成对分类 &
+使用整张 Top-50 列表的 softmax；同时保留多个正 caption 并排除同图假负例 \\
+负例构造 &
+随机负例或所有候选均匀训练 &
+全部正例 + 当前最难 16 个负例 + 8 个随机控制负例；突出候选间相对差异 \\
+分数融合 &
+固定加权、简单平均或直接替换双塔排序 &
+逐查询 z-score 后做 E4 残差 + E1 先验融合；避免尺度不一致并降低重排误伤 \\
+实验可靠性 &
+常报告单个种子点估计 &
+三种子均值、同种子配对差值和 95\% 区间；所有选型仅在 valid 上完成 \\
+应用输出 &
+只给出 Top-K 列表 &
+扩展置信分层、Top-K 透明展示和人工复核机制；适配素材检索与元数据生成 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{应用场景设计与改进}
+
+本文项目原本面向电商素材库。与只将系统定位为离线检索基准相比，本文进一步给出三层业务适配方案。
+
+\paragraph{离线素材索引}
+冻结图像塔并预先缓存图像特征，适用于商品主图、详情页素材、活动海报和历史素材库。新增商品只需编码图像，
+无需重新训练视觉塔。文本侧 LoRA 可在商品标题、类目描述或售后标签上进行小规模域适配。
+
+\paragraph{在线双向检索}
+文搜图用于发现与自然语言需求相符的商品或海报；图搜文用于为已有图片生成候选标题、卖点词和合规描述。
+第一阶段先在双塔中取 Top-50，第二阶段再执行轻量重排，避免对所有素材进行交叉编码。
+
+\paragraph{可信度分层与人工复核}
+若 Top-1 与 Top-2 的融合分数差距较小，系统不直接自动确认，而是展示 Top-5 并提示人工复核；
+若目标正例不在 Top-50 中，模型无法通过后续重排恢复，应向用户说明候选召回失败。
+鉴于图搜文的统计稳健性弱于文搜图，自动发布图搜文结果前应设置更严格的人工审核阈值。
+该阈值需要在独立业务验证集上校准，本文不把未校准的经验值写成生产参数。
+
+类似的低资源适配方式还可用于数字文博素材检索、教育图文资源管理，以及为无障碍阅读生成图片描述候选。
+这些场景存在一个共同约束：候选库规模大，人工标注有限，且需要中文语义理解。但跨领域部署前必须重新收集验证集，
+不能直接把 Flickr30K-CN 的测试结论外推为任意业务场景效果。
+
+\section{实验设置}
+
+\subsection{数据集与硬件环境}
+
+实验使用 Flickr30K-CN。训练集包含 29,783 张图像和 148,915 个图文对；验证集和测试集各包含 1,000 张图像、
+5,000 条 caption。每张图像平均对应 5 条中文描述。图像和文本索引严格按图像 ID 对齐，同图多 caption 在检索评测中均视为正例。
+
+实验平台为 NVIDIA RTX 4060 Laptop GPU，8 GB 显存，Python 3.9.25，PyTorch 1.12.1+cu113，
+Transformers 4.30.2，PEFT 0.4.0。E5 评测的峰值分配显存约为 152 MiB，
+E1 训练峰值约 2,250.8 MiB，E3/E4 重排训练峰值约 1,059.5 MiB，均低于设备显存上限。
+
+\subsection{训练配置}
+
+表 \ref{tab:training-config} 汇总主要训练阶段。E5 不进行参数学习，只使用验证集选择融合权重。
+各阶段均固定其他要素，仅改变与当前研究问题有关的损失、负例或学习率，以减少同时修改多个因素造成的解释困难。
+
+\begin{table}[H]
+\centering
+\caption{主要阶段的训练配置}
+\label{tab:training-config}
+\scriptsize
+\begin{tabularx}{\linewidth}{c Y r r r r}
+\toprule
+阶段 & 训练目标 & Epoch & Steps & Batch & 学习率 \\
+\midrule
+E1 & 图文对比 + 文本侧 LoRA & 1 & 2,327 & 64 pairs & $1\times10^{-4}$ \\
+E2 & 候选级 pointwise BCE & 100 & 23,300 & 128 images & $1\times10^{-3}$ \\
+E3 & Top-50 listwise softmax & 20 & 2,800 & 1,024 groups & $1\times10^{-3}$ \\
+E4 & 困难负例 listwise softmax & 10 & 1,400 & 1,024 groups & $2\times10^{-4}$ \\
+E5 & 无训练，验证集选择 $\lambda$ & -- & -- & -- & -- \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+E1 仅训练一轮，但由于训练集共有 148,915 个图文对，仍对应 2,327 次参数更新；
+E2 的 23,300 步主要来自最长 100 个 epoch 的训练轨迹和验证选点，而不是最终模型训练得更深；
+E3 和 E4 均以候选组为单位更新，因此一个 batch 同时覆盖大量候选。上述差异说明各阶段不能只按
+“epoch 数”比较训练强度，需要结合样本组织方式、参数更新次数和最终验证结果解释。
+
+\subsection{候选覆盖与误差边界}
+
+Top-50 是召回和重排之间的接口。表 \ref{tab:candidate-recall} 报告不同数据划分的候选覆盖。
+
+\begin{table}[H]
+\centering
+\caption{E1 Top-50 候选召回（\%）}
+\label{tab:candidate-recall}
+\small
+\begin{tabular}{lcc}
+\toprule
+Split & Text-to-Image & Image-to-Text \\
+\midrule
+Train & 77.4307 & 91.6832 \\
+Valid & 98.1000 & 99.8000 \\
+Test & 99.0800 & 99.9000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+训练集的 T2I 候选召回明显低于验证和测试集，主要原因是训练阶段文本池包含 148,915 条描述，
+而验证和测试阶段每个文本池只有 5,000 条，候选竞争范围不同。训练时没有正例的候选组会被跳过，
+因此重排器主要从可见正例中学习，不能解决所有训练查询的候选缺失。
+在测试集上，T2I 和 I2T 分别仍有 0.92\% 与 0.10\% 的查询无法从 Top-50 中找回正例；
+这些样本的上限由第一阶段决定，任何后续重排和融合都不可能恢复。
+
+\subsection{评价指标与实验协议}
+
+使用 R@1、R@5、R@10、MRR 和双向宏召回评价模型。双向宏召回定义为两个方向 R@1/R@5/R@10 六项指标的算术平均：
+\begin{equation}
+  \operatorname{MacroRecall}
+  =
+  \frac{1}{6}
+  \sum_{d\in\{\mathrm{T2I},\mathrm{I2T}\}}
+  \sum_{k\in\{1,5,10\}}
+  \mathrm{R@}k_d.
+\end{equation}
+
+训练、验证和测试保持严格分离：E1–E4 的训练参数和检查点由验证集选择；E5 的融合权重只在验证集选择；
+固定权重后才读取测试指标。E3–E5 使用随机种子 42、43、44 重复实验，并报告同一样本上的配对差值及
+基于三种子的双侧 95\% $t$ 区间。由于样本数只有 3，区间较宽，结果解释需要保守。
+E6 在验证集选择到 $\beta=0$ 后停止，不准备或评测测试集。
+
+\section{实验结果}
+
+\subsection{总体结果}
+
+表 \ref{tab:main-results} 汇总 E0–E6 的测试结果。E0、E1、E2 为单次固定配置结果；
+E3–E5 为三种子均值；E6 因验证集拒绝而未在测试集评测。
+
+\begin{table}[H]
+\centering
+\caption{Flickr30K-CN 测试集总体结果（\%）}
+\label{tab:main-results}
+\small
+\begin{tabular}{clcccc}
+\toprule
+阶段 & 方法 & T2I R@1 & I2T R@1 & 宏召回 & 结论 \\
+\midrule
+E0 & Chinese-CLIP 零样本双塔 & 62.3800 & 74.0000 & 82.4222 & 基线 \\
+E1 & 文本侧 LoRA & 69.5400 & 86.0000 & 89.8600 & 明显提升 \\
+E2 & Top-50 门控 MLP + BCE & 69.2800 & 85.9000 & 89.4067 & 负结果 \\
+E3 & listwise softmax & 72.0533 & 87.4667 & 90.5222 & 显著优于 BCE \\
+E4 & 排名偏置硬负样例 & 72.3400 & 88.0000 & 90.7778 & 一致性正向 \\
+E5 & E4 + E1 残差融合 & \textbf{72.7733} & \textbf{88.1667} & \textbf{90.9122} & 最终主方法 \\
+E6 & 结构化属性残差 & -- & -- & -- & valid 选择 $\beta=0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+相对零样本 E0，E5 的 T2I R@1 提高 10.3933 个百分点，I2T R@1 提高 14.1667 个百分点，
+双向宏召回提高 8.4900 个百分点。相对 E1，E5 仍增加 3.2333 和 2.1667 个 R@1 百分点，表明第二阶段的
+listwise 重排和残差融合能够在保持候选覆盖的同时改善 Top-1 排序。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth]{images/metrics_comparison.png}
+\caption{E0--E5 在 Flickr30K-CN 测试集上的检索指标变化。E3--E5 使用三种子均值。}
+\label{fig:progress}
+\end{figure}
+
+\subsection{E5 统计结果与稳定性}
+
+表 \ref{tab:e5-ci} 给出 E5 相对纯 E4 的配对统计结果。
+
+\begin{table}[H]
+\centering
+\caption{E5 相对 E4 的三种子测试结果与配对 95\% 区间（\%）}
+\label{tab:e5-ci}
+\small
+\begin{tabular}{lcccc}
+\toprule
+指标 & E4 均值 & E5 均值 & 配对变化 & 95\% 区间 \\
+\midrule
+T2I R@1 & 72.3400 & 72.7733 & +0.4333 & [0.1883, 0.6784] \\
+I2T R@1 & 88.0000 & 88.1667 & +0.1667 & [-0.7057, 1.0391] \\
+T2I MRR & 80.8559 & 81.1892 & +0.3333 & [0.1760, 0.4906] \\
+I2T MRR & 92.2909 & 92.4239 & +0.1330 & [-0.3148, 0.5808] \\
+宏召回 & 90.7778 & 90.9122 & +0.1344 & [-0.0102, 0.2791] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+文搜图的 R@1 和 MRR 改善区间排除零，说明 E1 先验对文本查询到图像的排序纠错较为稳定；
+图搜文 R@1 和总体宏召回区间跨零，因此只能表述为正向点估计，而不能宣称所有双向指标均获得统计显著提升。
+验证集粗网格和细网格均选择 $\lambda=0.20$，三次留一种子检查也全部选择 0.20。
+方向特异权重在 T2I 上选择 0.35、在 I2T 上选择 0.20，但相对共享权重的验证集宏召回只增加 0.0078，
+不足以证明额外参数的合理性，因此最终保留共享 $\lambda=0.20$。
+
+\subsection{逐种子表现}
+
+表 \ref{tab:e5-seeds} 展示 E5 相对同种子 E4 的逐种子变化。文搜图中三个种子分别提高
+0.48、0.50 和 0.32 个百分点，方向一致；图搜文则分别为 $-0.20$、$+0.20$ 和 $+0.50$，
+说明平均正向主要来自 seed 44，而 seed 42 的图搜文 Top-1 出现轻微回退。
+
+\begin{table}[H]
+\centering
+\caption{E5 与同种子 E4 的测试 R@1（\%）}
+\label{tab:e5-seeds}
+\small
+\begin{tabular}{cccccc}
+\toprule
+\multirow{2}{*}{Seed} & \multicolumn{2}{c}{Text-to-Image} & \multicolumn{2}{c}{Image-to-Text} & \multirow{2}{*}{变化方向} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+ & E4 & E5 & E4 & E5 & \\
+\midrule
+42 & 72.30 & 72.78 & 88.20 & 88.00 & T2I 正，I2T 负 \\
+43 & 72.32 & 72.82 & 88.00 & 88.20 & 双向正 \\
+44 & 72.40 & 72.72 & 87.80 & 88.30 & 双向正 \\
+\midrule
+均值 & 72.34 & 72.77 & 88.00 & 88.17 & 总体正向 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+逐种子结果的价值在于避免仅看均值掩盖方向差异。文搜图的三个同种子差值均为正，
+与区间估计排除零的结果一致；图搜文虽然均值提高，但只有一个种子出现较明显正增益，
+因此该方向的统计证据明显弱于文搜图。这也解释了为何本文在应用层面对图搜文设置更保守的人工复核条件。
+
+\subsection{消融与负结果分析}
+
+\paragraph{LoRA 的作用}
+E1 冻结视觉塔且只训练 294,912 个文本侧 LoRA 参数，使 T2I/I2T R@1 从 62.38/74.00 提升到 69.54/86.00。
+这一结果说明在中文描述与图文语义适配方面，文本侧低秩更新已能带来较大收益；
+同时，冻结视觉塔并未阻断跨模态语义对齐。
+
+\paragraph{BCE 与 listwise 的差异}
+E2 在 Top-50 上的 T2I/I2T R@1 为 69.28/85.90，低于 E1。BCE 虽能学习候选是否为匹配对，
+但独立二分类忽略了同一查询内的相互竞争关系，直接替换双塔排序也会丢失原分数中的有效信息。
+E3 把整张候选列表纳入 softmax 分母后，R@1 提升到 72.0533/87.4667，说明列表级目标与检索任务更一致。
+
+\paragraph{E4 与 E5 的关系}
+E4 在 E3 基础上引入困难负例，三种子的两项 R@1 均高于 E3，但相对 E3 的同种子配对区间仍跨零，
+因此不应将 E4 描述为已经统计显著优于 E3。E5 继续加入 E1 先验后得到更高点估计，
+表明强重排器与弱但稳定的双塔排序之间存在互补关系。E2 和 E6 的负结果被保留，用于证明结构选择的依据，
+而不是只报告成功实验。
+
+\paragraph{E6 的拒绝}
+E6 从 caption 中抽取颜色、场景、人物、动物、物体、动作、图案和数量，并将结构化属性文本的图文相似度作为
+第二层残差。验证集覆盖率为 94.9\%，但最低非零权重 $\beta=0.05$ 已将宏召回从 88.3211 降到 88.3144，
+更高权重继续下降。因此验证集选择 $\beta=0$，E6 等价于 E5。测试集没有被读取，这一停止规则避免了在拒绝方案上
+进行追溯性测试调参。
+
+\subsection{错误分析}
+
+表 \ref{tab:error} 给出固定 seed-42 E5 主模型在测试集上的 rank 变化。相对 E1，文搜图有 746 个查询改善、
+465 个查询退化，Top-1 纠正 323 个、误伤 163 个；图搜文有 79 个改善、49 个退化，Top-1 纠正 48 个、
+误伤 28 个。聚合指标提升并不代表每个查询都得到改善。
+
+\begin{table}[H]
+\centering
+\caption{seed-42 E5 相对 E1 的测试集 rank 变化}
+\label{tab:error}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+方向 & 查询数 & 改善 & 不变 & 退化 & Top-1 纠正/误伤 \\
+\midrule
+文搜图 & 5,000 & 746 & 3,789 & 465 & 323 / 163 \\
+图搜文 & 1,000 & 79 & 872 & 49 & 48 / 28 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+图搜文的样本数更少，且 seed-42 相对 E4 的 R@1 实际下降 0.20 个百分点。
+这说明 E5 更擅长纠正文本查询中的语义歧义，对图像到文本方向则更容易受描述多样性和同图多 caption 的影响。
+未来若要在图搜文上继续提升，应优先研究描述粒度建模、正例集合约束和图像侧属性验证，而不是继续机械增大融合权重。
+
+\subsection{计算成本}
+
+表 \ref{tab:resources} 汇总主要阶段的训练时间和显存占用。这里的耗时是当前机器上的端到端 bundle
+或训练记录，会受到缓存状态、I/O 和 GPU 调度影响，不能直接等同于线上服务的单次查询延迟。
+
+\begin{table}[H]
+\centering
+\caption{主要阶段的资源占用}
+\label{tab:resources}
+\small
+\begin{tabular}{llrr}
+\toprule
+阶段 & 操作 & 时间（s） & 峰值分配显存（MiB） \\
+\midrule
+E1 & LoRA 训练 & 336.735 & 2,250.8 \\
+E2 & BCE 重排训练 & 336.479 & 88.4 \\
+E3 & listwise 训练（seed 42） & 494.427 & 1,059.5 \\
+E4 & 硬负样例训练（seed 42） & 360.311 & 1,059.5 \\
+E5 & 测试 bundle 与评测 & 1.356 & 152.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+E5 的成本优势来自不新增训练和只处理 Top-50：一旦 E1、E4 的特征与重排器固定，融合只需读取候选分数并排序。
+但其离线特征缓存仍然是系统的一部分，真正的端到端部署还需要考虑图像编码、向量索引和网络传输成本。
+因此，表 \ref{tab:resources} 主要用于说明训练可行性，而不是给出生产环境的吞吐量承诺。
+
+\subsection{补充改进探索}
+
+为检查固定权重的 E5 是否仍有明显的低成本改进空间，本文在\textbf{验证集}上额外比较了四种方案：
+基于 Top-1 置信差的逐查询门控、三种子 E4 分数集成、E3/E4 跨模型集成，以及对 z-score 进行稳健截断。
+这些实验不改变训练数据，也不读取测试集。结果如表 \ref{tab:exploratory} 所示。
+
+\begin{table}[H]
+\centering
+\caption{补充改进方案的验证集结果（\%）}
+\label{tab:exploratory}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.7cm} c c Y}
+\toprule
+方案 & 宏召回 & 相对 E5 & 结论 \\
+\midrule
+固定 E5 ($\lambda=0.20$) & 88.3211 & 0.0000 & 当前主方法 \\
+Top-1 置信差门控 & 88.3189 & $-0.0022$ & 未超过基线，未上 test \\
+E4 三种子集成 & 88.2933 & $-0.0278$ & 未超过基线，未上 test \\
+E3/E4 跨模型集成 & 88.3200 & $-0.0011$ & 未超过基线，未上 test \\
+稳健截断 ($c=4$) & 88.3211 & 0.0000 & 与基线等价，不增加复杂度 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+这些结果说明当前三个种子的重排误差与双塔误差已经较为相近，简单增加门控或模型平均并不能稳定提供互补信息，
+更复杂的集成还会增加在线计算和模型维护成本。因此，本文的最终结论仍采用结构最简、验证集最优的固定 E5。
+这一处理同时说明“方法改进”不等于“增加模块”：当新增模块未产生可重复收益时，保留原结构本身就是更可靠的工程决策。
+
+\subsection{应用可行性分析}
+
+本方法的部署优势主要来自三点。第一，图像塔可完全离线编码，在线候选召回只依赖双塔索引；
+第二，重排器只处理每条查询的 50 个候选，不随素材库总量线性执行交叉编码；
+第三，文本侧 LoRA 和重排器体量小，适合在课程实验或中小型业务环境中迭代。
+
+其应用边界同样明确。Top-50 测试召回为 T2I 99.08\%、I2T 99.90\%，仍有少量正例无法被重排恢复；
+模型只在 Flickr30K-CN 上完成验证，不能直接保证电商长标题、海报文字、专业术语或跨域图像的同等表现。
+对于自动触发价格、版权或合规决策的场景，应把检索结果视为候选，而不是自动结论。
+
+\clearpage
+\section{讨论}
+
+\subsection{表示适配与排序优化的分工}
+
+从实验链条看，E1 与 E3–E5 解决的不是同一类问题。E1 改变文本表示，使中文描述和冻结图像特征进入更匹配的空间，
+因此其提升来自跨语言模态适配；E2–E4 不改变图像或文本塔，而是在相同候选上学习更细粒度的相对排序。
+E2 的失败说明“能对候选分类”不必然等于“能改善检索名次”；E3 的成功说明完整候选列表提供的竞争关系更重要；
+E4 则进一步表明，把梯度集中在当前模型最容易混淆的负例上，可以改善困难区域的排序。
+
+E5 的角色又不同于神经网络训练。它不改变候选表示，只把两个已经存在的排序信号放到同一查询内比较。
+因此，E5 的收益应理解为对重排器误伤的校正，而不是新的表征学习能力。这个分工使得系统能够定位问题：
+LoRA 负责语义适配，listwise 重排负责候选内竞争，E1 残差负责保留全局先验。出现错误时，也可以判断是候选缺失、
+重排错误还是融合误伤，而不是把所有误差都归因于一个端到端模型。
+
+\subsection{方向差异的解释}
+
+文搜图与图搜文呈现不同的稳定性。文搜图每条查询是一句描述，候选池通常包含 1,000 张图像；
+图搜文每条查询是一张图像，候选池包含 5,000 条描述，而且同一图像的多个 caption 同时作为正例。
+因此，图搜文更接近“一对多”匹配，融合分数更容易受到描述粒度和同图重复正例的影响。
+
+此外，图搜文的基础指标已经很高，Top-1 提升空间更小，一两个样本的变化就可能在三位小数指标上形成明显差异。
+这与 E5 在 seed 42 上出现图搜文 R@1 回退、在另外两个种子上回升的现象一致。
+因此，图搜文的平均收益不应被解释为对每个模型、每个查询都稳定有效；应用时应结合分数差距、候选覆盖和人工复核。
+
+\subsection{简单方案与可用边界}
+
+本文补充比较了置信门控、多种子集成、跨模型集成和稳健截断，但没有一个方案在验证集上稳定超过固定 E5。
+这说明在当前候选范围和三个种子上，复杂模型并没有提供足够的互补信息，反而增加在线计算和维护成本。
+固定 $\lambda$ 的优点是流程可解释、参数少且容易校准；缺点是它对查询难度和分布变化不敏感。
+若将重排 logit 的边际差直接解释为概率，还面临置信度校准问题 \cite{guo}。
+因此，后续可以研究低参数校准或更可靠的候选扩展，但不应仅因结构更复杂就默认认为性能会提高。
+
+还需要区分离线指标与业务收益。Top-50 召回已经较高，意味着重排主要改善名次，而不是扩大可检索范围；
+一旦目标正例不在候选中，增加融合层无法解决问题。对未在 Flickr30K-CN 中出现的长文本、海报文字和业务标签，
+应先建立独立验证集，再决定是否调整 LoRA、候选深度和融合权重。
+
+\clearpage
+\section{总结分析}
+
+本文围绕低资源中文图文双向检索，构建了从预训练双塔、文本侧 LoRA、Top-50 listwise 重排、
+困难负例学习到双塔先验残差融合的完整方法。实验表明，参数高效适配能够显著改善零样本中文检索；
+列表级目标明显优于 pointwise BCE；硬负样例在三个种子上呈一致性正向信号；
+逐查询标准化残差融合进一步提高了文搜图的 Top-1 和 MRR，并在图搜文上取得温和的平均提升。
+
+相对于参考文献，本文的可确认改进主要不是提出一个全新的基础预训练模型，而是将多种轻量方法组合成适合 8 GB 显存的
+中文检索系统，并明确加入以下论文级修改：文本侧低秩适配、同图多正例的 listwise 训练、
+排名偏置硬负样例、逐查询残差融合、验证集专属选型和面向业务的可信度分层。该组合在保持候选深度的同时，
+避免了大型交叉编码器的高成本，也保留了双塔的高召回优势。
+
+本文结论有三个重要限制。第一，E3–E5 只有三个随机种子，置信区间较宽；
+第二，E5 的图搜文 R@1 与宏召回相对 E4 的区间仍跨零，不能宣称所有指标均显著改善；
+第三，补充的门控和集成探索未取得验证集收益，说明当前结构已处于较稳定的局部最优。
+
+现有结果仍提示以下几个可改进点：图搜文方向可以通过改进同图多 caption 的正例组织方式增强稳定性；
+Top-50 候选限制了可恢复正例的范围，可进一步研究更深的候选与级联重排；固定融合权重虽然稳定，
+但无法充分适应查询难度差异，可探索更低参数的分数校准方法；E6 的属性假设尚未得到图像侧验证，
+可引入视觉属性置信度作为门控条件。上述改进仍应以验证集增益和多种子稳定性作为判断依据。
+
+\vspace{0.5em}
+\noindent\textbf{代码仓库：}\url{https://github.com/replica15/CN-CLIP-Fusion}
+
+\footnotesize
+\begin{thebibliography}{99}
+
+\bibitem{clip}
+Radford A, Kim J W, Hallacy C, et al.
+Learning Transferable Visual Models From Natural Language Supervision[C]//
+Proceedings of the 38th International Conference on Machine Learning (ICML).
+2021: 8748--8763.
+
+\bibitem{chineseclip}
+Yang A, Lin J, Men R, et al.
+Chinese CLIP: Contrastive Vision-Language Pretraining in Chinese[EB/OL].
+arXiv:2211.01335, 2022.
+
+\bibitem{vit}
+Dosovitskiy A, Beyer L, Kolesnikov A, et al.
+An Image is Worth 16$\times$16 Words: Transformers for Image Recognition at Scale[C]//
+International Conference on Learning Representations (ICLR). 2021.
+
+\bibitem{jalign}
+Jia C, Yang Y, Xia Y, et al.
+Scaling Up Visual and Vision-Language Representation Learning with Noisy Text Supervision[C]//
+Proceedings of the 38th International Conference on Machine Learning (ICML).
+2021: 4904--4916.
+
+\bibitem{lora}
+Hu E J, Shen Y, Wallis P, et al.
+LoRA: Low-Rank Adaptation of Large Language Models[C]//
+International Conference on Learning Representations (ICLR). 2022.
+
+\bibitem{young2014}
+Young P, Lai A, Hodosh M, et al.
+From Image Descriptions to Visual Denotations: New Similarity Metrics for Semantic Inference
+over Event Descriptions[J]. Transactions of the Association for Computational Linguistics,
+2014, 2: 67--78.
+
+\bibitem{vsepp}
+Faghri F, Fleet D J, Kiros J R, et al.
+Improving Visual-Semantic Embeddings with Hard Negatives[C]//
+British Machine Vision Conference (BMVC). 2018.
+
+\bibitem{listnet}
+Cao Z, Qin T, Liu T Y, et al.
+Learning to Rank: From Pairwise Approach to Listwise Approach[C]//
+Proceedings of the 24th International Conference on Machine Learning (ICML).
+2007: 129--136.
+
+\bibitem{albef}
+Li J, Selvaraju R, Gotmare A, et al.
+Align before Fuse: Vision and Language Representation Learning with Momentum Distillation[C]//
+Advances in Neural Information Processing Systems (NeurIPS). 2021.
+
+\bibitem{blip}
+Li J, Li D, Xiong C, et al.
+BLIP: Bootstrapping Language-Image Pre-training for Unified Vision-Language Understanding
+and Generation[C]// Proceedings of the 39th International Conference on Machine Learning
+(ICML). 2022: 12888--12900.
+
+\bibitem{dpr}
+Karpukhin V, Oguz B, Min S, et al.
+Dense Passage Retrieval for Open-Domain Question Answering[C]//
+Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing
+(EMNLP). 2020: 6769--6781.
+
+\bibitem{loshchilov}
+Loshchilov I, Hutter F.
+Decoupled Weight Decay Regularization[C]//
+International Conference on Learning Representations (ICLR). 2019.
+
+\bibitem{dietterich}
+Dietterich T G.
+Approximate Statistical Tests for Comparing Supervised Classification Learning Algorithms[J].
+Neural Computation, 1998, 10(7): 1895--1923.
+
+\bibitem{guo}
+Guo C, Pleiss G, Sun Y, et al.
+On Calibration of Modern Neural Networks[C]//
+Proceedings of the 34th International Conference on Machine Learning (ICML).
+2017: 1321--1330.
+
+\end{thebibliography}
+
+\end{document}

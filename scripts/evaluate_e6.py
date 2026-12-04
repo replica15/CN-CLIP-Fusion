@@ -22,7 +22,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--output-dir",
         type=Path,
-        default=PROJECT_ROOT / "docs" / "results" / "seeds",
+        default=PROJECT_ROOT / "results" / "data" / "seeds",
     )
     parser.add_argument("--prefix", default="E6")
     return parser.parse_args()

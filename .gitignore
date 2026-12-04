@@ -14,7 +14,6 @@ __pycache__/
 datasets/Flickr30k-CN/downloads/*
 datasets/Flickr30k-CN/processed/*
 !datasets/Flickr30k-CN/downloads/*.sha256
-!datasets/Flickr30k-CN/downloads/README.md
 pretrained_weights/**/*.pt
 pretrained_weights/**/*.pth
 pretrained_weights/**/*.bin
@@ -28,6 +27,16 @@ logs/*
 !logs/.gitkeep
 outputs/*
 !outputs/.gitkeep
+
+# Local LaTeX build files
+paper/*.aux
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.log
+paper/*.out
+paper/*.synctex.gz
+paper/*.toc
+paper/*.xdv
 
 # Editors and OS
 .idea/

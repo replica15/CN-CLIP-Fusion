@@ -23,7 +23,7 @@ from .paths import CLIP_WEIGHT, DATASET_ROOT, LMDB_ROOT, PROJECT_ROOT
 
 E0_ROOT = PROJECT_ROOT / "experiments" / "E0"
 E1_ROOT = PROJECT_ROOT / "experiments" / "E1"
-E1_RESULTS_ROOT = PROJECT_ROOT / "docs" / "results"
+E1_RESULTS_ROOT = PROJECT_ROOT / "results" / "data"
 LORA_TARGETS = ("query", "value")
 
 

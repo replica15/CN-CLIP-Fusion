@@ -20,7 +20,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--output-dir",
         type=Path,
-        default=PROJECT_ROOT / "docs" / "results",
+        default=PROJECT_ROOT / "results" / "data",
     )
     parser.add_argument("--prefix", default="E4")
     parser.add_argument("--batch-rows", type=int, default=8192)

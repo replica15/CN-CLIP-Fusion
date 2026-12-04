@@ -18,7 +18,7 @@ def main() -> int:
         action="store_true",
         help="Check sizes and LMDB structure but skip SHA-256 of large files",
     )
-    parser.add_argument("--output", type=Path, default=PROJECT_ROOT / "docs" / "asset-manifest.json")
+    parser.add_argument("--output", type=Path, default=PROJECT_ROOT / "results" / "data" / "asset-manifest.json")
     args = parser.parse_args()
 
     manifest = build_manifest(include_hashes=not args.skip_large_hashes)

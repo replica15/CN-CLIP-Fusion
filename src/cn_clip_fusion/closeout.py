@@ -16,7 +16,7 @@ from .e5 import (
 from .paths import DATASET_ROOT, PROJECT_ROOT
 
 
-CLOSEOUT_RESULTS_ROOT = PROJECT_ROOT / "docs" / "results"
+CLOSEOUT_RESULTS_ROOT = PROJECT_ROOT / "results" / "data"
 E5_PRIMARY_SEED = 42
 E5_RESIDUAL_WEIGHT = 0.20
 

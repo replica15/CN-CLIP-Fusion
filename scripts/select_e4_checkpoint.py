@@ -24,7 +24,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--output",
         type=Path,
-        default=PROJECT_ROOT / "docs" / "results" / "E4_selection.json",
+        default=PROJECT_ROOT / "results" / "data" / "E4_selection.json",
     )
     parser.add_argument("--batch-rows", type=int, default=8192)
     return parser.parse_args()

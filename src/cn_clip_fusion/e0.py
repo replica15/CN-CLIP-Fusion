@@ -351,7 +351,7 @@ def run_e0(
     }
 
     destination = output_path or (
-        PROJECT_ROOT / "docs" / "results" / f"E0_{split}_metrics.json"
+        PROJECT_ROOT / "results" / "data" / f"E0_{split}_metrics.json"
     )
     destination.parent.mkdir(parents=True, exist_ok=True)
     destination.write_text(

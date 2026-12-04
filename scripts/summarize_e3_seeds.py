@@ -5,7 +5,7 @@ import math
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-RESULTS = PROJECT_ROOT / "docs" / "results"
+RESULTS = PROJECT_ROOT / "results" / "data"
 SEED_RESULTS = RESULTS / "seeds"
 SEEDS = (42, 43, 44)
 SPLITS = ("valid", "test")

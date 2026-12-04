@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-RESULTS = PROJECT_ROOT / "docs" / "results"
+RESULTS = PROJECT_ROOT / "results" / "data"
 ARTIFACT = PROJECT_ROOT / "artifacts" / "fusion" / "e6_attributes"
 SEEDS = ("42", "43", "44")
 DIRECTIONS = ("text_to_image", "image_to_text")
@@ -128,8 +128,8 @@ def main() -> None:
         "best_nonzero_weight": best_nonzero["attribute_weight"],
         "best_nonzero_macro_recall": best_nonzero["mean_macro_recall"],
         "test_evaluated": False,
-        "selection": "docs/results/E6_selection.json",
-        "summary": "docs/results/E6_summary.json",
+        "selection": "results/data/E6_selection.json",
+        "summary": "results/data/E6_summary.json",
         "decision": "Do not adopt E6; keep E5 as current main method.",
     }
     (ARTIFACT / "config.json").write_text(

@@ -6,7 +6,7 @@ import math
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-RESULTS = PROJECT_ROOT / "docs" / "results"
+RESULTS = PROJECT_ROOT / "results" / "data"
 SEED_RESULTS = RESULTS / "seeds"
 FUSION_ARTIFACT = PROJECT_ROOT / "artifacts" / "fusion" / "e5_residual"
 SEEDS = (42, 43, 44)
@@ -228,7 +228,7 @@ def main() -> None:
             ),
         },
         "checkpoints": checkpoint_records,
-        "multiseed_summary": "docs/results/E5_multiseed_summary.json",
+        "multiseed_summary": "results/data/E5_multiseed_summary.json",
     }
     (RESULTS / "E5_summary.json").write_text(
         json.dumps(main_summary, ensure_ascii=False, indent=2) + "\n",
@@ -251,8 +251,8 @@ def main() -> None:
             "mean_delta_vs_pure_e4": selection["mean_delta_vs_pure_e4"],
         },
         "checkpoints": checkpoint_records,
-        "single_seed_summary": "docs/results/E5_summary.json",
-        "multiseed_summary": "docs/results/E5_multiseed_summary.json",
+        "single_seed_summary": "results/data/E5_summary.json",
+        "multiseed_summary": "results/data/E5_multiseed_summary.json",
     }
     (FUSION_ARTIFACT / "config.json").write_text(
         json.dumps(artifact, ensure_ascii=False, indent=2) + "\n",

@@ -6,7 +6,7 @@ import math
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-RESULTS = PROJECT_ROOT / "docs" / "results"
+RESULTS = PROJECT_ROOT / "results" / "data"
 SEED_RESULTS = RESULTS / "seeds"
 SEEDS = (42, 43, 44)
 SPLITS = ("valid", "test")
@@ -299,7 +299,7 @@ def main() -> None:
             ),
         },
         "checkpoints": checkpoint_records,
-        "multiseed_summary": "docs/results/E4_multiseed_summary.json",
+        "multiseed_summary": "results/data/E4_multiseed_summary.json",
         "conclusion": (
             "Rank-biased hard-negative sampling improves the tracked retrieval "
             "metrics over E3 on the seed-42 test run; the multiseed report "

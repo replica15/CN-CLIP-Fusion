@@ -24,6 +24,6 @@ if __name__ == "__main__":
         split=args.split,
         checkpoint=None,
         batch_size=args.batch_size,
-        output_path=PROJECT_ROOT / "docs" / "results" / f"E0_{args.split}_metrics.json",
+        output_path=PROJECT_ROOT / "results" / "data" / f"E0_{args.split}_metrics.json",
     )
     print(json.dumps(result, ensure_ascii=False, indent=2))

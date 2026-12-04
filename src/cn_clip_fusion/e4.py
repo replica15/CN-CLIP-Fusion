@@ -26,7 +26,7 @@ from .paths import PROJECT_ROOT
 
 
 E4_ROOT = PROJECT_ROOT / "experiments" / "E4"
-E4_RESULTS_ROOT = PROJECT_ROOT / "docs" / "results"
+E4_RESULTS_ROOT = PROJECT_ROOT / "results" / "data"
 E3_INIT_CHECKPOINT = (
     PROJECT_ROOT / "artifacts" / "rerankers" / "e3_listwise" / "final.pt"
 )

@@ -29,7 +29,7 @@ from .paths import DATASET_ROOT, PROJECT_ROOT
 
 
 E6_ROOT = PROJECT_ROOT / "experiments" / "E6"
-E6_RESULTS_ROOT = PROJECT_ROOT / "docs" / "results"
+E6_RESULTS_ROOT = PROJECT_ROOT / "results" / "data"
 E1_ADAPTER = PROJECT_ROOT / "artifacts" / "adapters" / "e1_text_lora" / "final.pt"
 E6_CHECKPOINTS = {
     seed: default_checkpoint(seed)

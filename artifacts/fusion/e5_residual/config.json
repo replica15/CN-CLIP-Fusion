@@ -33,12 +33,12 @@
       "peak_reserved_mib": 166
     }
   },
-  "single_seed_summary": "docs/results/E5_summary.json",
-  "multiseed_summary": "docs/results/E5_multiseed_summary.json",
+  "single_seed_summary": "results/data/E5_summary.json",
+  "multiseed_summary": "results/data/E5_multiseed_summary.json",
   "refinement": {
     "global_weight_reselected": 0.2,
-    "fine_grid_file": "docs/results/E5_refinement_selection.json",
-    "analysis_file": "docs/results/E5_refinement_analysis.json",
+    "fine_grid_file": "results/data/E5_refinement_selection.json",
+    "analysis_file": "results/data/E5_refinement_analysis.json",
     "leave_one_seed_out_weights": [
       0.2,
       0.2,

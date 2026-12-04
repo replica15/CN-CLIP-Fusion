@@ -31,7 +31,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--output",
         type=Path,
-        default=PROJECT_ROOT / "docs" / "results" / "E5_selection.json",
+        default=PROJECT_ROOT / "results" / "data" / "E5_selection.json",
     )
     return parser.parse_args()
 

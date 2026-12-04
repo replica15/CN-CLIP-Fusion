@@ -1,239 +1,220 @@
 # CN-CLIP-Fusion
 
-面向电商素材库的**低资源中文图文双向检索与融合重排系统**。项目以
-Chinese-CLIP ViT-B/16 和 Flickr30K-CN 为基础，逐步实现文本侧 LoRA、Top-50
-重排、listwise 学习、硬负样例、双塔残差融合与结构化属性负实验。
+**多模态信息处理课程作业**
 
-课程：多模态信息处理
+成员：张博钰、陶冶
 
-GPU：NVIDIA GeForce RTX 4060 Laptop 8 GB
+**课程论文：**
+[CN-CLIP-Fusion_课程论文.pdf](paper/CN-CLIP-Fusion_课程论文.pdf)
 
-## 项目简介
+**论文源文件：**
+[CN-CLIP-Fusion_课程论文.tex](paper/CN-CLIP-Fusion_课程论文.tex)
 
-系统保留 Chinese-CLIP 双塔作为高召回第一阶段，在 Top-50 候选上训练轻量级
-门控重排器，并将重排分数与双塔先验进行逐查询标准化融合。
+## 1. 项目内容
 
-主要目标：
+题目：**面向低资源中文图文检索的 LoRA 与双塔先验残差融合方法**
 
-- 在 8 GB 显存内完成可复现的中文图文检索训练与评测；
-- 比较 BCE、listwise、硬负样例和双塔残差融合；
-- 使用验证集完成所有选型，测试集只用于固定模型的最终报告；
-- 明确报告负结果、统计不确定性和错误类型。
+本项目研究中文图文双向检索：
 
-## 核心结果
+- 文搜图（Text-to-Image，T2I）：给定中文描述，从图像库中检索匹配图片；
+- 图搜文（Image-to-Text，I2T）：给定图片，从文本库中检索匹配描述。
 
-测试集 R@1 从 E0 零样本的 **62.38 / 74.00** 提升至 E5 主方法的
-**72.7733 / 88.1667**（文搜图 / 图搜文，三种子均值）。
+实验在 NVIDIA RTX 4060 Laptop 8 GB 显存环境中完成，以
+Chinese-CLIP ViT-B/16 和 Flickr30K-CN 为基础，目标是在有限显存下兼顾候选召回、
+排序质量和实现复杂度。
 
-![Retrieval progress](results/metrics_comparison.png)
+## 2. 相对于参考文献的改进
 
-| 阶段 | 方法 | 状态 | T2I R@1 | I2T R@1 | 双向宏召回 |
-|---|---|---|---:|---:|---:|
-| E0 | Chinese-CLIP 零样本双塔 | 完成 | 62.38 | 74.00 | 82.42 |
-| E1 | 文本侧 LoRA | 完成 | 69.54 | 86.00 | 89.86 |
-| E2 | Top-50 门控 MLP + BCE | 完成，负结果 | 69.28 | 85.90 | 89.41 |
-| E3 | Top-50 listwise softmax | 完成 | 72.0533 | 87.4667 | 90.5222 |
-| E4 | 排名偏置硬负样例 | 完成 | 72.3400 | 88.0000 | 90.7778 |
-| E5 | E4 + E1 双塔先验残差融合 | **主方法** | **72.7733** | **88.1667** | **90.9122** |
-| E6 | caption 结构化属性残差 | 完成，拒绝 | — | — | — |
+Chinese-CLIP 提供了较强的中文零样本双塔表示，但直接使用全局向量进行 Top-1
+排序时，缺少候选级细粒度比较。ALBEF、BLIP 等交叉编码方法能够增强图文交互，
+但计算成本不适合本次 8 GB 显存条件。因此，本项目采用“高召回双塔 + 轻量重排 +
+双塔先验残差融合”的折中方案。
 
-E6 在验证集选择 β=0，因此未准备或评测测试集；E5 保持最终主方法。
-机器可读结果见 [results/experiments_summary.csv](results/experiments_summary.csv)。
+| 环节 | 本项目的做法 | 改进目的 |
+|---|---|---|
+| 模型适配 | 冻结图像塔，只在文本塔 Q/V 投影中加入 LoRA | 降低训练参数和显存开销，保留预训练视觉能力 |
+| 候选生成 | Chinese-CLIP 先取全局 Top-50 | 保留双塔的高召回与快速检索能力 |
+| 训练目标 | 使用完整 Top-50 列表的 listwise softmax | 让优化目标与检索排序一致，避免独立二分类忽略候选间竞争 |
+| 负例设计 | 全部正例 + 当前最难 16 个负例 + 8 个随机控制负例 | 集中优化困难排序区域，同时保留随机对照 |
+| 最终排序 | 逐查询 z-score 后计算 `z(E4) + 0.20 * z(E1)` | 恢复双塔先验信息，降低重排器误伤 |
+| 模型选择 | λ、温度、正负例设计均只使用 valid 选择 | 避免 test 信息参与选型 |
 
-## 项目结构
+## 3. 方法概述
 
-<pre>
-CN-CLIP-Fusion/
-├── src/cn_clip_fusion/          # 核心 Python 模块（E0-E6）
-├── scripts/                     # 数据准备、训练、评测、汇总入口
-├── tests/                       # 23 项自动化测试
-├── docs/                        # 实验报告、交接文档、方案 PDF、结果 JSON
-├── artifacts/                   # 适配器、重排器与融合配置
-├── results/                     # 人工可读结果表和对比图
-├── code/vendor/Chinese-CLIP/    # 官方代码与许可证
-├── datasets/Flickr30k-CN/       # 数据说明与校验清单
-├── pretrained_weights/          # 权重说明与校验清单
-├── contribution.txt             # 成员与分工说明
-├── requirements.txt             # 核心依赖
-├── requirements-lock.txt        # 完整环境锁文件
-├── THIRD_PARTY.md               # 第三方组件说明
-└── README.md
-</pre>
+```mermaid
+flowchart LR
+    A[Chinese-CLIP<br/>ViT-B/16] --> B[文本侧 LoRA]
+    B --> C[E1 图文特征<br/>Top-50 候选]
+    C --> D[门控 MLP<br/>listwise 重排]
+    D --> E[E4 重排分数]
+    C --> F[E1 双塔相似度]
+    E --> G[逐查询 z-score]
+    F --> G
+    G --> H[残差融合<br/>λ = 0.20]
+    H --> I[双向检索结果<br/>R@K / MRR]
+```
 
-<code>experiments/</code>、<code>logs/</code>、完整数据集和预训练权重由
-<code>.gitignore</code> 排除。仓库只保留代码、文档、结果和小型模型工件。
+主要阶段：
 
-## 代码与文件说明
+1. **E0 零样本基线**：Chinese-CLIP 双塔直接计算图文相似度。
+2. **E1 文本侧 LoRA**：LoRA rank=8、alpha=16、dropout=0.05，仅训练 294,912 个参数。
+3. **E2 BCE 对照**：在 Top-50 上使用门控 MLP 和 pointwise BCE，作为负结果保留。
+4. **E3 listwise 重排**：以完整候选列表为优化对象，温度选择 0.10。
+5. **E4 困难负样例**：从 E3 seed-42 热启动，加入最难负例与随机控制负例。
+6. **E5 残差融合**：最终主方法，不使用新的神经网络，只融合 E4 logits 与 E1 相似度。
+7. **E6 属性负实验**：验证集选择 β=0，因此 E6 等价于 E5，未评测测试集。
 
-| 文件 | 作用 |
-|---|---|
-| <code>src/cn_clip_fusion/e0.py</code> | Chinese-CLIP 特征、Top-K 检索和指标 |
-| <code>src/cn_clip_fusion/e1.py</code> | 文本侧 LoRA 训练与评测 |
-| <code>src/cn_clip_fusion/e2.py</code> | Top-50 候选、门控 MLP 和 BCE |
-| <code>src/cn_clip_fusion/e3.py</code> | listwise softmax 训练与选点 |
-| <code>src/cn_clip_fusion/e4.py</code> | 排名偏置硬负样例 |
-| <code>src/cn_clip_fusion/e5.py</code> | 双塔先验残差融合 |
-| <code>src/cn_clip_fusion/e6.py</code> | 结构化属性抽取和负实验 |
-| <code>src/cn_clip_fusion/closeout.py</code> | 固定模型 rank 变化分析 |
-| <code>scripts/check_assets.py</code> | 数据、权重与 LMDB 校验 |
-| <code>scripts/run_smoke_tests.py</code> | 运行全部自动化测试 |
-| <code>scripts/select_e5_residual.py</code> | E5 融合权重验证集选型 |
-| <code>scripts/finalize_closeout.py</code> | 结项文件、JSON、链接和语义校验 |
+E5 的核心公式为：
 
-## 环境要求
+```text
+z_r(i) = (r_i - mean(r)) / std(r)
+z_b(i) = (b_i - mean(b)) / std(b)
+s_i    = z_r(i) + 0.20 * z_b(i)
+```
 
-- Python 3.9
+其中 `r_i` 是 E4 重排分数，`b_i` 是 E1 双塔相似度；均值和标准差在每条查询的
+Top-50 候选列表内计算。
+
+## 4. 实验设置
+
+数据集为 Flickr30K-CN：
+
+| split | images | image-text pairs |
+|---|---:|---:|
+| train | 29,783 | 148,915 |
+| valid | 1,000 | 5,000 |
+| test | 1,000 | 5,000 |
+
+主要环境：
+
+- Python 3.9.25
 - PyTorch 1.12.1+cu113
 - torchvision 0.13.1+cu113
 - Transformers 4.30.2
-- timm 1.0.27
 - PEFT 0.4.0
-- CUDA 可用，显存建议 8 GB
+- GPU：NVIDIA GeForce RTX 4060 Laptop，8 GB
 
-环境细节见 [docs/ENVIRONMENT.md](docs/ENVIRONMENT.md) 和
-[PROJECT_STATUS.md](PROJECT_STATUS.md)。
+评价指标为双向 R@1、R@5、R@10、MRR，以及两个方向六项召回指标的宏平均。
+所有模型选型和超参数选择只使用验证集；E5 权重固定后才读取测试集结果。
 
-PEFT 0.4.0 的元数据要求 <code>torch&gt;=1.13</code>，但项目已在 torch 1.12.1
-上完成 E1-E6 的训练、保存、加载和评测。兼容差异见
-[docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md)。
+## 5. 主要结果
 
-## 数据集与权重
+![实验结果](results/metrics_comparison.png)
 
-Flickr30K-CN：
+Flickr30K-CN 测试集结果：
 
-- train：29,783 images / 148,915 pairs
-- valid：1,000 images / 5,000 pairs
-- test：1,000 images / 5,000 pairs
-- 原始包 SHA-256：
-  <code>9980372e81437eaed30dd7145c886fe3a50e537345d4ca44cebf8ab9febb1ee0</code>
+| 阶段 | 方法 | T2I R@1 | I2T R@1 | 宏召回 |
+|---|---|---:|---:|---:|
+| E0 | Chinese-CLIP 零样本双塔 | 62.3800 | 74.0000 | 82.4222 |
+| E1 | 文本侧 LoRA | 69.5400 | 86.0000 | 89.8600 |
+| E2 | Top-50 BCE | 69.2800 | 85.9000 | 89.4067 |
+| E3 | listwise softmax | 72.0533 | 87.4667 | 90.5222 |
+| E4 | 困难负样例 | 72.3400 | 88.0000 | 90.7778 |
+| **E5** | **E4 + E1 残差融合** | **72.7733** | **88.1667** | **90.9122** |
+| E6 | 结构化属性残差 | — | — | — |
 
-数据说明见 [datasets/Flickr30k-CN/README.md](datasets/Flickr30k-CN/README.md)。
-完整数据和 ViT-B/16 权重未提交到 Git，需按文档准备或从交付归档恢复。
+E0、E1、E2 为单次固定配置结果，E3–E5 为 seed 42、43、44 的均值。
 
-## 快速开始
+主要结论：
 
-### 1. 克隆仓库
+- 相对 E0，E5 的 T2I R@1 提高 10.3933 个百分点，I2T R@1 提高 14.1667 个百分点。
+- E2 直接替换双塔排序没有得到稳定提升，说明 listwise 目标和先验融合是必要的。
+- E4 对 E3 呈一致性正向点估计，但配对置信区间仍跨零，不能宣称已统计显著。
+- E5 相对 E4 的 T2I R@1 增益为 `+0.4333`，95% 区间 `[0.1883, 0.6784]`；
+  I2T R@1 增益为 `+0.1667`，95% 区间 `[-0.7057, 1.0391]`。
+- E5 在文搜图方向更稳定；图搜文的收益温和且仍有不确定性。
 
-<pre>
-git clone https://github.com/replica15/CN-CLIP-Fusion.git
-cd CN-CLIP-Fusion
-</pre>
+机器可读结果：
 
-### 2. 安装依赖
+- [实验汇总](results/experiments_summary.csv)
+- [结果数据目录](results/data)
 
-<pre>
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-</pre>
+## 6. 应用场景
 
-### 3. 准备数据与权重
+从应用角度看，该系统适合以下三类场景：
 
-按 [datasets/Flickr30k-CN/README.md](datasets/Flickr30k-CN/README.md) 放置数据，
-并将 ViT-B/16 权重放到：
+1. **电商素材检索**：用中文需求检索商品图、海报和历史活动素材，适合冻结图像塔后进行离线索引。
+2. **图搜文与元数据辅助**：根据商品图召回候选标题、卖点和描述，供人工选择或修改。
+3. **可信度分层与人工复核**：当 Top-1 与 Top-2 分数接近时展示 Top-5，而不是自动确认；
+   图搜文结果应比文搜图设置更严格的人工审核条件。
 
-<pre>
-pretrained_weights/chinese-clip-vit-b16/clip_cn_vit-b-16.pt
-</pre>
+上述应用属于方案讨论，未在真实电商系统中部署验证。跨领域使用前需要重新建立业务验证集。
 
-### 4. 校验环境
+## 7. 仓库结构
 
-<pre>
+```text
+CN-CLIP-Fusion/
+├── README.md                    # 项目说明
+├── paper/                       # 课程论文 PDF、LaTeX 源文件与配图
+├── src/cn_clip_fusion/          # E0–E6 核心代码
+├── scripts/                     # 数据准备、训练、选型与评测入口
+├── tests/                       # 自动化测试
+├── artifacts/                   # LoRA、重排器与融合配置
+├── results/
+│   ├── experiments_summary.csv  # 最终结果汇总
+│   ├── metrics_comparison.png   # 主结果图
+│   └── data/                    # 逐种子和逐阶段的 JSON 实验数据
+├── code/vendor/Chinese-CLIP/    # 第三方 Chinese-CLIP 源码
+├── datasets/Flickr30k-CN/       # 数据校验文件
+├── pretrained_weights/          # 权重校验文件
+├── requirements.txt
+└── requirements-lock.txt
+```
+
+## 8. 运行与验证
+
+完整数据、预训练权重和实验缓存体积较大，不随 Git 仓库提交。若需要检查当前环境：
+
+```powershell
 .\.venv\Scripts\python.exe scripts\check_assets.py
 .\.venv\Scripts\python.exe scripts\run_smoke_tests.py
-</pre>
+```
 
-最新验证结果：**23 项测试通过，8.610 秒**。
+运行最终 E5 评测：
 
-### 5. 关键实验入口
-
-<pre>
-# E0 零样本基线
-.\.venv\Scripts\python.exe scripts\run_e0.py --split test --batch-size 32 --device cuda
-
-# E5 验证集选型
-.\.venv\Scripts\python.exe scripts\select_e5_residual.py
-
-# E5 固定权重评测
+```powershell
 .\.venv\Scripts\python.exe scripts\evaluate_e5.py --seed 42 --weight 0.20 --splits valid,test
+```
 
-# E5 多种子汇总与错误分析
-.\.venv\Scripts\python.exe scripts\summarize_e5_seeds.py
-.\.venv\Scripts\python.exe scripts\analyze_e5_errors.py
-</pre>
+论文使用 XeLaTeX 编译：
 
-完整 E0-E6 命令、每一步运行结果和输出路径见
-[docs/CLOSEOUT_RUNBOOK.md](docs/CLOSEOUT_RUNBOOK.md)。
+```powershell
+cd paper
+latexmk -xelatex "CN-CLIP-Fusion_课程论文.tex"
+```
 
-## 实验结论
+## 9. 已知限制
 
-- **E1**：文本 LoRA 显著提升双向检索。
-- **E2**：pointwise BCE 直接替换双塔分数不稳定，作为负结果保留。
-- **E3**：listwise softmax 明显优于 BCE 和单独双塔重排。
-- **E4**：硬负样例对 E3 呈一致性正向信号，但三种子配对区间仍跨零。
-- **E5**：双塔先验残差融合成为最终主方法；文搜图较稳定，图搜文增益较温和。
-- **E6**：结构化 caption 属性覆盖率为 94.9%，但所有非零 β 都降低验证集宏召回，
-  因此拒绝采用且不评测测试集。
+- E3–E5 只有三个随机种子，统计区间较宽。
+- E5 的图搜文 R@1 和总体宏召回相对 E4 的置信区间跨零。
+- E5 的图搜文 R@10 三种子均值仍略低于 E1。
+- 重排只能改善 Top-50 内部顺序，不能找回候选集合之外的正例。
+- E6 是验证集拒绝的负实验，没有测试集结果，不应补充 test 后再包装为主方法。
+- 项目只在 Flickr30K-CN 上完成正式评测，不保证对电商长文本、海报文字或跨领域数据具有同等效果。
 
-## 错误分析
+## 10. 成员与第三方资源
 
-固定的 seed-42 E5 主模型在测试集上：
+成员：
 
-文搜图相对 E1：
+- 张博钰
+- 陶冶
 
-- 改善 746 条
-- 不变 3,789 条
-- 退化 465 条
-- Top-1 纠正 323 条，误伤 163 条
+第三方组件遵循其原始许可：
 
-图搜文相对 E1：
+- Chinese-CLIP：MIT License，许可见
+  [code/vendor/Chinese-CLIP/MIT-LICENSE.txt](code/vendor/Chinese-CLIP/MIT-LICENSE.txt)
+- Chinese-CLIP 权重：
+  [ModelScope 模型页](https://modelscope.cn/models/AI-ModelScope/chinese-clip-vit-base-patch16)
+- Flickr30K-CN：仅用于课程学习和非商业研究，图片与文本仍受原始数据许可约束
 
-- 改善 79 条
-- 不变 872 条
-- 退化 49 条
-- Top-1 纠正 48 条，误伤 28 条
+数据包 SHA-256：
 
-详见 [docs/E5_ERROR_ANALYSIS.md](docs/E5_ERROR_ANALYSIS.md)。
+```text
+9980372e81437eaed30dd7145c886fe3a50e537345d4ca44cebf8ab9febb1ee0
+```
 
-## 报告与文档
+ViT-B/16 权重 SHA-256：
 
-- 最终方案 PDF：[docs/CN-CLIP-Fusion_V2_Proposal.pdf](docs/CN-CLIP-Fusion_V2_Proposal.pdf)
-- 当前项目状态：[PROJECT_STATUS.md](PROJECT_STATUS.md)
-- 实验索引：[docs/EXPERIMENT_INDEX.md](docs/EXPERIMENT_INDEX.md)
-- 完整时间线：[docs/PROJECT_TIMELINE.md](docs/PROJECT_TIMELINE.md)
-- 验证记录：[docs/VERIFICATION.md](docs/VERIFICATION.md)
-- 已知问题：[docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md)
-- E5 实现级交接：[docs/E5_HANDOFF.md](docs/E5_HANDOFF.md)
-- E6 实现级交接：[docs/E6_HANDOFF.md](docs/E6_HANDOFF.md)
-- 结项运行手册：[docs/CLOSEOUT_RUNBOOK.md](docs/CLOSEOUT_RUNBOOK.md)
-
-## 模型工件
-
-- E1 LoRA：<code>artifacts/adapters/e1_text_lora/final.pt</code>
-- E2 BCE：<code>artifacts/rerankers/e2_bce/final.pt</code>
-- E3 listwise：<code>artifacts/rerankers/e3_listwise/</code>
-- E4 hard-negative：<code>artifacts/rerankers/e4_hard_negatives/</code>
-- E5 最终配置：<code>artifacts/fusion/e5_residual/config.json</code>
-- E6 拒绝配置：<code>artifacts/fusion/e6_attributes/config.json</code>
-
-## 已知限制
-
-- E3-E5 只有三个随机种子，置信区间仍较宽。
-- E5 图搜文 R@1 和总体宏召回的提升区间跨零。
-- E5 图搜文 R@10 三种子均值仍略低于 E1。
-- 训练候选的 Top-50 召回低于评测候选召回。
-- 完整复现依赖外部大数据、预训练权重和兼容 CUDA 环境。
-- E6 是负实验，没有测试集结果，不应补做追溯性 test 调参。
-
-## 贡献说明
-
-见 [contribution.txt](contribution.txt)。当前可从仓库确认的 GitHub 账号为
-<code>replica15</code>；其他成员姓名、课程学期和具体分工需由项目组补充。
-
-## 许可与第三方组件
-
-Chinese-CLIP 官方代码使用 MIT License，详见
-[code/vendor/Chinese-CLIP/MIT-LICENSE.txt](code/vendor/Chinese-CLIP/MIT-LICENSE.txt)
-与 [THIRD_PARTY.md](THIRD_PARTY.md)。
-
-原始项目代码目前未声明独立开源许可证。公开分发前应根据课程和团队要求补充许可证。
+```text
+5997ef32c50de18f3ac06eb5d746c324a639053c3bed8f2986f97ebb22b2ecde
+```
