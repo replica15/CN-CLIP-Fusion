@@ -172,3 +172,8 @@ Detailed seed statistics are in `docs/E5_REPLICATION.md`.
 
 - E5 implementation, scripts and tests: `859262b`.
 - E5 results, migration and handoff documentation: `82202e0`.
+
+## E5 refinement Git
+
+- Fine-grid stability script: `7d62a54`.
+- Refinement results and detailed handoff: `a5d0a07`.

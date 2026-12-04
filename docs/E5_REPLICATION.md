@@ -94,3 +94,8 @@ Detailed selection behavior and the complete fine-grid curve are in
 
 - Fixed fusion implementation: `859262b`.
 - Seed results, migration notes and this replication report: `82202e0`.
+
+## E5 refinement Git
+
+- Fine-grid stability script: `7d62a54`.
+- Refinement results and detailed handoff: `a5d0a07`.

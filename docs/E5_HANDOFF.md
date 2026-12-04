@@ -235,5 +235,4 @@ If E5 is extended:
 - E5 results and migration handoff: `82202e0`
 - E5 handoff references: `32b87aa`
 - E5 stability-analysis implementation: `7d62a54`.
-- Refinement results and this detailed handoff are recorded in the subsequent E5
-  refinement results commit listed by `git log`.
+- E5 refinement results and this detailed handoff: `a5d0a07`.

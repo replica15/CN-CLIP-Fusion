@@ -210,3 +210,4 @@ Asset and split verification passed in `scripts/check_assets.py`.
 - E5 implementation and tests: 859262b
 - E5 results, migration and handoff: 82202e0
 - E5 fine-grid and stability analysis code: 7d62a54
+- E5 refinement results and detailed handoff: a5d0a07

@@ -29,3 +29,7 @@ E1 Top-50 scores.
 Implementation commit: `859262b`.
 
 Result and migration handoff commit: `82202e0`.
+
+E5 stability analysis: `7d62a54`.
+
+E5 refinement results and detailed handoff: `a5d0a07`.
