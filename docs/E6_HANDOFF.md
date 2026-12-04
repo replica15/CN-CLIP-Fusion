@@ -138,4 +138,4 @@ If attribute-aware reranking is revisited:
 ## Git
 
 - E6 implementation and tests: `b25243e`.
-- E6 rejection results and this handoff will be listed in the E6 handoff commit.
+- E6 rejection results and this handoff: `29cb9d0`.

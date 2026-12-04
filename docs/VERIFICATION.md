@@ -235,3 +235,4 @@ The full suite after E6 integration passed 21 tests in 9.419 seconds.
 - E5 fine-grid and stability analysis code: 7d62a54
 - E5 refinement results and detailed handoff: a5d0a07
 - E6 implementation and tests: b25243e
+- E6 rejection results and handoff: 29cb9d0

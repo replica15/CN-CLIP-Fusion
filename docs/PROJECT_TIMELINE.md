@@ -173,7 +173,7 @@ E5 multiseed conclusion:
 | 2026-12-04 12:18 | Prepared validation-only attribute features. | 5,000 captions; coverage 94.9%; 255 fallback captions; 12.617 s. |
 | 2026-12-04 12:19-12:25 | Selected beta on validation for all three seeds. | Beta=0 selected; beta=0.05 macro recall 88.3144 versus 88.3211 for E5. |
 | 2026-12-04 12:25 | Stopped before test preparation/evaluation. | Rejected E6 is exactly E5 at beta=0; test cannot inform a new method decision. |
-| 2026-12-04 12:26 | Recorded negative-result summary and detailed handoff. | `docs/results/E6_summary.json`, `docs/E6_HANDOFF.md`. |
+| 2026-12-04 12:26 | Recorded negative-result summary and detailed handoff. | `docs/results/E6_summary.json`, `docs/E6_HANDOFF.md`; commit `29cb9d0`. |
 
 E6 conclusion:
 

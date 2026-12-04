@@ -15,3 +15,7 @@ image-to-text direction score at beta=0.05 but lost more in text-to-image, with 
 negative three-seed combined result.
 
 See `docs/E6_ATTRIBUTE_FUSION.md` and `docs/E6_HANDOFF.md`.
+
+Implementation commit: `b25243e`.
+
+Rejection results and handoff commit: `29cb9d0`.
