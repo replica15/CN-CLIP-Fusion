@@ -20,12 +20,12 @@
 |---|---|
 | 当前权威目录 | `D:/codex file/2026-12-04/new-chat/outputs/CN-CLIP-Fusion` |
 | Git 分支 | `main` |
-| 当前阶段 | E0/E1/E2/E3/E4/E5/E6 完成；E6 为 valid 拒绝的属性负实验 |
-| 下一阶段 | 项目结项：汇总报告、演示与独立定性样本验证 |
+| 当前阶段 | 实验与结项验证完成；E5 主方法、E6 负结果、全量 rank 变化已归档 |
+| 下一阶段 | 最终报告、答辩/演示材料与独立定性案例展示 |
 | GPU | NVIDIA GeForce RTX 4060 Laptop，8 GB |
 | 当前测试主结果 | E5 三种子 T2I R@1 = 72.7733；I2T R@1 = 88.1667 |
 | 当前主模型 | E4 seed-42 step 600 重排器 + E5 λ=0.20 残差融合配置 |
-| 测试通过数 | 21 |
+| 测试通过数 | 23 |
 | 工作区状态 | 以最终 Git 提交后的 `git status` 为准 |
 
 ## 项目位置迁移
@@ -255,6 +255,26 @@ PEFT 0.4.0 的元数据要求 torch>=1.13，但 E1-E5 已在 torch 1.12.1 上完
 - 汇总：[`docs/results/E6_summary.json`](docs/results/E6_summary.json)
 - 拒绝配置：[`artifacts/fusion/e6_attributes/config.json`](artifacts/fusion/e6_attributes/config.json)
 
+## 结项验证交接
+
+- 主方法：E5 残差融合，λ=0.20。
+- E6：valid 选择 β=0，负结果；test 未读取。
+- 全测试集 rank 分析（seed 42）：
+  - T2I 相对 E1：746 改善、3,789 不变、465 退化；Top-1 纠正 323、误伤 163。
+  - I2T 相对 E1：79 改善、872 不变、49 退化；Top-1 纠正 48、误伤 28。
+  - 该分析仅解释固定主模型，不参与调参。
+- 自动测试：23 项通过，8.610 秒。
+- 结项校验：必需文件、149 个 JSON、31 个 Markdown/61 个相对链接和方法语义均通过。
+- 详细运行手册与每一步命令/结果/路径：
+  [`docs/CLOSEOUT_RUNBOOK.md`](docs/CLOSEOUT_RUNBOOK.md)
+- rank 变化报告：
+  [`docs/E5_ERROR_ANALYSIS.md`](docs/E5_ERROR_ANALYSIS.md)
+- rank 变化数据：
+  [`docs/results/E5_error_analysis.json`](docs/results/E5_error_analysis.json)
+- 结项校验结果：
+  [`docs/results/CLOSEOUT_validation.json`](docs/results/CLOSEOUT_validation.json)
+
+
 ## 关键资产哈希
 
 | 资产 | SHA-256 |
@@ -333,7 +353,7 @@ cd "D:\codex file\2026-12-01\new-chat-3\outputs\CN-CLIP-Fusion"
 
 ## 验证状态
 
-- 21 个自动测试全部通过。
+- 23 个自动测试全部通过。
 - E0 官方脚本与项目实现指标完全一致。
 - E1 训练、保存、加载、valid/test 评测完成。
 - E2 候选、重排、valid 选择、test 评测完成。
@@ -344,6 +364,7 @@ cd "D:\codex file\2026-12-01\new-chat-3\outputs\CN-CLIP-Fusion"
 - E5 残差函数、粗/细网格选择、三种子评测和配置工件完成。
 - E5 三次留一种子验证均选择 λ=0.20；方向特异权重未采用。
 - E6 属性抽取、覆盖率、valid 选型和负结果汇总完成；test 未读取。
+- E5 固定主模型的 test rank 变化、结项文件清单、链接和语义校验完成。
 - 当前测试日志：`logs/smoke-tests.txt`。
 
 验证细节见 [`docs/VERIFICATION.md`](docs/VERIFICATION.md)。

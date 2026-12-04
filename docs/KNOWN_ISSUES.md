@@ -55,6 +55,22 @@ Top-50. This is documented rather than hidden. E4 retained this candidate depth
 and focused on rank-biased hard-negative selection; it did not test deeper
 training candidates.
 
+## E5 fixed-model error profile
+
+The seed-42 fixed E5 analysis shows that aggregate gains still contain many
+regressions:
+
+- T2I versus E1: 746 improved, 3,789 unchanged, 465 worsened.
+- T2I Top-1: 323 corrections, 163 regressions.
+- I2T versus E1: 79 improved, 872 unchanged, 49 worsened.
+- I2T Top-1: 48 corrections, 28 regressions.
+- I2T versus E4: 26 improved, 952 unchanged, 22 worsened; Top-1 corrections 8
+  versus regressions 10.
+
+The negative seed-42 I2T comparison against E4 is why E5's I2T benefit remains
+less certain even though the three-seed mean is positive. Do not describe E5 as
+uniformly improving every sample.
+
 ## E6 structured-attribute rejection
 
 E6 extracts eight handcrafted visual/text categories from each caption. Validation

@@ -159,6 +159,8 @@ evidence are in `docs/E5_HANDOFF.md`.
 - Fine-grid selection: `docs/results/E5_refinement_selection.json`
 - Stability analysis: `docs/results/E5_refinement_analysis.json`
 - Detailed implementation handoff: `docs/E5_HANDOFF.md`
+- Test rank-change analysis: `docs/E5_ERROR_ANALYSIS.md`
+- Raw rank-change data: `docs/results/E5_error_analysis.json`
 
 - Weight selection and full validation curve: `docs/results/E5_selection.json`
 - Single-seed summary: `docs/results/E5_summary.json`

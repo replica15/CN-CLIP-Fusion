@@ -1,0 +1,81 @@
+{
+  "experiment": "CN-CLIP-Fusion-closeout-validation",
+  "project_root": "D:\\codex file\\2026-12-04\\new-chat\\outputs\\CN-CLIP-Fusion",
+  "checks": {
+    "required_files": {
+      "ok": true,
+      "missing": []
+    },
+    "json_parse": {
+      "ok": true,
+      "files": 149,
+      "errors": []
+    },
+    "markdown_links": {
+      "ok": true,
+      "markdown_files": 31,
+      "relative_links": 61,
+      "missing": []
+    },
+    "semantics": {
+      "ok": true,
+      "errors": []
+    }
+  },
+  "overall_ok": true,
+  "primary_method": {
+    "name": "E5 residual fusion",
+    "residual_weight": 0.2,
+    "test_t2i_R1": 72.7733,
+    "test_i2t_R1": 88.1667,
+    "test_macro_recall": 90.9122
+  },
+  "rejected_method": {
+    "name": "E6 structured attributes",
+    "selected_weight": 0.0,
+    "test_evaluated": false,
+    "reason": "The valid-only selection chose beta=0, so E6 reduces exactly to E5."
+  },
+  "artifacts": {
+    "artifacts/adapters/e1_text_lora/final.pt": {
+      "size": 1196117,
+      "sha256": "68ff147f4222e8342a00c04e918bf4e61c277a0e973a8e8ba73d5f43b7cefb58"
+    },
+    "artifacts/rerankers/e2_bce/final.pt": {
+      "size": 8397143,
+      "sha256": "ad843ea21a9c812c57c1b326d0d50217f679220464df40e1e7a30cc0c0e4331c"
+    },
+    "artifacts/rerankers/e3_listwise/final.pt": {
+      "size": 8397143,
+      "sha256": "886d4dba9c4447fec646f34513d185dee4dd6f1d3b6f19ecaee4d4d976432855"
+    },
+    "artifacts/rerankers/e3_listwise/seed_43.pt": {
+      "size": 8397143,
+      "sha256": "2a2c56ab603e0baf7ceaed4ae622a6e602ae998a94df1d2350f17d066bd5815c"
+    },
+    "artifacts/rerankers/e3_listwise/seed_44.pt": {
+      "size": 8397143,
+      "sha256": "883d29672ae21e276bbbbf6d87114aae5cf3ac5ce780cdf4dc99475818e13467"
+    },
+    "artifacts/rerankers/e4_hard_negatives/final.pt": {
+      "size": 8397527,
+      "sha256": "35f26ec2f4fcec68f35efaca9c4429e332e37161aeff7b91886c08810dbd0caa"
+    },
+    "artifacts/rerankers/e4_hard_negatives/seed_43.pt": {
+      "size": 8397527,
+      "sha256": "75dcccf93c98391dcf9a33271ee01ad7414c2bbedf90b45d321f8e3777618429"
+    },
+    "artifacts/rerankers/e4_hard_negatives/seed_44.pt": {
+      "size": 8397527,
+      "sha256": "d18ee922d02f8ffddd582fac155dcff20f1fab06e35073a56659bccacbb9cabc"
+    }
+  },
+  "key_result_files": {
+    "E5 selection": "docs/results/E5_selection.json",
+    "E5 refinement": "docs/results/E5_refinement_analysis.json",
+    "E5 error analysis": "docs/results/E5_error_analysis.json",
+    "E5 multiseed": "docs/results/E5_multiseed_summary.json",
+    "E6 selection": "docs/results/E6_selection.json",
+    "E6 negative summary": "docs/results/E6_summary.json"
+  }
+}

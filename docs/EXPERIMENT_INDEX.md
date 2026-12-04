@@ -114,6 +114,18 @@
 - Interpretation: every positive beta reduces three-seed validation macro recall;
   beta=0 is selected and E6 reduces to E5. Test is intentionally untouched.
 
+## Closeout validation
+
+- Rank and error analysis: `scripts/analyze_e5_errors.py`
+- Rank-summary core: `src/cn_clip_fusion/closeout.py`
+- Full validation: `scripts/finalize_closeout.py`
+- E5 rank report: `docs/E5_ERROR_ANALYSIS.md`
+- E5 rank data: `docs/results/E5_error_analysis.json`
+- Closeout machine-readable checks: `docs/results/CLOSEOUT_validation.json`
+- End-to-end runbook: `docs/CLOSEOUT_RUNBOOK.md`
+- Scope: fixed primary E5 seed-42 evaluation and repository consistency checks; no
+  model or hyperparameter selection.
+
 ## Reproduction order
 
 1. Run environment and asset checks.

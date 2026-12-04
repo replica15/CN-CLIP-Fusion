@@ -174,6 +174,7 @@ E5 multiseed conclusion:
 | 2026-12-04 12:19-12:25 | Selected beta on validation for all three seeds. | Beta=0 selected; beta=0.05 macro recall 88.3144 versus 88.3211 for E5. |
 | 2026-12-04 12:25 | Stopped before test preparation/evaluation. | Rejected E6 is exactly E5 at beta=0; test cannot inform a new method decision. |
 | 2026-12-04 12:26 | Recorded negative-result summary and detailed handoff. | `docs/results/E6_summary.json`, `docs/E6_HANDOFF.md`; commit `29cb9d0`. |
+| 2026-12-04 15:50 | Added closeout runbook, rank analysis and machine-readable validation. | Closeout handoff commit. |
 
 E6 conclusion:
 
@@ -184,21 +185,36 @@ E6 conclusion:
 - Every nonzero beta tested reduces three-seed validation macro recall.
 - E5 remains the primary method. E6 has no test metrics by design.
 
-## 12. Current handoff state
+## 12. Closeout validation
 
-The experimental sequence is complete. The remaining project work is closeout:
-final report, demo material, and independent qualitative examples that are not
-used for tuning.
+| Time | Work | Evidence / decision |
+|---|---|---|
+| 2026-12-04 15:42-15:46 | Added fixed-model test rank-change analysis. | Seed-42 E5: T2I 746 improved/465 worsened; I2T 79 improved/49 worsened. |
+| 2026-12-04 15:47 | Added closeout machine-readable validation and tests. | Required files, JSON, Markdown links, semantics and rank tests. |
+| 2026-12-04 15:48 | Re-ran complete regression suite. | 23 tests passed in 8.610 s. |
+| 2026-12-04 15:49 | Ran closeout consistency validation. | Required files passed; 148 JSON files parsed; all project links present. |
+| 2026-12-04 15:50 | Wrote end-to-end runbook with commands, results and file locations. | `docs/CLOSEOUT_RUNBOOK.md`, `docs/E5_ERROR_ANALYSIS.md`. |
 
-Before closeout:
+Closeout conclusion:
 
-1. Confirm the writable checkout and archived-asset junctions.
-2. Re-run `scripts/check_assets.py` and `scripts/run_smoke_tests.py`.
-3. Preserve E5 lambda=0.20 as the primary configuration.
-4. Preserve E6 as a documented rejected experiment.
-5. Do not tune on test or create retrospective E6 test scores.
+- E5 remains the primary method.
+- E6 remains a rejected validation-only negative result.
+- Fixed-model rank analysis explains both gains and regressions without tuning.
+- Core experiments and repository consistency checks are complete.
 
-## 13. Handoff documentation upgrade
+## 13. Current handoff state
+
+Remaining work is presentation rather than experimentation:
+
+1. Prepare the final course report.
+2. Prepare defense/demo material.
+3. Use independent qualitative examples without changing E5 lambda or rerunning
+   test-driven model selection.
+4. Preserve `docs/CLOSEOUT_RUNBOOK.md`, `docs/E5_HANDOFF.md` and
+   `docs/E6_HANDOFF.md` as the technical source of truth.
+
+## 14. Handoff documentation upgrade
+
 
 
 

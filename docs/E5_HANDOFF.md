@@ -176,6 +176,9 @@ Per-seed evaluation JSON records:
 - Top-50 recall
 - checkpoint hash, relative cache paths, timing and peak memory
 
+Fixed-model rank changes and representative error cases are in
+`docs/E5_ERROR_ANALYSIS.md` and `docs/results/E5_error_analysis.json`.
+
 ## Reproduction commands
 
 ```powershell

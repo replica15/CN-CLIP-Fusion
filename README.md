@@ -12,6 +12,8 @@
 - E5 实现级交接：[docs/E5_HANDOFF.md](docs/E5_HANDOFF.md)
 - E6 属性负实验：[docs/E6_ATTRIBUTE_FUSION.md](docs/E6_ATTRIBUTE_FUSION.md)
 - E6 实现级交接：[docs/E6_HANDOFF.md](docs/E6_HANDOFF.md)
+- 结项运行手册：[docs/CLOSEOUT_RUNBOOK.md](docs/CLOSEOUT_RUNBOOK.md)
+- E5 测试 rank 变化分析：[docs/E5_ERROR_ANALYSIS.md](docs/E5_ERROR_ANALYSIS.md)
 
 ## 当前结果
 

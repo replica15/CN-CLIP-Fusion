@@ -1,0 +1,357 @@
+{
+  "experiment": "E5-test-error-analysis",
+  "analysis_scope": "Fixed primary E5 seed-42 model on test; no parameter selection.",
+  "seed": 42,
+  "residual_weight": 0.2,
+  "test_evaluated_after_selection": true,
+  "e4_test_metrics": {
+    "count": {
+      "images": 1000,
+      "texts": 5000,
+      "average_captions_per_image": 5.0
+    },
+    "text_to_image": {
+      "R@1": 72.3,
+      "R@5": 91.68,
+      "R@10": 95.78,
+      "MRR": 80.829,
+      "median_rank": 1,
+      "mean_rank": 3.2298
+    },
+    "image_to_text": {
+      "R@1": 88.2,
+      "R@5": 98.2,
+      "R@10": 98.9,
+      "MRR": 92.4259,
+      "median_rank": 1,
+      "mean_rank": 1.44
+    }
+  },
+  "e5_test_metrics": {
+    "count": {
+      "images": 1000,
+      "texts": 5000,
+      "average_captions_per_image": 5.0
+    },
+    "text_to_image": {
+      "R@1": 72.78,
+      "R@5": 91.86,
+      "R@10": 95.84,
+      "MRR": 81.2013,
+      "median_rank": 1,
+      "mean_rank": 3.1872
+    },
+    "image_to_text": {
+      "R@1": 88.0,
+      "R@5": 98.1,
+      "R@10": 98.9,
+      "MRR": 92.3616,
+      "median_rank": 1,
+      "mean_rank": 1.433
+    }
+  },
+  "e5_macro_recall": 90.91333333333334,
+  "directions": {
+    "text_to_image": {
+      "top50_recall": 99.08,
+      "top50_missing_positive_queries": 46,
+      "e1_to_e5": {
+        "count": 5000,
+        "improved": 746,
+        "unchanged": 3789,
+        "worsened": 465,
+        "top1_corrected": 323,
+        "top1_regressed": 163,
+        "mean_rank_delta": -0.184,
+        "median_rank_delta": 0.0,
+        "rank_delta_p05": -2.0,
+        "rank_delta_p95": 1.0
+      },
+      "e4_to_e5": {
+        "count": 5000,
+        "improved": 289,
+        "unchanged": 4518,
+        "worsened": 193,
+        "top1_corrected": 66,
+        "top1_regressed": 42,
+        "mean_rank_delta": -0.0426,
+        "median_rank_delta": 0.0,
+        "rank_delta_p05": -1.0,
+        "rank_delta_p95": 0.0
+      },
+      "examples": {
+        "top1_corrected": [
+          {
+            "query_id": 153915,
+            "positive_candidate_id": 1009692167,
+            "e1_rank": 2,
+            "e5_rank": 1,
+            "rank_delta": -1,
+            "query_text": "在警车前，一条训练有素的警犬坐在它的警官身旁。"
+          },
+          {
+            "query_id": 153929,
+            "positive_candidate_id": 119805497,
+            "e1_rank": 2,
+            "e5_rank": 1,
+            "rank_delta": -1,
+            "query_text": "一个男人和一个女人正站在咖啡厅外面的人行道上，等着点东西。"
+          },
+          {
+            "query_id": 153940,
+            "positive_candidate_id": 1410019664,
+            "e1_rank": 3,
+            "e5_rank": 1,
+            "rank_delta": -2,
+            "query_text": "一群人在一个大型的户外帐篷中吃东西。"
+          },
+          {
+            "query_id": 153944,
+            "positive_candidate_id": 1414779054,
+            "e1_rank": 3,
+            "e5_rank": 1,
+            "rank_delta": -2,
+            "query_text": "一个穿着蓝色T恤的男孩在城市的一条大街上跳了起来。"
+          },
+          {
+            "query_id": 153954,
+            "positive_candidate_id": 1486399999,
+            "e1_rank": 2,
+            "e5_rank": 1,
+            "rank_delta": -1,
+            "query_text": "一个穿着蓝色夹克的男人正在把一块木头锯成两半。"
+          }
+        ],
+        "top1_regressed": [
+          {
+            "query_id": 153948,
+            "positive_candidate_id": 1435194718,
+            "e1_rank": 1,
+            "e5_rank": 2,
+            "rank_delta": 1,
+            "query_text": "三个人正站在一个带有白色篱笆的走廊上，用烤架烧烤。"
+          },
+          {
+            "query_id": 153970,
+            "positive_candidate_id": 1689658980,
+            "e1_rank": 1,
+            "e5_rank": 3,
+            "rank_delta": 2,
+            "query_text": "两条狗踩着沙滩跑过水面。"
+          },
+          {
+            "query_id": 153990,
+            "positive_candidate_id": 197025804,
+            "e1_rank": 1,
+            "e5_rank": 2,
+            "rank_delta": 1,
+            "query_text": "一个上了年纪的妇女在商店卖洗发水和护发素。"
+          },
+          {
+            "query_id": 154038,
+            "positive_candidate_id": 2250750713,
+            "e1_rank": 1,
+            "e5_rank": 2,
+            "rank_delta": 1,
+            "query_text": "一个穿着红背心的女人站在一堆雪上面，地上一个男人拿着一把雪铲。"
+          },
+          {
+            "query_id": 154056,
+            "positive_candidate_id": 2335071959,
+            "e1_rank": 1,
+            "e5_rank": 3,
+            "rank_delta": 2,
+            "query_text": "几位男子正走着，他们站在名为JohnA.Noble的设备之中。"
+          }
+        ],
+        "first_improved": [
+          {
+            "query_id": 153915,
+            "positive_candidate_id": 1009692167,
+            "e1_rank": 2,
+            "e5_rank": 1,
+            "rank_delta": -1,
+            "query_text": "在警车前，一条训练有素的警犬坐在它的警官身旁。"
+          },
+          {
+            "query_id": 153916,
+            "positive_candidate_id": 1021439420,
+            "e1_rank": 5,
+            "e5_rank": 2,
+            "rank_delta": -3,
+            "query_text": "一位年迈的父亲和他成年的儿子在准备野外的露营。"
+          },
+          {
+            "query_id": 153929,
+            "positive_candidate_id": 119805497,
+            "e1_rank": 2,
+            "e5_rank": 1,
+            "rank_delta": -1,
+            "query_text": "一个男人和一个女人正站在咖啡厅外面的人行道上，等着点东西。"
+          },
+          {
+            "query_id": 153930,
+            "positive_candidate_id": 122427967,
+            "e1_rank": 4,
+            "e5_rank": 2,
+            "rank_delta": -2,
+            "query_text": "一群人正坐在一家咖啡厅的外面，喝咖啡和橙汁。"
+          },
+          {
+            "query_id": 153931,
+            "positive_candidate_id": 12770842,
+            "e1_rank": 4,
+            "e5_rank": 3,
+            "rank_delta": -1,
+            "query_text": "在一座体育场的人群中，一个人正站起来挥舞着手臂，就像他在表演波浪一样。"
+          }
+        ]
+      }
+    },
+    "image_to_text": {
+      "top50_recall": 99.9,
+      "top50_missing_positive_queries": 1,
+      "e1_to_e5": {
+        "count": 1000,
+        "improved": 79,
+        "unchanged": 872,
+        "worsened": 49,
+        "top1_corrected": 48,
+        "top1_regressed": 28,
+        "mean_rank_delta": -0.059,
+        "median_rank_delta": 0.0,
+        "rank_delta_p05": -1.0,
+        "rank_delta_p95": 0.0
+      },
+      "e4_to_e5": {
+        "count": 1000,
+        "improved": 26,
+        "unchanged": 952,
+        "worsened": 22,
+        "top1_corrected": 8,
+        "top1_regressed": 10,
+        "mean_rank_delta": -0.007,
+        "median_rank_delta": 0.0,
+        "rank_delta_p05": 0.0,
+        "rank_delta_p95": 0.0
+      },
+      "examples": {
+        "top1_corrected": [
+          {
+            "query_id": 12770842,
+            "positive_candidate_id": 156931,
+            "e1_rank": 3,
+            "e5_rank": 1,
+            "rank_delta": -2
+          },
+          {
+            "query_id": 1873666741,
+            "positive_candidate_id": 153978,
+            "e1_rank": 2,
+            "e5_rank": 1,
+            "rank_delta": -1
+          },
+          {
+            "query_id": 2335071959,
+            "positive_candidate_id": 156056,
+            "e1_rank": 3,
+            "e5_rank": 1,
+            "rank_delta": -2
+          },
+          {
+            "query_id": 241347356,
+            "positive_candidate_id": 157078,
+            "e1_rank": 3,
+            "e5_rank": 1,
+            "rank_delta": -2
+          },
+          {
+            "query_id": 2426958307,
+            "positive_candidate_id": 158084,
+            "e1_rank": 2,
+            "e5_rank": 1,
+            "rank_delta": -1
+          }
+        ],
+        "top1_regressed": [
+          {
+            "query_id": 1032122270,
+            "positive_candidate_id": 157917,
+            "e1_rank": 1,
+            "e5_rank": 2,
+            "rank_delta": 1
+          },
+          {
+            "query_id": 1190083977,
+            "positive_candidate_id": 155928,
+            "e1_rank": 1,
+            "e5_rank": 2,
+            "rank_delta": 1
+          },
+          {
+            "query_id": 1303727828,
+            "positive_candidate_id": 155935,
+            "e1_rank": 1,
+            "e5_rank": 2,
+            "rank_delta": 1
+          },
+          {
+            "query_id": 1418019748,
+            "positive_candidate_id": 155945,
+            "e1_rank": 1,
+            "e5_rank": 3,
+            "rank_delta": 2
+          },
+          {
+            "query_id": 1688699579,
+            "positive_candidate_id": 155969,
+            "e1_rank": 1,
+            "e5_rank": 2,
+            "rank_delta": 1
+          }
+        ],
+        "first_improved": [
+          {
+            "query_id": 12770842,
+            "positive_candidate_id": 156931,
+            "e1_rank": 3,
+            "e5_rank": 1,
+            "rank_delta": -2
+          },
+          {
+            "query_id": 1873666741,
+            "positive_candidate_id": 153978,
+            "e1_rank": 2,
+            "e5_rank": 1,
+            "rank_delta": -1
+          },
+          {
+            "query_id": 2335071959,
+            "positive_candidate_id": 156056,
+            "e1_rank": 3,
+            "e5_rank": 1,
+            "rank_delta": -2
+          },
+          {
+            "query_id": 241347356,
+            "positive_candidate_id": 157078,
+            "e1_rank": 3,
+            "e5_rank": 1,
+            "rank_delta": -2
+          },
+          {
+            "query_id": 2426958307,
+            "positive_candidate_id": 158084,
+            "e1_rank": 2,
+            "e5_rank": 1,
+            "rank_delta": -1
+          }
+        ]
+      }
+    }
+  },
+  "case_selection_note": "Examples are the first matching query IDs, not cherry-picked by visual appeal.",
+  "bundle_seconds": 3.04,
+  "peak_allocated_mib": 152.0,
+  "peak_reserved_mib": 166.0
+}

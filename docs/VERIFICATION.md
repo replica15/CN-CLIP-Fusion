@@ -47,7 +47,7 @@ Date: 2026-12-01 through 2026-12-04, Asia/Shanghai
 
 ## Test suite
 
-All 21 tests passed after adding E0/E1/E2/E3/E4/E5/E6 metric and reranker tests:
+All 23 tests passed after adding E0-E6 and closeout rank-analysis tests:
 - Environment versions, project prefix, and CUDA visibility
 - LMDB open and record checks for all splits
 - Local checkpoint loading and GPU inference
@@ -69,6 +69,8 @@ All 21 tests passed after adding E0/E1/E2/E3/E4/E5/E6 metric and reranker tests:
 - E6 deterministic structured-text and overlap test
 - E6 zero-weight ordering test
 - E6 negative-weight rejection test
+- Closeout rank-change count test
+- Closeout invalid-rank-shape test
 
 The full unittest output is in logs/smoke-tests.txt and ignored by Git.
 
@@ -196,7 +198,7 @@ checkpoints and SHA-256 values are under `artifacts/rerankers/e4_hard_negatives`
 - Direction-specific validation gain over shared weight: +0.0078 macro recall
 - No model training was performed for E5
 
-The final migrated-checkout test run logged 21 passing tests in 9.419 seconds.
+The final migrated-checkout test run logged 23 passing tests in 8.610 seconds.
 Asset and split verification passed in `scripts/check_assets.py`.
 
 ## E6 structured-attribute fusion
@@ -218,6 +220,22 @@ Asset and split verification passed in `scripts/check_assets.py`.
 
 The full suite after E6 integration passed 21 tests in 9.419 seconds.
 
+## Closeout validation
+
+- Full test suite: 23 tests passed in 8.610 seconds
+- Fixed-model rank analysis: seed 42, E5 residual weight 0.20
+- T2I versus E1: 746 improved, 3,789 unchanged, 465 worsened
+- T2I Top-1 corrections/regressions: 323 / 163
+- I2T versus E1: 79 improved, 872 unchanged, 49 worsened
+- I2T Top-1 corrections/regressions: 48 / 28
+- Required files and semantic checks: passed
+- JSON parse: 149 files passed
+- Markdown links: 31 files / 61 links passed
+- Machine-readable validation: `docs/results/CLOSEOUT_validation.json`
+
+The final closeout validation must be rerun after all closeout documents are
+finalized.
+
 ## Git
 
 - Branch: main
@@ -236,3 +254,4 @@ The full suite after E6 integration passed 21 tests in 9.419 seconds.
 - E5 refinement results and detailed handoff: a5d0a07
 - E6 implementation and tests: b25243e
 - E6 rejection results and handoff: 29cb9d0
+- Closeout rank analysis and validation code: b888342
