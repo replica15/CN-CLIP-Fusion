@@ -1,0 +1,38 @@
+{
+  "experiment": "E5-row-zscore-residual-fusion",
+  "residual_weight": 0.2,
+  "formula": "z(E4_reranker_logits) + weight * z(E1_top50_scores)",
+  "normalization": "per-query z-score independently over each Top-50 list",
+  "selection_split": "valid",
+  "selection_metric": "mean over seeds of bidirectional R@1/R@5/R@10 macro recall",
+  "validation": {
+    "pure_e4_mean_macro_recall": 88.1456,
+    "fused_mean_macro_recall": 88.3211,
+    "mean_delta_vs_pure_e4": 0.1755
+  },
+  "checkpoints": {
+    "42": {
+      "path": "artifacts/rerankers/e4_hard_negatives/final.pt",
+      "sha256": "35f26ec2f4fcec68f35efaca9c4429e332e37161aeff7b91886c08810dbd0caa",
+      "bundle_seconds": 4.394,
+      "peak_allocated_mib": 152.0,
+      "peak_reserved_mib": 166.0
+    },
+    "43": {
+      "path": "artifacts/rerankers/e4_hard_negatives/seed_43.pt",
+      "sha256": "75dcccf93c98391dcf9a33271ee01ad7414c2bbedf90b45d321f8e3777618429",
+      "bundle_seconds": 1.533,
+      "peak_allocated_mib": 152.0,
+      "peak_reserved_mib": 166.0
+    },
+    "44": {
+      "path": "artifacts/rerankers/e4_hard_negatives/seed_44.pt",
+      "sha256": "d18ee922d02f8ffddd582fac155dcff20f1fab06e35073a56659bccacbb9cabc",
+      "bundle_seconds": 1.423,
+      "peak_allocated_mib": 152.0,
+      "peak_reserved_mib": 166.0
+    }
+  },
+  "single_seed_summary": "docs/results/E5_summary.json",
+  "multiseed_summary": "docs/results/E5_multiseed_summary.json"
+}

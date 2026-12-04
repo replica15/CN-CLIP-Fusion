@@ -1,0 +1,122 @@
+{
+  "experiment": "E5-row-zscore-residual-fusion",
+  "split": "valid",
+  "seed": 42,
+  "checkpoint": "artifacts/rerankers/e4_hard_negatives/final.pt",
+  "checkpoint_sha256": "35f26ec2f4fcec68f35efaca9c4429e332e37161aeff7b91886c08810dbd0caa",
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "image_cache": "D:\\codex file\\2026-12-04\\new-chat\\outputs\\CN-CLIP-Fusion\\experiments\\E1\\valid_image_features.npz",
+  "text_cache": "D:\\codex file\\2026-12-04\\new-chat\\outputs\\CN-CLIP-Fusion\\experiments\\E2\\valid_e1_text_features.npz",
+  "fusion": {
+    "method": "per-query z-score residual fusion",
+    "formula": "z(E4_reranker_logits) + weight * z(E1_top50_scores)",
+    "residual_weight": 0.2
+  },
+  "top50_recall": {
+    "text_to_image": 98.1,
+    "image_to_text": 99.8
+  },
+  "baseline": {
+    "count": {
+      "images": 1000,
+      "texts": 5000,
+      "average_captions_per_image": 5.0
+    },
+    "text_to_image": {
+      "R@1": 62.74,
+      "R@5": 86.72,
+      "R@10": 92.3,
+      "MRR": 73.3518,
+      "median_rank": 1,
+      "mean_rank": 5.4014
+    },
+    "image_to_text": {
+      "R@1": 82.3,
+      "R@5": 96.0,
+      "R@10": 98.1,
+      "MRR": 88.3765,
+      "median_rank": 1,
+      "mean_rank": 1.729
+    }
+  },
+  "comparison_reference": "E1 official metrics",
+  "pure_e4": {
+    "count": {
+      "images": 1000,
+      "texts": 5000,
+      "average_captions_per_image": 5.0
+    },
+    "text_to_image": {
+      "R@1": 65.64,
+      "R@5": 87.84,
+      "R@10": 93.4,
+      "MRR": 75.4756,
+      "median_rank": 1,
+      "mean_rank": 5.1596
+    },
+    "image_to_text": {
+      "R@1": 86.0,
+      "R@5": 97.1,
+      "R@10": 99.1,
+      "MRR": 90.7692,
+      "median_rank": 1,
+      "mean_rank": 1.548
+    }
+  },
+  "reranked": {
+    "count": {
+      "images": 1000,
+      "texts": 5000,
+      "average_captions_per_image": 5.0
+    },
+    "text_to_image": {
+      "R@1": 66.08,
+      "R@5": 88.06,
+      "R@10": 93.58,
+      "MRR": 75.8103,
+      "median_rank": 1,
+      "mean_rank": 5.1214
+    },
+    "image_to_text": {
+      "R@1": 86.3,
+      "R@5": 97.2,
+      "R@10": 99.1,
+      "MRR": 91.0136,
+      "median_rank": 1,
+      "mean_rank": 1.54
+    }
+  },
+  "delta_vs_E1": {
+    "text_to_image": {
+      "R@1": 3.34,
+      "R@5": 1.34,
+      "R@10": 1.28,
+      "MRR": 2.4585
+    },
+    "image_to_text": {
+      "R@1": 4.0,
+      "R@5": 1.2,
+      "R@10": 1.0,
+      "MRR": 2.6371
+    }
+  },
+  "delta_vs_E4": {
+    "text_to_image": {
+      "R@1": 0.44,
+      "R@5": 0.22,
+      "R@10": 0.18,
+      "MRR": 0.3347
+    },
+    "image_to_text": {
+      "R@1": 0.3,
+      "R@5": 0.1,
+      "R@10": 0.0,
+      "MRR": 0.2444
+    }
+  },
+  "bundle_seconds": 2.77,
+  "elapsed_seconds": 2.826,
+  "peak_allocated_mib": 152.0,
+  "peak_reserved_mib": 166.0
+}

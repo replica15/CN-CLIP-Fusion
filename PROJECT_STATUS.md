@@ -18,25 +18,27 @@
 
 | 项目 | 当前状态 |
 |---|---|
-| 当前权威目录 | `D:/codex file/2026-12-01/new-chat-3/outputs/CN-CLIP-Fusion` |
+| 当前权威目录 | `D:/codex file/2026-12-04/new-chat/outputs/CN-CLIP-Fusion` |
 | Git 分支 | `main` |
-| 当前阶段 | E0/E1/E2/E3/E4 完成；E4 已完成 3 个随机种子复现 |
-| 下一阶段 | E5：探索 E3/E4 重排分数与双塔先验的残差融合 |
+| 当前阶段 | E0/E1/E2/E3/E4/E5 完成；E5 已完成 3 个随机种子融合评测 |
+| 下一阶段 | E6：属性感知或结构化文本辅助的双向重排 |
 | GPU | NVIDIA GeForce RTX 4060 Laptop，8 GB |
-| 当前测试主结果 | E4 三种子 T2I R@1 = 72.3400；I2T R@1 = 88.0000 |
-| 当前主重排器 | `artifacts/rerankers/e4_hard_negatives/final.pt`（seed 42，step 600） |
-| 测试通过数 | 14 |
+| 当前测试主结果 | E5 三种子 T2I R@1 = 72.7733；I2T R@1 = 88.1667 |
+| 当前主模型 | E4 seed-42 step 600 重排器 + E5 λ=0.20 残差融合配置 |
+| 测试通过数 | 17 |
 | 工作区状态 | 以最终 Git 提交后的 `git status` 为准 |
 
 ## 项目位置迁移
 
 | 用途 | 路径 | 状态 |
 |---|---|---|
-| 当前权威项目 | `D:/codex file/2026-12-01/new-chat-3/outputs/CN-CLIP-Fusion` | 可读写、可运行、Git 已初始化 |
+| 当前权威项目 | `D:/codex file/2026-12-04/new-chat/outputs/CN-CLIP-Fusion` | 可写本地 Git 克隆；E5 新结果在此生成 |
+| E4 归档项目 | `D:/codex file/2026-12-01/new-chat-3/outputs/CN-CLIP-Fusion` | E0-E4 历史与大数据归档；当前沙箱只读 |
 | 原始课程目录 | `D:/harness workspace/01_Coursework/Multimodal_Information_Processing/CN-CLIP-Fusion` | 保留；ACL 限制，不再作为执行位置 |
 
-迁移原因：原目录所有者是 `CodexSandboxOnline`，当前沙箱账户无法修改其 ACL
-（缺少 `WRITE_DAC`）。所有后续命令、文档、结果和 Git 操作必须以当前权威目录为准。
+迁移原因：原 E4 目录虽包含完整历史，但 Windows ACL 属于上一沙箱身份，当前账户
+无法写入。E5 使用可写本地 Git 克隆，并通过目录联接复用归档中的 `.venv`、
+processed 数据和 E0-E4 缓存。具体依赖和迁移规则见 `PROJECT_LOCATION.md`。
 
 ## 实验总览
 
@@ -47,6 +49,7 @@
 | E2 | Top-50 门控 MLP + BCE | 完成，负结果 | 69.28 | 85.90 | 直接替换双塔分数不稳定 |
 | E3 | Top-50 listwise softmax | 完成 | 72.16 | 87.30 | seed-42 主结果；多种子均值见下 |
 | E4 | E3 热启动 + 排名偏置硬负样例 | 完成 | 72.30 | 88.20 | seed-42 主结果；三种子均值见下 |
+| E5 | E4 + E1 双塔先验残差融合 | 完成 | 72.78 | 88.00 | λ=0.20；三种子 R@1/macro 点估计均高于 E4 |
 
 E3 三种子测试均值：
 
@@ -70,6 +73,18 @@ E4 三种子测试均值：
 三个种子的 R@1 和宏平均点估计均高于 E3，但对 E3 的配对 95% 区间仍跨零。
 因此当前结论是 E4 对 E1 稳健，对 E3 呈一致性正向信号，尚不足以宣称统计
 显著优于 E3。
+
+E5 三种子测试均值：
+
+| 指标 | E1 基线 | E5 均值 ± 标准差 | E5 95% t 区间 | 对 E4 配对差值 | 差值 95% 区间 |
+|---|---:|---:|---:|---:|---:|
+| 文搜图 R@1 | 69.58 | 72.7733 ± 0.0503 | [72.6483, 72.8984] | +0.4333 | [0.1883, 0.6784] |
+| 图搜文 R@1 | 86.00 | 88.1667 ± 0.1528 | [87.7872, 88.5461] | +0.1667 | [-0.7057, 1.0391] |
+| 双向宏平均召回 | 89.86 | 90.9122 ± 0.0084 | [90.8914, 90.9331] | +0.1344 | [-0.0102, 0.2791] |
+
+E5 的融合权重只在 valid 上选择，三种子联合宏召回从 88.1456 提升到 88.3211。
+文搜图 R@1/MRR 的测试增益区间排除零；图搜文 R@1 和总体宏召回差值仍需保守
+解释。融合配置：`artifacts/fusion/e5_residual/config.json`。
 
 ## 数据状态
 
@@ -109,7 +124,7 @@ Flickr30K-CN 位于 `datasets/Flickr30k-CN`：
 注意：原复制环境的 Python 3.9.13 无法加载 SSL；项目改为同 minor ABI 的
 Python 3.9.25 加载器。原始 `pyvenv.cfg` 保存为 `.venv/pyvenv.cfg.before-dl`。
 
-PEFT 0.4.0 的元数据要求 torch>=1.13，但 E1-E4 已在 torch 1.12.1 上完成
+PEFT 0.4.0 的元数据要求 torch>=1.13，但 E1-E5 已在 torch 1.12.1 上完成
 训练、保存、加载与评测。该元数据差异仍存在，报告复现时应保留同一环境。
 
 ## E0 交接
@@ -192,6 +207,21 @@ PEFT 0.4.0 的元数据要求 torch>=1.13，但 E1-E4 已在 torch 1.12.1 上完
 - 单种子汇总：[`docs/results/E4_summary.json`](docs/results/E4_summary.json)
 - 多种子汇总：[`docs/results/E4_multiseed_summary.json`](docs/results/E4_multiseed_summary.json)
 
+## E5 交接
+
+- 方法：每个 Top-50 列表分别对 E4 logits 和 E1 余弦相似度做逐查询 z-score。
+- 融合公式：`z(E4) + λ * z(E1)`，双向共享 λ。
+- λ 网格：0、0.05、0.10、0.20、0.30、0.50、0.75、1.00。
+- 只用 valid 联合选择，选中 λ=0.20；valid 宏召回 88.1456 -> 88.3211。
+- seed-42 测试：T2I `72.78/91.86/95.84`，I2T `88.00/98.10/98.90`。
+- 三种子测试 R@1：T2I 72.7733，I2T 88.1667；macro 90.9122。
+- 资源：无训练；评测峰值 152.0 MiB allocated / 166.0 MiB reserved。
+- 融合配置：[`artifacts/fusion/e5_residual/config.json`](artifacts/fusion/e5_residual/config.json)
+- 详细报告：[`docs/E5_RESIDUAL_FUSION.md`](docs/E5_RESIDUAL_FUSION.md)
+- 多种子报告：[`docs/E5_REPLICATION.md`](docs/E5_REPLICATION.md)
+- 选择曲线：[`docs/results/E5_selection.json`](docs/results/E5_selection.json)
+- 汇总：[`docs/results/E5_multiseed_summary.json`](docs/results/E5_multiseed_summary.json)
+
 ## 关键资产哈希
 
 | 资产 | SHA-256 |
@@ -251,13 +281,21 @@ cd "D:\codex file\2026-12-01\new-chat-3\outputs\CN-CLIP-Fusion"
 .\.venv\Scripts\python.exe scripts\evaluate_e4.py --checkpoint experiments\E4\seed_43\checkpoints\step_001300.pt --splits valid,test --output-dir docs\results\seeds --prefix E4_seed43
 .\.venv\Scripts\python.exe scripts\evaluate_e4.py --checkpoint experiments\E4\seed_44\checkpoints\step_000200.pt --splits valid,test --output-dir docs\results\seeds --prefix E4_seed44
 .\.venv\Scripts\python.exe scripts\summarize_e4_seeds.py
+
+# E5
+.\.venv\Scripts\python.exe scripts\select_e5_residual.py
+.\.venv\Scripts\python.exe scripts\evaluate_e5.py --seed 42 --weight 0.20 --splits valid,test --output-dir docs\results --prefix E5
+.\.venv\Scripts\python.exe scripts\evaluate_e5.py --seed 42 --weight 0.20 --splits valid,test --output-dir docs\results\seeds --prefix E5_seed42
+.\.venv\Scripts\python.exe scripts\evaluate_e5.py --seed 43 --weight 0.20 --splits valid,test --output-dir docs\results\seeds --prefix E5_seed43
+.\.venv\Scripts\python.exe scripts\evaluate_e5.py --seed 44 --weight 0.20 --splits valid,test --output-dir docs\results\seeds --prefix E5_seed44
+.\.venv\Scripts\python.exe scripts\summarize_e5_seeds.py
 ```
 
 测试集只在每个实验最终检查点固定后使用。不要根据 test 结果回调超参数。
 
 ## 验证状态
 
-- 14 个自动测试全部通过。
+- 17 个自动测试全部通过。
 - E0 官方脚本与项目实现指标完全一致。
 - E1 训练、保存、加载、valid/test 评测完成。
 - E2 候选、重排、valid 选择、test 评测完成。
@@ -265,6 +303,7 @@ cd "D:\codex file\2026-12-01\new-chat-3\outputs\CN-CLIP-Fusion"
 - E3 seeds 42/43/44 使用固定配置完成复现。
 - E4 硬负样例选择、多正例损失和三种子训练/评测完成。
 - E4 seed 42/43/44 各自只用 valid 选点，随后评测固定检查点。
+- E5 残差函数、系数选择、三种子评测和配置工件完成。
 - 当前测试日志：`logs/smoke-tests.txt`。
 
 验证细节见 [`docs/VERIFICATION.md`](docs/VERIFICATION.md)。
@@ -282,6 +321,11 @@ cd "D:\codex file\2026-12-01\new-chat-3\outputs\CN-CLIP-Fusion"
    已经证明 E4 显著优于 E3。
 8. E4 选中检查点在 step 200 至 1,300 之间变化，说明验证轨迹仍有明显种子差异。
 9. E4 的图搜文 R@10 三种子均值略低于 E3，不能宣称所有 R@K 指标全面提升。
+10. E5 图搜文 R@1 相对 E4 的提升区间跨零，宏召回差值区间也略跨零；只有文搜图
+    R@1/MRR 与文搜图 R@5 的改善具有更明确统计支持。
+11. E5 图搜文 R@10 三种子均值 98.9333，仍低于 E1 的 99.10。
+12. 当前可写克隆通过目录联接复用归档 `.venv`、processed 数据和 E0-E4 缓存；
+    删除旧归档会使这些联接失效。
 
 ## 交接规程
 
@@ -316,6 +360,7 @@ cd "D:\codex file\2026-12-01\new-chat-3\outputs\CN-CLIP-Fusion"
 | `7a16b68` | Finalize multiseed handoff timeline |
 | `c41f359` | Implement E4 rank-biased hard-negative reranker |
 | `d42d7bd` | Record E4 results and handoff |
+| `859262b` | Implement E5 residual score fusion |
 
 E4 代码、CLI、测试和多种子汇总脚本已进入 `c41f359`；E4 结果、检查点和
 交接文档已进入 `d42d7bd`。

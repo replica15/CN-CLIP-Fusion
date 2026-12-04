@@ -4,7 +4,7 @@
 
 This experiment runs only from the authoritative delivery copy:
 
-`D:/codex file/2026-12-01/new-chat-3/outputs/CN-CLIP-Fusion`
+`D:/codex file/2026-12-04/new-chat/outputs/CN-CLIP-Fusion`
 
 The former course-directory path is retained for recovery only and is not an active
 execution path.

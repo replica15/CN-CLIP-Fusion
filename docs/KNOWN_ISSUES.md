@@ -26,6 +26,21 @@ lacks WRITE_DAC, so Codex's ACL refresh fails. This deliverable mirror is writab
 and complete. To sync back, run the robocopy command in PROJECT_STATUS.md from a
 terminal that has write permission on the original folder.
 
+## Current checkout depends on archived junctions
+
+The writable E5 checkout reuses:
+
+- `.venv` from the E4 archive
+- `datasets/Flickr30k-CN/processed` from the E4 archive
+- `experiments/E0` through `experiments/E4` from the E4 archive
+
+Deleting or moving the archive will break these junctions. The virtual
+environment also has an editable `cn_clip` installation whose model configs
+still resolve to the archived vendor checkout. E5 evaluation does not load the
+CLIP model, but model smoke tests and future encoder work depend on this path.
+A fully standalone checkout requires copying/recreating the environment and
+reinstalling `code/vendor/Chinese-CLIP`.
+
 ## Gradio warnings
 
 Gradio 4.44.1 imports and creates a Blocks object. It emits a PendingDeprecation
@@ -39,6 +54,20 @@ pool has 5,000. Training therefore skips images whose captions are all outside t
 Top-50. This is documented rather than hidden. E4 retained this candidate depth
 and focused on rank-biased hard-negative selection; it did not test deeper
 training candidates.
+
+## E5 evidence against E4
+
+E5 improves the three-seed point estimates, but the statistical evidence is not
+uniform:
+
+- T2I R@1 mean delta: +0.4333, 95% CI [0.1883, 0.6784].
+- I2T R@1 mean delta: +0.1667, 95% CI [-0.7057, 1.0391].
+- Macro recall mean delta: +0.1344, 95% CI [-0.0102, 0.2791].
+
+The text-to-image R@1 and MRR improvements are separated from zero. The
+image-to-text R@1 and overall macro intervals cross zero. Image-to-text R@1
+decreases for seed 42, and the three-seed image-to-text R@10 mean remains below
+E1. Do not claim a uniform improvement over E1/E4 across every metric.
 
 ## E4 evidence against E3
 

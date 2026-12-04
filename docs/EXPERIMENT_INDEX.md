@@ -9,6 +9,7 @@
 | E2 | Top-50 gated MLP with pointwise BCE | Complete, negative | Direct score replacement did not improve test macro recall | `docs/E2_BCE_RERANKER.md` |
 | E3 | Top-50 listwise softmax | Complete | 3-seed test T2I/I2T R@1 = 72.0533 / 87.4667 | `docs/E3_LISTWISE.md`, `docs/E3_REPLICATION.md` |
 | E4 | E3 initialized rank-biased hard negatives | Complete | 3-seed test T2I/I2T R@1 = 72.3400 / 88.0000 | `docs/E4_HARD_NEGATIVES.md`, `docs/E4_REPLICATION.md` |
+| E5 | E4 plus E1 dual-tower residual prior | Complete | 3-seed test T2I/I2T R@1 = 72.7733 / 88.1667 | `docs/E5_RESIDUAL_FUSION.md`, `docs/E5_REPLICATION.md` |
 
 ## E0
 
@@ -72,6 +73,22 @@
 - Interpretation: E4 is positive over E1 and positive versus E3 for every seed's
   R@1 point estimates; paired E4-minus-E3 intervals still cross zero.
 
+## E5
+
+- Weight selection: `scripts/select_e5_residual.py`
+- Fixed-weight evaluation: `scripts/evaluate_e5.py`
+- Multiseed aggregation: `scripts/summarize_e5_seeds.py`
+- Core code: `src/cn_clip_fusion/e5.py`
+- Formula: `z(E4_reranker_logits) + 0.20 * z(E1_Top50_scores)`
+- Normalization: independent per-query z-score over each Top-50 list
+- Selection: `docs/results/E5_selection.json`
+- Single-seed result: `docs/results/E5_summary.json`
+- Multiseed result: `docs/results/E5_multiseed_summary.json`
+- Seed result files: `docs/results/seeds/E5_seed*_{valid,test}_metrics.json`
+- Fusion config: `artifacts/fusion/e5_residual/config.json`
+- Interpretation: T2I R@1/MRR improvements against E4 are statistically separated
+  from zero; I2T R@1 and overall macro intervals still cross zero.
+
 ## Reproduction order
 
 1. Run environment and asset checks.
@@ -100,3 +117,5 @@
 - E4 ranks hard negatives with detached current-model logits during training.
   Validation selects each seed's checkpoint; test results do not alter sampling
   counts, learning rate or initialization.
+- E5 evaluates the full lambda grid on valid only. The shared weight is fixed in
+  `E5_selection.json` before any E5 test result is written.

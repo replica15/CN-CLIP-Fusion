@@ -47,7 +47,7 @@ Date: 2026-12-01 through 2026-12-04, Asia/Shanghai
 
 ## Test suite
 
-All 14 tests passed after adding E0/E1/E2/E3/E4 metric and reranker tests:
+All 17 tests passed after adding E0/E1/E2/E3/E4/E5 metric and reranker tests:
 - Environment versions, project prefix, and CUDA visibility
 - LMDB open and record checks for all splits
 - Local checkpoint loading and GPU inference
@@ -62,6 +62,9 @@ All 14 tests passed after adding E0/E1/E2/E3/E4 metric and reranker tests:
 - E3 multiple-positive listwise test
 - E4 positive retention and hardest-negative selection test
 - E4 finite multi-positive hard-negative sampled loss and backward test
+- E5 row-wise z-score normalization test
+- E5 residual-prior ordering test
+- E5 invalid-weight rejection test
 
 The full unittest output is in logs/smoke-tests.txt and ignored by Git.
 
@@ -167,6 +170,27 @@ Seed checkpoints are `final.pt` (seed 42), `seed_43.pt` and `seed_44.pt` under
 The final test suite run logged 14 passing tests in 7.613 seconds. Packaged E4
 checkpoints and SHA-256 values are under `artifacts/rerankers/e4_hard_negatives`.
 
+## E5 residual fusion
+
+- Writable project location: `D:/codex file/2026-12-04/new-chat/outputs/CN-CLIP-Fusion`
+- Migration asset check: passed on 2026-12-04
+- Dataset files: 18; processed bytes: 3,425,260,930
+- LMDB splits: train 148,915/29,783; valid 5,000/1,000; test 5,000/1,000
+- Formula: per-query `z(E4) + 0.20 * z(E1)`
+- Weight selection split: validation only
+- Validation macro recall: 88.1456 pure E4 -> 88.3211 E5
+- Test T2I R@1: 72.3400 -> 72.7733
+- Test I2T R@1: 88.0000 -> 88.1667
+- Test macro recall: 90.7778 -> 90.9122
+- Test T2I R@1 paired delta vs E4: +0.4333, 95% CI [0.1883, 0.6784]
+- Test I2T R@1 paired delta vs E4: +0.1667, 95% CI [-0.7057, 1.0391]
+- Test macro paired delta vs E4: +0.1344, 95% CI [-0.0102, 0.2791]
+- Peak evaluation allocation: 152.0 MiB; reservation: 166.0 MiB
+- No model training was performed for E5
+
+The final migrated-checkout test run logged 17 passing tests in 15.641 seconds.
+Asset and split verification passed in `scripts/check_assets.py`.
+
 ## Git
 
 - Branch: main
@@ -179,3 +203,4 @@ checkpoints and SHA-256 values are under `artifacts/rerankers/e4_hard_negatives`
 - E3 multi-seed replication and handoff upgrade: 4a9a141
 - E4 implementation and tests: c41f359
 - E4 results, checkpoints and handoff: d42d7bd
+- E5 implementation and tests: 859262b

@@ -137,19 +137,43 @@ E4 multiseed conclusion:
   cross zero. E4 is robust over E1, while the relative E4-E3 advantage is not
   statistically conclusive with three seeds.
 
-## 10. Current handoff state
+## 10. E5 residual fusion
 
-The next stage is E5: residual fusion of the dual-tower prior with the E3/E4
-reranking scores. Before E5:
+| Time | Work | Evidence / decision |
+|---|---|---|
+| 2026-12-04 10:45 | Re-opened E4 handoff under the new task sandbox. | Old E4 directory is readable but no longer writable by the current identity. |
+| 2026-12-04 10:48-10:55 | Created a writable local Git clone and linked archived runtime/data/cache assets. | New authoritative directory: `D:/codex file/2026-12-04/new-chat/outputs/CN-CLIP-Fusion`; migration details in `PROJECT_LOCATION.md`. |
+| 2026-12-04 10:56-11:05 | Implemented per-query z-score residual fusion and focused tests. | `src/cn_clip_fusion/e5.py`, three E5 unit tests. |
+| 2026-12-04 11:06-11:15 | Evaluated lambda grid on validation only for three seeds. | Selected lambda 0.20; validation macro recall 88.1456 -> 88.3211. |
+| 2026-12-04 11:16-11:20 | Evaluated the fixed lambda on valid/test for seeds 42/43/44. | Test T2I R@1 mean 72.7733; I2T R@1 mean 88.1667. |
+| 2026-12-04 11:20-11:25 | Generated single-seed, multiseed and fusion-config artifacts. | `docs/results/E5_*.json`, `artifacts/fusion/e5_residual/config.json`. |
+| 2026-12-04 11:25-11:40 | Re-ran complete tests and asset verification in the migrated checkout. | 17 tests passed in 15.641 s; assets and all LMDB split counts passed. |
 
-1. Confirm a clean Git worktree.
-2. Re-run `scripts/run_smoke_tests.py`.
-3. Read `docs/E4_HARD_NEGATIVES.md` and `docs/E4_REPLICATION.md`.
-4. Reuse the fixed E1/E2 caches, E3 checkpoint and E4 checkpoints.
-5. Select any fusion coefficient only on valid; keep test evaluation after the
-   coefficient and checkpoint are fixed.
+E5 multiseed conclusion:
 
-## 11. Handoff documentation upgrade
+- Validation selected one shared residual weight 0.20.
+- Test T2I R@1: 72.3400 -> 72.7733, paired delta +0.4333 with 95% CI
+  [0.1883, 0.6784].
+- Test I2T R@1: 88.0000 -> 88.1667, paired delta +0.1667 with 95% CI
+  [-0.7057, 1.0391].
+- Test macro recall: 90.7778 -> 90.9122, paired delta +0.1344 with 95% CI
+  [-0.0102, 0.2791].
+- Image-to-text R@10 remains slightly below E1 and must not be hidden.
+
+## 11. Current handoff state
+
+The next stage is E6: attribute-aware or structured-text assistance for
+bidirectional reranking. Before E6:
+
+1. Confirm the writable checkout and junction targets from `PROJECT_LOCATION.md`.
+2. Re-run `scripts/check_assets.py` and `scripts/run_smoke_tests.py`.
+3. Read `docs/E5_RESIDUAL_FUSION.md` and `docs/E5_REPLICATION.md`.
+4. Reuse the E1/E2 caches and fixed E4 checkpoints.
+5. Keep the E5 residual weight fixed unless a new validation-only selection stage
+   is explicitly introduced.
+
+## 12. Handoff documentation upgrade
+
 
 | Time | Work | Evidence |
 |---|---|---|
@@ -158,3 +182,4 @@ reranking scores. Before E5:
 | 23:04 | Added a code/result index for every experiment and a documented E3 preparation command. | `docs/EXPERIMENT_INDEX.md`, `scripts/prepare_e3.py`. |
 | 23:10 | Added E3 seed-43/44 checkpoints and aggregate confidence intervals. | Commit `4a9a141`. |
 | 2026-12-04 10:40 | Added E4 reports, seed results, checkpoint notes, status, index, timeline and verification updates. | E4 handoff commit `d42d7bd`. |
+| 2026-12-04 11:40 | Added E5 reports, migration notes, result summaries and validation records. | E5 handoff commit. |

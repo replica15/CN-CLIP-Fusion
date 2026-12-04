@@ -4,7 +4,7 @@
 
 All experiments run from:
 
-`D:/codex file/2026-12-01/new-chat-3/outputs/CN-CLIP-Fusion`
+`D:/codex file/2026-12-04/new-chat/outputs/CN-CLIP-Fusion`
 
 ## Scope
 

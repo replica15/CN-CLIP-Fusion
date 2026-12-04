@@ -4,7 +4,7 @@
 
 All commands run from:
 
-`D:/codex file/2026-12-01/new-chat-3/outputs/CN-CLIP-Fusion`
+`D:/codex file/2026-12-04/new-chat/outputs/CN-CLIP-Fusion`
 
 E4 keeps the E3 architecture, pair features, Top-50 candidate caches and
 explicit bidirectional queries. The intended change is the negative-selection
