@@ -408,10 +408,16 @@ cd "D:\codex file\2026-12-01\new-chat-3\outputs\CN-CLIP-Fusion"
 | `32b87aa` | Finalize E5 handoff references |
 | `7d62a54` | Add E5 stability analysis |
 | `a5d0a07` | Document E5 refinement and stability handoff |
+| `45a4082` | Finalize E5 refinement handoff |
 | `b25243e` | Implement E6 structured attribute fusion |
 | `29cb9d0` | Record E6 attribute negative result and handoff |
+| `c48a857` | Finalize E6 handoff references |
 
 E4 代码、CLI、测试和多种子汇总脚本已进入 `c41f359`；E4 结果、检查点和
 交接文档已进入 `d42d7bd`。
 
-E6 实现和拒绝结果进入 `b25243e`、`29cb9d0`。
+E5 基础实现、结果与迁移交接进入 `859262b`、`82202e0`、`32b87aa`；
+细网格稳定性脚本和实现级交接进入 `7d62a54`、`a5d0a07`、`45a4082`。
+
+E6 属性实现进入 `b25243e`；valid-only 负结果、测试停止规则和详细交接进入
+`29cb9d0`、`c48a857`。当前主方法仍为 E5。
