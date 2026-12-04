@@ -47,7 +47,7 @@ Date: 2026-12-01 through 2026-12-04, Asia/Shanghai
 
 ## Test suite
 
-All 17 tests passed after adding E0/E1/E2/E3/E4/E5 metric and reranker tests:
+All 21 tests passed after adding E0/E1/E2/E3/E4/E5/E6 metric and reranker tests:
 - Environment versions, project prefix, and CUDA visibility
 - LMDB open and record checks for all splits
 - Local checkpoint loading and GPU inference
@@ -65,6 +65,10 @@ All 17 tests passed after adding E0/E1/E2/E3/E4/E5 metric and reranker tests:
 - E5 row-wise z-score normalization test
 - E5 residual-prior ordering test
 - E5 invalid-weight rejection test
+- E6 visual-attribute category extraction test
+- E6 deterministic structured-text and overlap test
+- E6 zero-weight ordering test
+- E6 negative-weight rejection test
 
 The full unittest output is in logs/smoke-tests.txt and ignored by Git.
 
@@ -192,8 +196,27 @@ checkpoints and SHA-256 values are under `artifacts/rerankers/e4_hard_negatives`
 - Direction-specific validation gain over shared weight: +0.0078 macro recall
 - No model training was performed for E5
 
-The final migrated-checkout test run logged 17 passing tests in 11.358 seconds.
+The final migrated-checkout test run logged 21 passing tests in 9.419 seconds.
 Asset and split verification passed in `scripts/check_assets.py`.
+
+## E6 structured-attribute fusion
+
+- Status: rejected on validation
+- Attribute cache split: valid only
+- Validation captions: 5,000
+- Attribute coverage: 94.9%
+- Fallback captions: 255
+- Cache time: 12.617 s
+- Cache peak allocation: 502.6 MiB; reservation: 570.0 MiB
+- Pure E5 validation macro recall: 88.3211
+- Beta=0.05 validation macro recall: 88.3144
+- Beta=0.05 macro delta: -0.0067
+- Selected beta: 0
+- Test preparation: not run
+- Test evaluation: not run
+- Reason: E6 reduces exactly to E5 at beta=0
+
+The full suite after E6 integration passed 21 tests in 9.419 seconds.
 
 ## Git
 
@@ -211,3 +234,4 @@ Asset and split verification passed in `scripts/check_assets.py`.
 - E5 results, migration and handoff: 82202e0
 - E5 fine-grid and stability analysis code: 7d62a54
 - E5 refinement results and detailed handoff: a5d0a07
+- E6 implementation and tests: b25243e

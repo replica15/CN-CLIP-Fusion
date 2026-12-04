@@ -61,4 +61,5 @@ If the directory changes again:
 - Official code: `code/vendor/Chinese-CLIP`
 - Weight: `pretrained_weights/chinese-clip-vit-b16/clip_cn_vit-b-16.pt`
 - Current fusion: `artifacts/fusion/e5_residual/config.json`
+- E6 rejected config: `artifacts/fusion/e6_attributes/config.json`
 - E5 metrics: `docs/results/E5_test_metrics.json`

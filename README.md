@@ -10,6 +10,8 @@
 - 验证证据：[docs/VERIFICATION.md](docs/VERIFICATION.md)
 - 已知限制：[docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md)
 - E5 实现级交接：[docs/E5_HANDOFF.md](docs/E5_HANDOFF.md)
+- E6 属性负实验：[docs/E6_ATTRIBUTE_FUSION.md](docs/E6_ATTRIBUTE_FUSION.md)
+- E6 实现级交接：[docs/E6_HANDOFF.md](docs/E6_HANDOFF.md)
 
 ## 当前结果
 
@@ -35,6 +37,12 @@ E5 三个随机种子的测试 R@1 均值：
 跨零。融合系数只在 valid 上选择；细网格与三次留一种子验证均再次选中 0.20。方法见
 [docs/E5_RESIDUAL_FUSION.md](docs/E5_RESIDUAL_FUSION.md)，完整统计见
 [docs/E5_REPLICATION.md](docs/E5_REPLICATION.md)。
+
+E6 进一步测试了 caption 的颜色、场景、人物/物体、动作、图案和数量属性。属性
+覆盖率为 94.9%，但 valid 选择 β=0；最低非零 β=0.05 已使三种子宏召回下降
+0.0067。因此 E6 作为负结果保留，测试集未评测，当前主方法仍是 E5。详见
+[docs/E6_ATTRIBUTE_FUSION.md](docs/E6_ATTRIBUTE_FUSION.md)。
+
 
 详细指标、耗时和官方脚本交叉验证见 [docs/E0_BASELINE.md](docs/E0_BASELINE.md)。
 与正确的 ViT-B/16 官方参考相比，R@1 仅相差 0.32 和 0.60 个百分点。

@@ -1,0 +1,802 @@
+{
+  "experiment": "E6-attribute-weight-selection",
+  "selection_split": "valid",
+  "selection_metric": "mean over seeds of bidirectional R@1/R@5/R@10 macro recall",
+  "weight_grid": [
+    0.0,
+    0.05,
+    0.1,
+    0.2,
+    0.3,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "selected": {
+    "attribute_weight": 0.0,
+    "mean_macro_recall": 88.3211,
+    "seeds": {
+      "42": {
+        "macro_recall": 88.3867,
+        "metrics": {
+          "count": {
+            "images": 1000,
+            "texts": 5000,
+            "average_captions_per_image": 5.0
+          },
+          "text_to_image": {
+            "R@1": 66.08,
+            "R@5": 88.06,
+            "R@10": 93.58,
+            "MRR": 75.8103,
+            "median_rank": 1,
+            "mean_rank": 5.1214
+          },
+          "image_to_text": {
+            "R@1": 86.3,
+            "R@5": 97.2,
+            "R@10": 99.1,
+            "MRR": 91.0136,
+            "median_rank": 1,
+            "mean_rank": 1.54
+          }
+        }
+      },
+      "43": {
+        "macro_recall": 88.24,
+        "metrics": {
+          "count": {
+            "images": 1000,
+            "texts": 5000,
+            "average_captions_per_image": 5.0
+          },
+          "text_to_image": {
+            "R@1": 65.94,
+            "R@5": 88.12,
+            "R@10": 93.38,
+            "MRR": 75.7371,
+            "median_rank": 1,
+            "mean_rank": 5.1244
+          },
+          "image_to_text": {
+            "R@1": 85.9,
+            "R@5": 97.0,
+            "R@10": 99.1,
+            "MRR": 90.8122,
+            "median_rank": 1,
+            "mean_rank": 1.525
+          }
+        }
+      },
+      "44": {
+        "macro_recall": 88.3367,
+        "metrics": {
+          "count": {
+            "images": 1000,
+            "texts": 5000,
+            "average_captions_per_image": 5.0
+          },
+          "text_to_image": {
+            "R@1": 65.76,
+            "R@5": 88.08,
+            "R@10": 93.58,
+            "MRR": 75.668,
+            "median_rank": 1,
+            "mean_rank": 5.1232
+          },
+          "image_to_text": {
+            "R@1": 86.4,
+            "R@5": 97.3,
+            "R@10": 98.9,
+            "MRR": 90.9767,
+            "median_rank": 1,
+            "mean_rank": 1.536
+          }
+        }
+      }
+    }
+  },
+  "mean_delta_vs_pure_e5": 0.0,
+  "candidates": [
+    {
+      "attribute_weight": 0.0,
+      "mean_macro_recall": 88.3211,
+      "seeds": {
+        "42": {
+          "macro_recall": 88.3867,
+          "metrics": {
+            "count": {
+              "images": 1000,
+              "texts": 5000,
+              "average_captions_per_image": 5.0
+            },
+            "text_to_image": {
+              "R@1": 66.08,
+              "R@5": 88.06,
+              "R@10": 93.58,
+              "MRR": 75.8103,
+              "median_rank": 1,
+              "mean_rank": 5.1214
+            },
+            "image_to_text": {
+              "R@1": 86.3,
+              "R@5": 97.2,
+              "R@10": 99.1,
+              "MRR": 91.0136,
+              "median_rank": 1,
+              "mean_rank": 1.54
+            }
+          }
+        },
+        "43": {
+          "macro_recall": 88.24,
+          "metrics": {
+            "count": {
+              "images": 1000,
+              "texts": 5000,
+              "average_captions_per_image": 5.0
+            },
+            "text_to_image": {
+              "R@1": 65.94,
+              "R@5": 88.12,
+              "R@10": 93.38,
+              "MRR": 75.7371,
+              "median_rank": 1,
+              "mean_rank": 5.1244
+            },
+            "image_to_text": {
+              "R@1": 85.9,
+              "R@5": 97.0,
+              "R@10": 99.1,
+              "MRR": 90.8122,
+              "median_rank": 1,
+              "mean_rank": 1.525
+            }
+          }
+        },
+        "44": {
+          "macro_recall": 88.3367,
+          "metrics": {
+            "count": {
+              "images": 1000,
+              "texts": 5000,
+              "average_captions_per_image": 5.0
+            },
+            "text_to_image": {
+              "R@1": 65.76,
+              "R@5": 88.08,
+              "R@10": 93.58,
+              "MRR": 75.668,
+              "median_rank": 1,
+              "mean_rank": 5.1232
+            },
+            "image_to_text": {
+              "R@1": 86.4,
+              "R@5": 97.3,
+              "R@10": 98.9,
+              "MRR": 90.9767,
+              "median_rank": 1,
+              "mean_rank": 1.536
+            }
+          }
+        }
+      }
+    },
+    {
+      "attribute_weight": 0.05,
+      "mean_macro_recall": 88.3144,
+      "seeds": {
+        "42": {
+          "macro_recall": 88.3167,
+          "metrics": {
+            "count": {
+              "images": 1000,
+              "texts": 5000,
+              "average_captions_per_image": 5.0
+            },
+            "text_to_image": {
+              "R@1": 65.92,
+              "R@5": 88.12,
+              "R@10": 93.46,
+              "MRR": 75.7173,
+              "median_rank": 1,
+              "mean_rank": 5.1238
+            },
+            "image_to_text": {
+              "R@1": 86.1,
+              "R@5": 97.2,
+              "R@10": 99.1,
+              "MRR": 90.9152,
+              "median_rank": 1,
+              "mean_rank": 1.545
+            }
+          }
+        },
+        "43": {
+          "macro_recall": 88.2567,
+          "metrics": {
+            "count": {
+              "images": 1000,
+              "texts": 5000,
+              "average_captions_per_image": 5.0
+            },
+            "text_to_image": {
+              "R@1": 65.84,
+              "R@5": 88.1,
+              "R@10": 93.4,
+              "MRR": 75.7269,
+              "median_rank": 1,
+              "mean_rank": 5.1278
+            },
+            "image_to_text": {
+              "R@1": 85.7,
+              "R@5": 97.3,
+              "R@10": 99.2,
+              "MRR": 90.6267,
+              "median_rank": 1,
+              "mean_rank": 1.536
+            }
+          }
+        },
+        "44": {
+          "macro_recall": 88.37,
+          "metrics": {
+            "count": {
+              "images": 1000,
+              "texts": 5000,
+              "average_captions_per_image": 5.0
+            },
+            "text_to_image": {
+              "R@1": 65.6,
+              "R@5": 88.04,
+              "R@10": 93.48,
+              "MRR": 75.5943,
+              "median_rank": 1,
+              "mean_rank": 5.1248
+            },
+            "image_to_text": {
+              "R@1": 86.6,
+              "R@5": 97.4,
+              "R@10": 99.1,
+              "MRR": 91.1305,
+              "median_rank": 1,
+              "mean_rank": 1.524
+            }
+          }
+        }
+      }
+    },
+    {
+      "attribute_weight": 0.1,
+      "mean_macro_recall": 88.2222,
+      "seeds": {
+        "42": {
+          "macro_recall": 88.2033,
+          "metrics": {
+            "count": {
+              "images": 1000,
+              "texts": 5000,
+              "average_captions_per_image": 5.0
+            },
+            "text_to_image": {
+              "R@1": 65.58,
+              "R@5": 87.84,
+              "R@10": 93.4,
+              "MRR": 75.5325,
+              "median_rank": 1,
+              "mean_rank": 5.132
+            },
+            "image_to_text": {
+              "R@1": 85.8,
+              "R@5": 97.5,
+              "R@10": 99.1,
+              "MRR": 90.6774,
+              "median_rank": 1,
+              "mean_rank": 1.559
+            }
+          }
+        },
+        "43": {
+          "macro_recall": 88.2233,
+          "metrics": {
+            "count": {
+              "images": 1000,
+              "texts": 5000,
+              "average_captions_per_image": 5.0
+            },
+            "text_to_image": {
+              "R@1": 65.56,
+              "R@5": 88.16,
+              "R@10": 93.42,
+              "MRR": 75.5637,
+              "median_rank": 1,
+              "mean_rank": 5.1318
+            },
+            "image_to_text": {
+              "R@1": 85.6,
+              "R@5": 97.4,
+              "R@10": 99.2,
+              "MRR": 90.6294,
+              "median_rank": 1,
+              "mean_rank": 1.537
+            }
+          }
+        },
+        "44": {
+          "macro_recall": 88.24,
+          "metrics": {
+            "count": {
+              "images": 1000,
+              "texts": 5000,
+              "average_captions_per_image": 5.0
+            },
+            "text_to_image": {
+              "R@1": 65.44,
+              "R@5": 88.04,
+              "R@10": 93.46,
+              "MRR": 75.5048,
+              "median_rank": 1,
+              "mean_rank": 5.1308
+            },
+            "image_to_text": {
+              "R@1": 86.2,
+              "R@5": 97.3,
+              "R@10": 99.0,
+              "MRR": 90.8631,
+              "median_rank": 1,
+              "mean_rank": 1.534
+            }
+          }
+        }
+      }
+    },
+    {
+      "attribute_weight": 0.2,
+      "mean_macro_recall": 88.0522,
+      "seeds": {
+        "42": {
+          "macro_recall": 88.09,
+          "metrics": {
+            "count": {
+              "images": 1000,
+              "texts": 5000,
+              "average_captions_per_image": 5.0
+            },
+            "text_to_image": {
+              "R@1": 65.06,
+              "R@5": 87.88,
+              "R@10": 93.4,
+              "MRR": 75.1554,
+              "median_rank": 1,
+              "mean_rank": 5.1676
+            },
+            "image_to_text": {
+              "R@1": 85.9,
+              "R@5": 97.3,
+              "R@10": 99.0,
+              "MRR": 90.6271,
+              "median_rank": 1,
+              "mean_rank": 1.578
+            }
+          }
+        },
+        "43": {
+          "macro_recall": 88.0233,
+          "metrics": {
+            "count": {
+              "images": 1000,
+              "texts": 5000,
+              "average_captions_per_image": 5.0
+            },
+            "text_to_image": {
+              "R@1": 65.02,
+              "R@5": 87.96,
+              "R@10": 93.26,
+              "MRR": 75.2349,
+              "median_rank": 1,
+              "mean_rank": 5.1624
+            },
+            "image_to_text": {
+              "R@1": 85.4,
+              "R@5": 97.4,
+              "R@10": 99.1,
+              "MRR": 90.3992,
+              "median_rank": 1,
+              "mean_rank": 1.556
+            }
+          }
+        },
+        "44": {
+          "macro_recall": 88.0433,
+          "metrics": {
+            "count": {
+              "images": 1000,
+              "texts": 5000,
+              "average_captions_per_image": 5.0
+            },
+            "text_to_image": {
+              "R@1": 64.98,
+              "R@5": 87.98,
+              "R@10": 93.3,
+              "MRR": 75.1963,
+              "median_rank": 1,
+              "mean_rank": 5.1634
+            },
+            "image_to_text": {
+              "R@1": 85.5,
+              "R@5": 97.4,
+              "R@10": 99.1,
+              "MRR": 90.4727,
+              "median_rank": 1,
+              "mean_rank": 1.549
+            }
+          }
+        }
+      }
+    },
+    {
+      "attribute_weight": 0.3,
+      "mean_macro_recall": 87.6178,
+      "seeds": {
+        "42": {
+          "macro_recall": 87.6367,
+          "metrics": {
+            "count": {
+              "images": 1000,
+              "texts": 5000,
+              "average_captions_per_image": 5.0
+            },
+            "text_to_image": {
+              "R@1": 64.46,
+              "R@5": 87.58,
+              "R@10": 93.08,
+              "MRR": 74.7213,
+              "median_rank": 1,
+              "mean_rank": 5.2176
+            },
+            "image_to_text": {
+              "R@1": 84.4,
+              "R@5": 97.2,
+              "R@10": 99.1,
+              "MRR": 89.8604,
+              "median_rank": 1,
+              "mean_rank": 1.604
+            }
+          }
+        },
+        "43": {
+          "macro_recall": 87.61,
+          "metrics": {
+            "count": {
+              "images": 1000,
+              "texts": 5000,
+              "average_captions_per_image": 5.0
+            },
+            "text_to_image": {
+              "R@1": 64.5,
+              "R@5": 87.68,
+              "R@10": 93.08,
+              "MRR": 74.7678,
+              "median_rank": 1,
+              "mean_rank": 5.218
+            },
+            "image_to_text": {
+              "R@1": 84.1,
+              "R@5": 97.3,
+              "R@10": 99.0,
+              "MRR": 89.6326,
+              "median_rank": 1,
+              "mean_rank": 1.584
+            }
+          }
+        },
+        "44": {
+          "macro_recall": 87.6067,
+          "metrics": {
+            "count": {
+              "images": 1000,
+              "texts": 5000,
+              "average_captions_per_image": 5.0
+            },
+            "text_to_image": {
+              "R@1": 64.44,
+              "R@5": 87.62,
+              "R@10": 93.08,
+              "MRR": 74.739,
+              "median_rank": 1,
+              "mean_rank": 5.214
+            },
+            "image_to_text": {
+              "R@1": 84.2,
+              "R@5": 97.2,
+              "R@10": 99.1,
+              "MRR": 89.741,
+              "median_rank": 1,
+              "mean_rank": 1.572
+            }
+          }
+        }
+      }
+    },
+    {
+      "attribute_weight": 0.5,
+      "mean_macro_recall": 86.6467,
+      "seeds": {
+        "42": {
+          "macro_recall": 86.5733,
+          "metrics": {
+            "count": {
+              "images": 1000,
+              "texts": 5000,
+              "average_captions_per_image": 5.0
+            },
+            "text_to_image": {
+              "R@1": 63.12,
+              "R@5": 86.7,
+              "R@10": 92.62,
+              "MRR": 73.5334,
+              "median_rank": 1,
+              "mean_rank": 5.364
+            },
+            "image_to_text": {
+              "R@1": 81.7,
+              "R@5": 96.7,
+              "R@10": 98.6,
+              "MRR": 88.2216,
+              "median_rank": 1,
+              "mean_rank": 1.682
+            }
+          }
+        },
+        "43": {
+          "macro_recall": 86.6867,
+          "metrics": {
+            "count": {
+              "images": 1000,
+              "texts": 5000,
+              "average_captions_per_image": 5.0
+            },
+            "text_to_image": {
+              "R@1": 63.12,
+              "R@5": 86.78,
+              "R@10": 92.62,
+              "MRR": 73.5485,
+              "median_rank": 1,
+              "mean_rank": 5.3654
+            },
+            "image_to_text": {
+              "R@1": 81.9,
+              "R@5": 96.9,
+              "R@10": 98.8,
+              "MRR": 88.3131,
+              "median_rank": 1,
+              "mean_rank": 1.65
+            }
+          }
+        },
+        "44": {
+          "macro_recall": 86.68,
+          "metrics": {
+            "count": {
+              "images": 1000,
+              "texts": 5000,
+              "average_captions_per_image": 5.0
+            },
+            "text_to_image": {
+              "R@1": 63.04,
+              "R@5": 86.76,
+              "R@10": 92.68,
+              "MRR": 73.482,
+              "median_rank": 1,
+              "mean_rank": 5.362
+            },
+            "image_to_text": {
+              "R@1": 82.0,
+              "R@5": 97.0,
+              "R@10": 98.6,
+              "MRR": 88.3991,
+              "median_rank": 1,
+              "mean_rank": 1.652
+            }
+          }
+        }
+      }
+    },
+    {
+      "attribute_weight": 0.75,
+      "mean_macro_recall": 85.13,
+      "seeds": {
+        "42": {
+          "macro_recall": 85.1033,
+          "metrics": {
+            "count": {
+              "images": 1000,
+              "texts": 5000,
+              "average_captions_per_image": 5.0
+            },
+            "text_to_image": {
+              "R@1": 60.6,
+              "R@5": 85.3,
+              "R@10": 92.12,
+              "MRR": 71.4295,
+              "median_rank": 1,
+              "mean_rank": 5.6308
+            },
+            "image_to_text": {
+              "R@1": 78.0,
+              "R@5": 96.1,
+              "R@10": 98.5,
+              "MRR": 85.998,
+              "median_rank": 1,
+              "mean_rank": 1.782
+            }
+          }
+        },
+        "43": {
+          "macro_recall": 85.16,
+          "metrics": {
+            "count": {
+              "images": 1000,
+              "texts": 5000,
+              "average_captions_per_image": 5.0
+            },
+            "text_to_image": {
+              "R@1": 60.46,
+              "R@5": 85.34,
+              "R@10": 91.96,
+              "MRR": 71.3613,
+              "median_rank": 1,
+              "mean_rank": 5.6408
+            },
+            "image_to_text": {
+              "R@1": 78.1,
+              "R@5": 96.3,
+              "R@10": 98.8,
+              "MRR": 86.1029,
+              "median_rank": 1,
+              "mean_rank": 1.758
+            }
+          }
+        },
+        "44": {
+          "macro_recall": 85.1267,
+          "metrics": {
+            "count": {
+              "images": 1000,
+              "texts": 5000,
+              "average_captions_per_image": 5.0
+            },
+            "text_to_image": {
+              "R@1": 60.64,
+              "R@5": 85.18,
+              "R@10": 91.94,
+              "MRR": 71.3742,
+              "median_rank": 1,
+              "mean_rank": 5.6396
+            },
+            "image_to_text": {
+              "R@1": 78.0,
+              "R@5": 96.3,
+              "R@10": 98.7,
+              "MRR": 85.9791,
+              "median_rank": 1,
+              "mean_rank": 1.766
+            }
+          }
+        }
+      }
+    },
+    {
+      "attribute_weight": 1.0,
+      "mean_macro_recall": 82.9956,
+      "seeds": {
+        "42": {
+          "macro_recall": 82.9233,
+          "metrics": {
+            "count": {
+              "images": 1000,
+              "texts": 5000,
+              "average_captions_per_image": 5.0
+            },
+            "text_to_image": {
+              "R@1": 56.28,
+              "R@5": 82.98,
+              "R@10": 90.38,
+              "MRR": 68.1346,
+              "median_rank": 1,
+              "mean_rank": 6.0068
+            },
+            "image_to_text": {
+              "R@1": 74.4,
+              "R@5": 95.1,
+              "R@10": 98.4,
+              "MRR": 83.4746,
+              "median_rank": 1,
+              "mean_rank": 1.915
+            }
+          }
+        },
+        "43": {
+          "macro_recall": 83.0467,
+          "metrics": {
+            "count": {
+              "images": 1000,
+              "texts": 5000,
+              "average_captions_per_image": 5.0
+            },
+            "text_to_image": {
+              "R@1": 56.26,
+              "R@5": 83.0,
+              "R@10": 90.52,
+              "MRR": 68.1109,
+              "median_rank": 1,
+              "mean_rank": 6.0034
+            },
+            "image_to_text": {
+              "R@1": 74.6,
+              "R@5": 95.3,
+              "R@10": 98.6,
+              "MRR": 83.6426,
+              "median_rank": 1,
+              "mean_rank": 1.889
+            }
+          }
+        },
+        "44": {
+          "macro_recall": 83.0167,
+          "metrics": {
+            "count": {
+              "images": 1000,
+              "texts": 5000,
+              "average_captions_per_image": 5.0
+            },
+            "text_to_image": {
+              "R@1": 56.22,
+              "R@5": 82.98,
+              "R@10": 90.4,
+              "MRR": 68.1037,
+              "median_rank": 1,
+              "mean_rank": 6.006
+            },
+            "image_to_text": {
+              "R@1": 74.6,
+              "R@5": 95.5,
+              "R@10": 98.4,
+              "MRR": 83.7075,
+              "median_rank": 1,
+              "mean_rank": 1.883
+            }
+          }
+        }
+      }
+    }
+  ],
+  "attribute_coverage": {
+    "42": 94.89999999999999,
+    "43": 94.89999999999999,
+    "44": 94.89999999999999
+  },
+  "checkpoints": {
+    "42": {
+      "path": "artifacts/rerankers/e4_hard_negatives/final.pt",
+      "sha256": "35f26ec2f4fcec68f35efaca9c4429e332e37161aeff7b91886c08810dbd0caa",
+      "bundle_seconds": 3.397,
+      "peak_allocated_mib": 152.0,
+      "peak_reserved_mib": 166.0
+    },
+    "43": {
+      "path": "artifacts/rerankers/e4_hard_negatives/seed_43.pt",
+      "sha256": "75dcccf93c98391dcf9a33271ee01ad7414c2bbedf90b45d321f8e3777618429",
+      "bundle_seconds": 1.732,
+      "peak_allocated_mib": 152.0,
+      "peak_reserved_mib": 166.0
+    },
+    "44": {
+      "path": "artifacts/rerankers/e4_hard_negatives/seed_44.pt",
+      "sha256": "d18ee922d02f8ffddd582fac155dcff20f1fab06e35073a56659bccacbb9cabc",
+      "bundle_seconds": 1.781,
+      "peak_allocated_mib": 152.0,
+      "peak_reserved_mib": 166.0
+    }
+  }
+}

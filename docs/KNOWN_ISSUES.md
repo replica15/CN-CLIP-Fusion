@@ -55,6 +55,28 @@ Top-50. This is documented rather than hidden. E4 retained this candidate depth
 and focused on rank-biased hard-negative selection; it did not test deeper
 training candidates.
 
+## E6 structured-attribute rejection
+
+E6 extracts eight handcrafted visual/text categories from each caption. Validation
+coverage is 94.9%, but this is text-side coverage, not proof that the visual
+attribute is present or correctly recognized in the image.
+
+Selected beta is zero. The smallest positive probe, beta=0.05, lowers three-seed
+validation macro recall from 88.3211 to 88.3144. Text-to-image direction score
+decreases more than image-to-text improves. Higher beta values degrade the result
+monotonically.
+
+The test split was intentionally not prepared or evaluated for E6. Reporting an
+E6 test score after selecting beta=0 would be a retrospective evaluation of a
+rejected method and must not be used to reopen selection.
+
+The handcrafted lexicon also has known limitations:
+
+- Direct synonym matching can miss paraphrases and implicit attributes.
+- There is no image-side attribute detector or absence verification.
+- Fallback captions partially duplicate the E1 full-caption signal.
+- Category confidence is not calibrated before fusion.
+
 ## E5 weight stability
 
 The fine-grid global optimum is 0.20, and every leave-one-seed-out fold selects

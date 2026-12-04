@@ -10,6 +10,7 @@
 | E3 | Top-50 listwise softmax | Complete | 3-seed test T2I/I2T R@1 = 72.0533 / 87.4667 | `docs/E3_LISTWISE.md`, `docs/E3_REPLICATION.md` |
 | E4 | E3 initialized rank-biased hard negatives | Complete | 3-seed test T2I/I2T R@1 = 72.3400 / 88.0000 | `docs/E4_HARD_NEGATIVES.md`, `docs/E4_REPLICATION.md` |
 | E5 | E4 plus E1 dual-tower residual prior | Complete | 3-seed test T2I/I2T R@1 = 72.7733 / 88.1667 | `docs/E5_RESIDUAL_FUSION.md`, `docs/E5_REPLICATION.md` |
+| E6 | Structured caption attributes as residual | Complete, negative | Valid selects beta=0; test intentionally not evaluated | `docs/E6_ATTRIBUTE_FUSION.md`, `docs/E6_HANDOFF.md` |
 
 ## E0
 
@@ -96,6 +97,23 @@
   0.20; direction-specific tuning adds only +0.0078 validation macro recall and
   is intentionally not adopted.
 
+## E6
+
+- Attribute cache preparation: `scripts/prepare_e6.py`
+- Valid-only weight selection: `scripts/select_e6_attribute.py`
+- Conditional fixed-weight evaluation: `scripts/evaluate_e6.py`
+- Negative-result summary: `scripts/summarize_e6.py`
+- Core code: `src/cn_clip_fusion/e6.py`
+- Lexicon version: `handcrafted-v1`
+- Categories: color, scene, person, animal, object, action, pattern, quantity
+- Validation coverage: 94.9%
+- Selection: `docs/results/E6_selection.json`
+- Negative-result summary: `docs/results/E6_summary.json`
+- Rejected config: `artifacts/fusion/e6_attributes/config.json`
+- Detailed handoff: `docs/E6_HANDOFF.md`
+- Interpretation: every positive beta reduces three-seed validation macro recall;
+  beta=0 is selected and E6 reduces to E5. Test is intentionally untouched.
+
 ## Reproduction order
 
 1. Run environment and asset checks.
@@ -126,3 +144,5 @@
   counts, learning rate or initialization.
 - E5 evaluates the full lambda grid on valid only. The shared weight is fixed in
   `E5_selection.json` before any E5 test result is written.
+- E6 selects beta on valid and stops before test when beta=0 is chosen. A
+  rejected E6 variant must not receive a retrospective test report.

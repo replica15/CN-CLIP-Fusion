@@ -20,12 +20,12 @@
 |---|---|
 | 当前权威目录 | `D:/codex file/2026-12-04/new-chat/outputs/CN-CLIP-Fusion` |
 | Git 分支 | `main` |
-| 当前阶段 | E0/E1/E2/E3/E4/E5 完成；E5 已完成细网格与留一种子稳定性复核 |
-| 下一阶段 | E6：属性感知或结构化文本辅助的双向重排 |
+| 当前阶段 | E0/E1/E2/E3/E4/E5/E6 完成；E6 为 valid 拒绝的属性负实验 |
+| 下一阶段 | 项目结项：汇总报告、演示与独立定性样本验证 |
 | GPU | NVIDIA GeForce RTX 4060 Laptop，8 GB |
 | 当前测试主结果 | E5 三种子 T2I R@1 = 72.7733；I2T R@1 = 88.1667 |
 | 当前主模型 | E4 seed-42 step 600 重排器 + E5 λ=0.20 残差融合配置 |
-| 测试通过数 | 17 |
+| 测试通过数 | 21 |
 | 工作区状态 | 以最终 Git 提交后的 `git status` 为准 |
 
 ## 项目位置迁移
@@ -50,6 +50,7 @@ processed 数据和 E0-E4 缓存。具体依赖和迁移规则见 `PROJECT_LOCAT
 | E3 | Top-50 listwise softmax | 完成 | 72.16 | 87.30 | seed-42 主结果；多种子均值见下 |
 | E4 | E3 热启动 + 排名偏置硬负样例 | 完成 | 72.30 | 88.20 | seed-42 主结果；三种子均值见下 |
 | E5 | E4 + E1 双塔先验残差融合 | 完成 | 72.78 | 88.00 | λ=0.20；三种子 R@1/macro 点估计均高于 E4 |
+| E6 | 结构化属性文本残差 | 完成，负结果 | — | — | valid 选择 β=0；test 未评测，E5 保持主方法 |
 
 E3 三种子测试均值：
 
@@ -85,6 +86,17 @@ E5 三种子测试均值：
 E5 的融合权重只在 valid 上选择，三种子联合宏召回从 88.1456 提升到 88.3211。
 文搜图 R@1/MRR 的测试增益区间排除零；图搜文 R@1 和总体宏召回差值仍需保守
 解释。融合配置：`artifacts/fusion/e5_residual/config.json`。
+
+E6 负结果：
+
+- 从每条 caption 独立抽取颜色、场景、人物、动物、物体、动作、图案和数量。
+- valid 属性覆盖率 94.9%，255/5000 条回退到原 caption。
+- β=0 的 E5 valid 宏召回 88.3211。
+- 最低非零 β=0.05 的宏召回 88.3144，下降 0.0067。
+- β 增大后结果持续恶化；valid 选择 β=0。
+- 因 E6 退化为 E5，测试集未评测，避免对未采用方法追加 test 结果。
+- E6 配置保留在 `artifacts/fusion/e6_attributes/config.json`。
+
 
 ## 数据状态
 
@@ -225,6 +237,24 @@ PEFT 0.4.0 的元数据要求 torch>=1.13，但 E1-E5 已在 torch 1.12.1 上完
 - 选择曲线：[`docs/results/E5_selection.json`](docs/results/E5_selection.json)
 - 汇总：[`docs/results/E5_multiseed_summary.json`](docs/results/E5_multiseed_summary.json)
 
+## E6 交接
+
+- 状态：完成但拒绝采用；当前主方法仍为 E5。
+- 属性类别：颜色、场景、人物、动物、物体、动作、图案、数量。
+- 抽取规则：handcrafted-v1，最长匹配并屏蔽已占用字符区间。
+- 编码器：固定 E1 text LoRA；每条 caption 独立生成结构化文本。
+- valid 覆盖率：94.9%；fallback 255 条。
+- 融合公式：`z(E5) + β * z(属性文本-图像相似度)`。
+- β 网格：0、0.05、0.10、0.20、0.30、0.50、0.75、1.00。
+- 选中 β=0；最低非零 β=0.05 的 valid 宏召回差值为 -0.0067。
+- β=0.05 时 T2I 方向分数 -0.0689，I2T +0.0556，合并为负。
+- test 未准备、未评测；这是由 valid 选择 β=0 决定的停止规则。
+- 方法报告：[`docs/E6_ATTRIBUTE_FUSION.md`](docs/E6_ATTRIBUTE_FUSION.md)
+- 实现级交接：[`docs/E6_HANDOFF.md`](docs/E6_HANDOFF.md)
+- 选择曲线：[`docs/results/E6_selection.json`](docs/results/E6_selection.json)
+- 汇总：[`docs/results/E6_summary.json`](docs/results/E6_summary.json)
+- 拒绝配置：[`artifacts/fusion/e6_attributes/config.json`](artifacts/fusion/e6_attributes/config.json)
+
 ## 关键资产哈希
 
 | 资产 | SHA-256 |
@@ -292,13 +322,18 @@ cd "D:\codex file\2026-12-01\new-chat-3\outputs\CN-CLIP-Fusion"
 .\.venv\Scripts\python.exe scripts\evaluate_e5.py --seed 43 --weight 0.20 --splits valid,test --output-dir docs\results\seeds --prefix E5_seed43
 .\.venv\Scripts\python.exe scripts\evaluate_e5.py --seed 44 --weight 0.20 --splits valid,test --output-dir docs\results\seeds --prefix E5_seed44
 .\.venv\Scripts\python.exe scripts\summarize_e5_seeds.py
+
+# E6: validation-only negative-result reproduction
+.\.venv\Scripts\python.exe scripts\prepare_e6.py --splits valid
+.\.venv\Scripts\python.exe scripts\select_e6_attribute.py
+.\.venv\Scripts\python.exe scripts\summarize_e6.py
 ```
 
 测试集只在每个实验最终检查点固定后使用。不要根据 test 结果回调超参数。
 
 ## 验证状态
 
-- 17 个自动测试全部通过。
+- 21 个自动测试全部通过。
 - E0 官方脚本与项目实现指标完全一致。
 - E1 训练、保存、加载、valid/test 评测完成。
 - E2 候选、重排、valid 选择、test 评测完成。
@@ -308,6 +343,7 @@ cd "D:\codex file\2026-12-01\new-chat-3\outputs\CN-CLIP-Fusion"
 - E4 seed 42/43/44 各自只用 valid 选点，随后评测固定检查点。
 - E5 残差函数、粗/细网格选择、三种子评测和配置工件完成。
 - E5 三次留一种子验证均选择 λ=0.20；方向特异权重未采用。
+- E6 属性抽取、覆盖率、valid 选型和负结果汇总完成；test 未读取。
 - 当前测试日志：`logs/smoke-tests.txt`。
 
 验证细节见 [`docs/VERIFICATION.md`](docs/VERIFICATION.md)。
@@ -330,6 +366,9 @@ cd "D:\codex file\2026-12-01\new-chat-3\outputs\CN-CLIP-Fusion"
 11. E5 图搜文 R@10 三种子均值 98.9333，仍低于 E1 的 99.10。
 12. 当前可写克隆通过目录联接复用归档 `.venv`、processed 数据和 E0-E4 缓存；
     删除旧归档会使这些联接失效。
+13. E6 属性词典为手工版本，覆盖率虽高但缺少图像侧属性验证；不能证明视觉属性
+    不存在，也不能把结构化短语等同于可靠属性标签。
+14. E6 没有 test 指标是刻意停止，不应解释为“测试通过但未报告”。
 
 ## 交接规程
 

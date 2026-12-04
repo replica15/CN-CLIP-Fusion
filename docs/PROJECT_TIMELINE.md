@@ -147,7 +147,7 @@ E4 multiseed conclusion:
 | 2026-12-04 11:06-11:15 | Evaluated lambda grid on validation only for three seeds. | Selected lambda 0.20; validation macro recall 88.1456 -> 88.3211. |
 | 2026-12-04 11:16-11:20 | Evaluated the fixed lambda on valid/test for seeds 42/43/44. | Test T2I R@1 mean 72.7733; I2T R@1 mean 88.1667. |
 | 2026-12-04 11:20-11:25 | Generated single-seed, multiseed and fusion-config artifacts. | `docs/results/E5_*.json`, `artifacts/fusion/e5_residual/config.json`. |
-| 2026-12-04 11:25-11:40 | Re-ran complete tests and asset verification in the migrated checkout. | 17 tests passed in 11.358 s; assets and all LMDB split counts passed. |
+| 2026-12-04 11:25-11:40 | Re-ran complete tests and asset verification in the migrated checkout. | 21 tests passed in 9.419 s; assets and all LMDB split counts passed. |
 | 2026-12-04 11:42-12:10 | Ran E5 fine-grid, direction-specific and leave-one-seed-out stability analysis. | Global weight remains 0.20; all three leave-one-seed-out folds select 0.20. |
 | 2026-12-04 12:10 | Added implementation-level E5 handoff with formulas, data flow, interfaces, schemas and failure modes. | `docs/E5_HANDOFF.md`, `docs/results/E5_refinement_analysis.json`. |
 
@@ -165,19 +165,41 @@ E5 multiseed conclusion:
 - Direction-specific weights add only +0.0078 validation macro recall and are not
   adopted.
 
-## 11. Current handoff state
+## 11. E6 structured attributes
 
-The next stage is E6: attribute-aware or structured-text assistance for
-bidirectional reranking. Before E6:
+| Time | Work | Evidence / decision |
+|---|---|---|
+| 2026-12-04 12:10-12:18 | Implemented caption attribute extraction and standalone attribute-text encoding. | Eight categories; longest-match span blocking; four focused tests. |
+| 2026-12-04 12:18 | Prepared validation-only attribute features. | 5,000 captions; coverage 94.9%; 255 fallback captions; 12.617 s. |
+| 2026-12-04 12:19-12:25 | Selected beta on validation for all three seeds. | Beta=0 selected; beta=0.05 macro recall 88.3144 versus 88.3211 for E5. |
+| 2026-12-04 12:25 | Stopped before test preparation/evaluation. | Rejected E6 is exactly E5 at beta=0; test cannot inform a new method decision. |
+| 2026-12-04 12:26 | Recorded negative-result summary and detailed handoff. | `docs/results/E6_summary.json`, `docs/E6_HANDOFF.md`. |
 
-1. Confirm the writable checkout and junction targets from `PROJECT_LOCATION.md`.
+E6 conclusion:
+
+- Attribute coverage is high, but the extracted phrase signal is not reliably
+  discriminative against an already strong E5 Top-50 ranking.
+- At beta=0.05, image-to-text direction score improves while text-to-image loses
+  more; the combined macro recall decreases.
+- Every nonzero beta tested reduces three-seed validation macro recall.
+- E5 remains the primary method. E6 has no test metrics by design.
+
+## 12. Current handoff state
+
+The experimental sequence is complete. The remaining project work is closeout:
+final report, demo material, and independent qualitative examples that are not
+used for tuning.
+
+Before closeout:
+
+1. Confirm the writable checkout and archived-asset junctions.
 2. Re-run `scripts/check_assets.py` and `scripts/run_smoke_tests.py`.
-3. Read `docs/E5_RESIDUAL_FUSION.md` and `docs/E5_REPLICATION.md`.
-4. Reuse the E1/E2 caches and fixed E4 checkpoints.
-5. Keep the E5 residual weight fixed unless a new validation-only selection stage
-   is explicitly introduced.
+3. Preserve E5 lambda=0.20 as the primary configuration.
+4. Preserve E6 as a documented rejected experiment.
+5. Do not tune on test or create retrospective E6 test scores.
 
-## 12. Handoff documentation upgrade
+## 13. Handoff documentation upgrade
+
 
 
 | Time | Work | Evidence |

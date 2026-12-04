@@ -1,0 +1,15 @@
+{
+  "experiment": "E6-structured-attribute-fusion",
+  "status": "rejected",
+  "selected_attribute_weight": 0.0,
+  "base_method": "E5 residual fusion with lambda=0.20",
+  "attribute_lexicon_version": "handcrafted-v1",
+  "attribute_coverage_percent": 94.89999999999999,
+  "valid_pure_e5_macro_recall": 88.3211,
+  "best_nonzero_weight": 0.05,
+  "best_nonzero_macro_recall": 88.3144,
+  "test_evaluated": false,
+  "selection": "docs/results/E6_selection.json",
+  "summary": "docs/results/E6_summary.json",
+  "decision": "Do not adopt E6; keep E5 as current main method."
+}
