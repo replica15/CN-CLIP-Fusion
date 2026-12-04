@@ -72,8 +72,8 @@ def check_markdown_links() -> dict:
 def main() -> None:
     required = [
         "README.md",
-        "paper/CN-CLIP-Fusion_课程论文.pdf",
-        "paper/CN-CLIP-Fusion_课程论文.tex",
+        "paper/CN-CLIP-Fusion_Course_Paper.pdf",
+        "paper/CN-CLIP-Fusion_Course_Paper.tex",
         "requirements.txt",
         "results/experiments_summary.csv",
         "results/metrics_comparison.png",

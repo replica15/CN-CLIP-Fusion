@@ -5,10 +5,10 @@
 成员：张博钰、陶冶
 
 **课程论文：**
-[CN-CLIP-Fusion_课程论文.pdf](paper/CN-CLIP-Fusion_课程论文.pdf)
+[CN-CLIP-Fusion_Course_Paper.pdf](https://github.com/replica15/CN-CLIP-Fusion/raw/main/paper/CN-CLIP-Fusion_Course_Paper.pdf)
 
 **论文源文件：**
-[CN-CLIP-Fusion_课程论文.tex](paper/CN-CLIP-Fusion_课程论文.tex)
+[CN-CLIP-Fusion_Course_Paper.tex](paper/CN-CLIP-Fusion_Course_Paper.tex)
 
 ## 1. 项目内容
 
@@ -180,7 +180,7 @@ CN-CLIP-Fusion/
 
 ```powershell
 cd paper
-latexmk -xelatex "CN-CLIP-Fusion_课程论文.tex"
+latexmk -xelatex "CN-CLIP-Fusion_Course_Paper.tex"
 ```
 
 ## 9. 已知限制
