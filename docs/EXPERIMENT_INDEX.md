@@ -123,6 +123,9 @@
 - E5 rank data: `docs/results/E5_error_analysis.json`
 - Closeout machine-readable checks: `docs/results/CLOSEOUT_validation.json`
 - End-to-end runbook: `docs/CLOSEOUT_RUNBOOK.md`
+- Curated results table: `results/experiments_summary.csv`
+- Retrieval progress chart: `results/metrics_comparison.png`
+- Source proposal PDF: `docs/CN-CLIP-Fusion_V2_Proposal.pdf`
 - Scope: fixed primary E5 seed-42 evaluation and repository consistency checks; no
   model or hyperparameter selection.
 

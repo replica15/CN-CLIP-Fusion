@@ -71,6 +71,12 @@ def check_markdown_links() -> dict:
 
 def main() -> None:
     required = [
+        "README.md",
+        "requirements.txt",
+        "contribution.txt",
+        "results/experiments_summary.csv",
+        "results/metrics_comparison.png",
+        "docs/CN-CLIP-Fusion_V2_Proposal.pdf",
         "PROJECT_LOCATION.md",
         "PROJECT_STATUS.md",
         "docs/E5_HANDOFF.md",

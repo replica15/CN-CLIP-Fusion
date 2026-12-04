@@ -264,7 +264,7 @@ PEFT 0.4.0 的元数据要求 torch>=1.13，但 E1-E5 已在 torch 1.12.1 上完
   - I2T 相对 E1：79 改善、872 不变、49 退化；Top-1 纠正 48、误伤 28。
   - 该分析仅解释固定主模型，不参与调参。
 - 自动测试：23 项通过，8.610 秒。
-- 结项校验：必需文件、149 个 JSON、31 个 Markdown/61 个相对链接和方法语义均通过。
+- 结项校验：必需文件、149 个 JSON、32 个 Markdown/66 个相对链接和方法语义均通过。
 - 详细运行手册与每一步命令/结果/路径：
   [`docs/CLOSEOUT_RUNBOOK.md`](docs/CLOSEOUT_RUNBOOK.md)
 - rank 变化报告：
@@ -273,6 +273,17 @@ PEFT 0.4.0 的元数据要求 torch>=1.13，但 E1-E5 已在 torch 1.12.1 上完
   [`docs/results/E5_error_analysis.json`](docs/results/E5_error_analysis.json)
 - 结项校验结果：
   [`docs/results/CLOSEOUT_validation.json`](docs/results/CLOSEOUT_validation.json)
+
+## GitHub 仓库展示结构
+
+- 根 README 已按课程仓库习惯重写，包含项目简介、结果图、目录树、文件职责、
+  环境、数据、快速开始、实验结论、错误分析、报告入口和限制。
+- 新增 `requirements.txt` 作为根依赖入口，完整锁文件仍保留。
+- 新增 `contribution.txt` 模板，记录 GitHub 负责人和职责；其他成员信息待项目组补充。
+- 新增 `results/experiments_summary.csv` 和 `results/metrics_comparison.png`。
+- 新增方案 PDF：`docs/CN-CLIP-Fusion_V2_Proposal.pdf`。
+- 当前目标 GitHub 仓库：`replica15/CN-CLIP-Fusion`，计划使用 Private 可见性。
+- 项目级开源许可证未声明；公开仓库前需项目组确认许可策略。
 
 
 ## 关键资产哈希

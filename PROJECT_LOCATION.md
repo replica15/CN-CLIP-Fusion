@@ -64,4 +64,6 @@ If the directory changes again:
 - E6 rejected config: `artifacts/fusion/e6_attributes/config.json`
 - Closeout runbook: `docs/CLOSEOUT_RUNBOOK.md`
 - Closeout validation: `docs/results/CLOSEOUT_validation.json`
+- Curated results: `results/experiments_summary.csv`, `results/metrics_comparison.png`
+- Source proposal: `docs/CN-CLIP-Fusion_V2_Proposal.pdf`
 - E5 metrics: `docs/results/E5_test_metrics.json`

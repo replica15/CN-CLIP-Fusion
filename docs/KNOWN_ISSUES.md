@@ -1,5 +1,18 @@
 # Known Issues and Decisions
 
+## GitHub publication metadata
+
+The repository presentation is ready for a private GitHub repository, but two
+project metadata items remain incomplete:
+
+- `contribution.txt` contains the confirmed GitHub owner and responsibilities but
+  still needs real member names and final team assignments.
+- The original project code has no project-level license. Third-party licenses are
+  documented, but public redistribution should wait for a team/course licensing
+  decision.
+
+Do not make the repository public solely because the code structure is ready.
+
 ## PEFT metadata versus CUDA PyTorch
 
 peft==0.4.0 advertises torch>=1.13.0, while this project keeps the already-verified

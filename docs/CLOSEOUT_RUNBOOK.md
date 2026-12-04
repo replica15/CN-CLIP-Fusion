@@ -240,7 +240,7 @@ Observed result:
 
 - Required files: passed
 - JSON parse: 149 files passed
-- Markdown links: 31 files, 61 links, zero missing
+- Markdown links: 32 files, 66 links, zero missing
 - Semantic checks: passed
 - Overall: passed
 
@@ -274,6 +274,16 @@ Output:
 - verification evidence: `docs/VERIFICATION.md`
 - known limitations: `docs/KNOWN_ISSUES.md`
 - current state: `PROJECT_STATUS.md`
+
+### Curated repository outputs
+
+- root project guide: `README.md`
+- core dependencies: `requirements.txt`
+- team contribution template: `contribution.txt`
+- proposal PDF: `docs/CN-CLIP-Fusion_V2_Proposal.pdf`
+- human-readable summary table: `results/experiments_summary.csv`
+- R@1 comparison chart: `results/metrics_comparison.png`
+- results guide: `results/README.md`
 
 ### Results
 

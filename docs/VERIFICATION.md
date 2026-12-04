@@ -230,11 +230,23 @@ The full suite after E6 integration passed 21 tests in 9.419 seconds.
 - I2T Top-1 corrections/regressions: 48 / 28
 - Required files and semantic checks: passed
 - JSON parse: 149 files passed
-- Markdown links: 31 files / 61 links passed
+- Markdown links: 32 files / 66 links passed
 - Machine-readable validation: `docs/results/CLOSEOUT_validation.json`
 
 The final closeout validation must be rerun after all closeout documents are
 finalized.
+
+## GitHub repository presentation
+
+- Root README rewritten with project overview, directory map, responsibilities,
+  environment, data, quick start, experiment results, error analysis and reports.
+- Root dependency entry: `requirements.txt`.
+- Contribution template: `contribution.txt`.
+- Curated results: `results/experiments_summary.csv`,
+  `results/metrics_comparison.png`, `results/README.md`.
+- Proposal PDF: `docs/CN-CLIP-Fusion_V2_Proposal.pdf`.
+- Target repository: `replica15/CN-CLIP-Fusion`, planned Private.
+- Outstanding before making public: team member roles and project-level license.
 
 ## Git
 
