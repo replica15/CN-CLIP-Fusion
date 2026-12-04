@@ -22,3 +22,7 @@
 The configuration is stored in `config.json`. E5 does not add a neural-network
 checkpoint; the fusion rule is applied deterministically to E4 logits and cached
 E1 Top-50 scores.
+
+Implementation commit: `859262b`.
+
+Result and migration handoff commit: `82202e0`.

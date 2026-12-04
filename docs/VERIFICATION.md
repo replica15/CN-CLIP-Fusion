@@ -204,3 +204,4 @@ Asset and split verification passed in `scripts/check_assets.py`.
 - E4 implementation and tests: c41f359
 - E4 results, checkpoints and handoff: d42d7bd
 - E5 implementation and tests: 859262b
+- E5 results, migration and handoff: 82202e0

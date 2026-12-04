@@ -68,3 +68,8 @@ Test uncertainty is larger, as expected.
 - Single-seed summary: `docs/results/E5_summary.json`
 - Multiseed summary: `docs/results/E5_multiseed_summary.json`
 - Fusion config: `artifacts/fusion/e5_residual/config.json`
+
+## Git
+
+- Fixed fusion implementation: `859262b`.
+- Seed results, migration notes and this replication report: `82202e0`.

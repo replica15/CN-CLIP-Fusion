@@ -145,3 +145,8 @@ prior stage.
 - Fusion configuration: `artifacts/fusion/e5_residual/config.json`
 
 Detailed seed statistics are in `docs/E5_REPLICATION.md`.
+
+## Git
+
+- E5 implementation, scripts and tests: `859262b`.
+- E5 results, migration and handoff documentation: `82202e0`.
