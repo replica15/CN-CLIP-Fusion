@@ -1,0 +1,98 @@
+{
+  "experiment": "E5-qualitative-text-to-image-cases",
+  "seed": 42,
+  "residual_weight": 0.2,
+  "selection_source": "results/data/E5_error_analysis.json",
+  "selection_rule": "Take the first Top-1 corrected and first Top-1 regressed T2I query from the fixed-seed E5 error analysis; do not rank by visual appeal.",
+  "positive_border": "gold",
+  "cases": [
+    {
+      "kind": "success",
+      "label": "重排成功",
+      "query_id": 153915,
+      "query_text": "在警车前，一条训练有素的警犬坐在它的警官身旁。",
+      "positive_image_id": 1009692167,
+      "e1_rank": 2,
+      "e5_rank": 1,
+      "e1_top3": [
+        {
+          "image_id": 5791244,
+          "is_positive": false,
+          "score": 0.487793
+        },
+        {
+          "image_id": 1009692167,
+          "is_positive": true,
+          "score": 0.480713
+        },
+        {
+          "image_id": 7454547004,
+          "is_positive": false,
+          "score": 0.447266
+        }
+      ],
+      "e5_top3": [
+        {
+          "image_id": 1009692167,
+          "is_positive": true,
+          "score": 4.506144
+        },
+        {
+          "image_id": 5791244,
+          "is_positive": false,
+          "score": 4.33913
+        },
+        {
+          "image_id": 7454547004,
+          "is_positive": false,
+          "score": 2.719922
+        }
+      ],
+      "image": "results/qualitative_cases/case_1_success_seed42.png"
+    },
+    {
+      "kind": "failure",
+      "label": "重排误伤",
+      "query_id": 153948,
+      "query_text": "三个人正站在一个带有白色篱笆的走廊上，用烤架烧烤。",
+      "positive_image_id": 1435194718,
+      "e1_rank": 1,
+      "e5_rank": 2,
+      "e1_top3": [
+        {
+          "image_id": 1435194718,
+          "is_positive": true,
+          "score": 0.452393
+        },
+        {
+          "image_id": 4168953376,
+          "is_positive": false,
+          "score": 0.450928
+        },
+        {
+          "image_id": 4741320398,
+          "is_positive": false,
+          "score": 0.445557
+        }
+      ],
+      "e5_top3": [
+        {
+          "image_id": 4741320398,
+          "is_positive": false,
+          "score": 3.480361
+        },
+        {
+          "image_id": 1435194718,
+          "is_positive": true,
+          "score": 3.27695
+        },
+        {
+          "image_id": 4168953376,
+          "is_positive": false,
+          "score": 3.126876
+        }
+      ],
+      "image": "results/qualitative_cases/case_2_failure_seed42.png"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "created_at": "2026-12-01T11:49:06.875Z",
+  "source_repository": "https://github.com/OFA-Sys/Chinese-CLIP",
+  "model_source": "https://modelscope.cn/models/AI-ModelScope/chinese-clip-vit-base-patch16",
+  "assets": [
+    {
+      "file": "Chinese-CLIP-master.zip",
+      "size": 2780487,
+      "sha256": "bbb9a2d84248b6a30b6119fcaabf71926bb233a967c332fa126b507aced549c8"
+    },
+    {
+      "file": "clip_cn_vit-b-16.pt",
+      "size": 753196934,
+      "sha256": "5997ef32c50de18f3ac06eb5d746c324a639053c3bed8f2986f97ebb22b2ecde"
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "experiment": "candidate-pool-direction-audit",
+  "source_code": "src/cn_clip_fusion/e2.py::build_candidates",
+  "definitions": {
+    "text_to_image": "Each caption is a query; the image collection is the candidate pool.",
+    "image_to_text": "Each image is a query; the caption collection is the candidate pool."
+  },
+  "splits": {
+    "train": {
+      "t2i": {
+        "direction": "t2i",
+        "candidate_cache": "experiments/E2/candidates/train_t2i_top50.npz",
+        "query_pool": "texts",
+        "candidate_pool": "images",
+        "queries": 148915,
+        "candidate_pool_size": 29783,
+        "top50_depth": 50,
+        "queries_with_positive_in_top50": 115306,
+        "recall_at_50_percent": 77.4307
+      },
+      "i2t": {
+        "direction": "i2t",
+        "candidate_cache": "experiments/E2/candidates/train_i2t_top50.npz",
+        "query_pool": "images",
+        "candidate_pool": "texts",
+        "queries": 29783,
+        "candidate_pool_size": 148915,
+        "top50_depth": 50,
+        "queries_with_positive_in_top50": 27306,
+        "recall_at_50_percent": 91.6832
+      }
+    },
+    "valid": {
+      "t2i": {
+        "direction": "t2i",
+        "candidate_cache": "experiments/E2/candidates/valid_t2i_top50.npz",
+        "query_pool": "texts",
+        "candidate_pool": "images",
+        "queries": 5000,
+        "candidate_pool_size": 1000,
+        "top50_depth": 50,
+        "queries_with_positive_in_top50": 4905,
+        "recall_at_50_percent": 98.1
+      },
+      "i2t": {
+        "direction": "i2t",
+        "candidate_cache": "experiments/E2/candidates/valid_i2t_top50.npz",
+        "query_pool": "images",
+        "candidate_pool": "texts",
+        "queries": 1000,
+        "candidate_pool_size": 5000,
+        "top50_depth": 50,
+        "queries_with_positive_in_top50": 998,
+        "recall_at_50_percent": 99.8
+      }
+    },
+    "test": {
+      "t2i": {
+        "direction": "t2i",
+        "candidate_cache": "experiments/E2/candidates/test_t2i_top50.npz",
+        "query_pool": "texts",
+        "candidate_pool": "images",
+        "queries": 5000,
+        "candidate_pool_size": 1000,
+        "top50_depth": 50,
+        "queries_with_positive_in_top50": 4954,
+        "recall_at_50_percent": 99.08
+      },
+      "i2t": {
+        "direction": "i2t",
+        "candidate_cache": "experiments/E2/candidates/test_i2t_top50.npz",
+        "query_pool": "images",
+        "candidate_pool": "texts",
+        "queries": 1000,
+        "candidate_pool_size": 5000,
+        "top50_depth": 50,
+        "queries_with_positive_in_top50": 999,
+        "recall_at_50_percent": 99.9
+      }
+    }
+  },
+  "comparison": {
+    "t2i_train_vs_test": {
+      "candidate_pool_growth_factor": 29.783,
+      "query_growth_factor": 29.783,
+      "explanation": "The lower training T2I Top-50 recall is primarily caused by searching 29,783 training images instead of 1,000 test images. The larger training query collection also changes the evaluated query distribution."
+    },
+    "i2t_train_vs_test": {
+      "candidate_pool_growth_factor": 29.783,
+      "query_growth_factor": 29.783,
+      "explanation": "For I2T the candidate pool is the caption collection: 148,915 training captions versus 5,000 test captions."
+    }
+  }
+}

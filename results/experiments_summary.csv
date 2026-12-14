@@ -1,0 +1,8 @@
+experiment,status,method,T2I_R1,T2I_R5,T2I_R10,I2T_R1,I2T_R5,I2T_R10,macro_recall,notes
+E0,complete,Chinese-CLIP ViT-B/16 zero-shot,62.3800,86.6000,92.6600,74.0000,93.3000,97.0000,82.4222,single test run
+E1,complete,Text-side LoRA,69.5400,91.4800,95.4400,86.0000,97.6000,99.1000,89.8600,single test run
+E2,complete_negative,Top-50 gated MLP + BCE,69.2800,90.3000,94.4600,85.9000,97.7000,98.8000,89.4067,direct score replacement unstable
+E3,complete,Top-50 listwise softmax,72.0533,91.5933,95.6200,87.4667,97.5333,98.8667,90.5222,3-seed mean
+E4,complete,Rank-biased hard negatives,72.3400,91.6333,95.7600,88.0000,98.1000,98.8333,90.7778,3-seed mean
+E5,complete_primary,E4 + E1 dual-tower residual,72.7733,91.7867,95.7800,88.1667,98.0333,98.9333,90.9122,3-seed mean; lambda=0.20
+E6,complete_negative,Structured caption attributes,NA,NA,NA,NA,NA,NA,NA,beta=0 selected on valid; test intentionally not evaluated

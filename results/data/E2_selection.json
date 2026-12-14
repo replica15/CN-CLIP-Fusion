@@ -1,0 +1,1156 @@
+{
+  "selection_split": "valid",
+  "selection_metric": "mean of text-to-image and image-to-text R@1/R@5/R@10",
+  "selected": {
+    "checkpoint": "experiments\\E2\\bce_long100\\checkpoints\\step_015000.pt",
+    "mean_recall": 86.62,
+    "metrics": {
+      "count": {
+        "images": 1000,
+        "texts": 5000,
+        "average_captions_per_image": 5.0
+      },
+      "text_to_image": {
+        "R@1": 63.02,
+        "R@5": 86.22,
+        "R@10": 91.68,
+        "MRR": 73.2941,
+        "median_rank": 1,
+        "mean_rank": 5.571
+      },
+      "image_to_text": {
+        "R@1": 83.8,
+        "R@5": 96.6,
+        "R@10": 98.4,
+        "MRR": 89.0283,
+        "median_rank": 1,
+        "mean_rank": 1.708
+      }
+    },
+    "delta_vs_E1": {
+      "text_to_image": {
+        "R@1": 0.28,
+        "R@5": -0.5,
+        "R@10": -0.62,
+        "MRR": -0.0577
+      },
+      "image_to_text": {
+        "R@1": 1.5,
+        "R@5": 0.6,
+        "R@10": 0.3,
+        "MRR": 0.6518
+      }
+    },
+    "top50_recall": {
+      "text_to_image": 98.1,
+      "image_to_text": 99.8
+    },
+    "result_path": "results\\data\\checkpoints\\E2_valid_step_015000.json"
+  },
+  "candidates": [
+    {
+      "checkpoint": "experiments\\E2\\bce_long100\\checkpoints\\step_015000.pt",
+      "mean_recall": 86.62,
+      "metrics": {
+        "count": {
+          "images": 1000,
+          "texts": 5000,
+          "average_captions_per_image": 5.0
+        },
+        "text_to_image": {
+          "R@1": 63.02,
+          "R@5": 86.22,
+          "R@10": 91.68,
+          "MRR": 73.2941,
+          "median_rank": 1,
+          "mean_rank": 5.571
+        },
+        "image_to_text": {
+          "R@1": 83.8,
+          "R@5": 96.6,
+          "R@10": 98.4,
+          "MRR": 89.0283,
+          "median_rank": 1,
+          "mean_rank": 1.708
+        }
+      },
+      "delta_vs_E1": {
+        "text_to_image": {
+          "R@1": 0.28,
+          "R@5": -0.5,
+          "R@10": -0.62,
+          "MRR": -0.0577
+        },
+        "image_to_text": {
+          "R@1": 1.5,
+          "R@5": 0.6,
+          "R@10": 0.3,
+          "MRR": 0.6518
+        }
+      },
+      "top50_recall": {
+        "text_to_image": 98.1,
+        "image_to_text": 99.8
+      },
+      "result_path": "results\\data\\checkpoints\\E2_valid_step_015000.json"
+    },
+    {
+      "checkpoint": "experiments\\E2\\bce_long100\\checkpoints\\step_013000.pt",
+      "mean_recall": 86.55,
+      "metrics": {
+        "count": {
+          "images": 1000,
+          "texts": 5000,
+          "average_captions_per_image": 5.0
+        },
+        "text_to_image": {
+          "R@1": 62.8,
+          "R@5": 85.78,
+          "R@10": 91.52,
+          "MRR": 73.0786,
+          "median_rank": 1,
+          "mean_rank": 5.6154
+        },
+        "image_to_text": {
+          "R@1": 84.9,
+          "R@5": 96.1,
+          "R@10": 98.2,
+          "MRR": 89.8423,
+          "median_rank": 1,
+          "mean_rank": 1.703
+        }
+      },
+      "delta_vs_E1": {
+        "text_to_image": {
+          "R@1": 0.06,
+          "R@5": -0.94,
+          "R@10": -0.78,
+          "MRR": -0.2732
+        },
+        "image_to_text": {
+          "R@1": 2.6,
+          "R@5": 0.1,
+          "R@10": 0.1,
+          "MRR": 1.4658
+        }
+      },
+      "top50_recall": {
+        "text_to_image": 98.1,
+        "image_to_text": 99.8
+      },
+      "result_path": "results\\data\\checkpoints\\E2_valid_step_013000.json"
+    },
+    {
+      "checkpoint": "experiments\\E2\\bce_long100\\checkpoints\\step_018000.pt",
+      "mean_recall": 86.4633,
+      "metrics": {
+        "count": {
+          "images": 1000,
+          "texts": 5000,
+          "average_captions_per_image": 5.0
+        },
+        "text_to_image": {
+          "R@1": 63.08,
+          "R@5": 86.06,
+          "R@10": 91.54,
+          "MRR": 73.2613,
+          "median_rank": 1,
+          "mean_rank": 5.5828
+        },
+        "image_to_text": {
+          "R@1": 83.0,
+          "R@5": 96.3,
+          "R@10": 98.8,
+          "MRR": 88.661,
+          "median_rank": 1,
+          "mean_rank": 1.72
+        }
+      },
+      "delta_vs_E1": {
+        "text_to_image": {
+          "R@1": 0.34,
+          "R@5": -0.66,
+          "R@10": -0.76,
+          "MRR": -0.0905
+        },
+        "image_to_text": {
+          "R@1": 0.7,
+          "R@5": 0.3,
+          "R@10": 0.7,
+          "MRR": 0.2845
+        }
+      },
+      "top50_recall": {
+        "text_to_image": 98.1,
+        "image_to_text": 99.8
+      },
+      "result_path": "results\\data\\checkpoints\\E2_valid_step_018000.json"
+    },
+    {
+      "checkpoint": "experiments\\E2\\bce_long100\\checkpoints\\step_016000.pt",
+      "mean_recall": 86.46,
+      "metrics": {
+        "count": {
+          "images": 1000,
+          "texts": 5000,
+          "average_captions_per_image": 5.0
+        },
+        "text_to_image": {
+          "R@1": 62.78,
+          "R@5": 86.06,
+          "R@10": 91.62,
+          "MRR": 73.1736,
+          "median_rank": 1,
+          "mean_rank": 5.5768
+        },
+        "image_to_text": {
+          "R@1": 83.4,
+          "R@5": 96.2,
+          "R@10": 98.7,
+          "MRR": 88.8511,
+          "median_rank": 1,
+          "mean_rank": 1.712
+        }
+      },
+      "delta_vs_E1": {
+        "text_to_image": {
+          "R@1": 0.04,
+          "R@5": -0.66,
+          "R@10": -0.68,
+          "MRR": -0.1782
+        },
+        "image_to_text": {
+          "R@1": 1.1,
+          "R@5": 0.2,
+          "R@10": 0.6,
+          "MRR": 0.4746
+        }
+      },
+      "top50_recall": {
+        "text_to_image": 98.1,
+        "image_to_text": 99.8
+      },
+      "result_path": "results\\data\\checkpoints\\E2_valid_step_016000.json"
+    },
+    {
+      "checkpoint": "experiments\\E2\\bce_long100\\checkpoints\\step_019000.pt",
+      "mean_recall": 86.45,
+      "metrics": {
+        "count": {
+          "images": 1000,
+          "texts": 5000,
+          "average_captions_per_image": 5.0
+        },
+        "text_to_image": {
+          "R@1": 62.8,
+          "R@5": 86.02,
+          "R@10": 91.58,
+          "MRR": 73.0833,
+          "median_rank": 1,
+          "mean_rank": 5.6046
+        },
+        "image_to_text": {
+          "R@1": 82.9,
+          "R@5": 96.4,
+          "R@10": 99.0,
+          "MRR": 88.664,
+          "median_rank": 1,
+          "mean_rank": 1.682
+        }
+      },
+      "delta_vs_E1": {
+        "text_to_image": {
+          "R@1": 0.06,
+          "R@5": -0.7,
+          "R@10": -0.72,
+          "MRR": -0.2685
+        },
+        "image_to_text": {
+          "R@1": 0.6,
+          "R@5": 0.4,
+          "R@10": 0.9,
+          "MRR": 0.2875
+        }
+      },
+      "top50_recall": {
+        "text_to_image": 98.1,
+        "image_to_text": 99.8
+      },
+      "result_path": "results\\data\\checkpoints\\E2_valid_step_019000.json"
+    },
+    {
+      "checkpoint": "experiments\\E2\\bce_long100\\checkpoints\\step_014000.pt",
+      "mean_recall": 86.4433,
+      "metrics": {
+        "count": {
+          "images": 1000,
+          "texts": 5000,
+          "average_captions_per_image": 5.0
+        },
+        "text_to_image": {
+          "R@1": 62.76,
+          "R@5": 86.06,
+          "R@10": 91.44,
+          "MRR": 73.1905,
+          "median_rank": 1,
+          "mean_rank": 5.5638
+        },
+        "image_to_text": {
+          "R@1": 83.6,
+          "R@5": 96.1,
+          "R@10": 98.7,
+          "MRR": 89.0965,
+          "median_rank": 1,
+          "mean_rank": 1.675
+        }
+      },
+      "delta_vs_E1": {
+        "text_to_image": {
+          "R@1": 0.02,
+          "R@5": -0.66,
+          "R@10": -0.86,
+          "MRR": -0.1613
+        },
+        "image_to_text": {
+          "R@1": 1.3,
+          "R@5": 0.1,
+          "R@10": 0.6,
+          "MRR": 0.72
+        }
+      },
+      "top50_recall": {
+        "text_to_image": 98.1,
+        "image_to_text": 99.8
+      },
+      "result_path": "results\\data\\checkpoints\\E2_valid_step_014000.json"
+    },
+    {
+      "checkpoint": "experiments\\E2\\bce_long100\\checkpoints\\step_008000.pt",
+      "mean_recall": 86.3633,
+      "metrics": {
+        "count": {
+          "images": 1000,
+          "texts": 5000,
+          "average_captions_per_image": 5.0
+        },
+        "text_to_image": {
+          "R@1": 62.34,
+          "R@5": 86.1,
+          "R@10": 91.84,
+          "MRR": 72.8905,
+          "median_rank": 1,
+          "mean_rank": 5.5758
+        },
+        "image_to_text": {
+          "R@1": 83.0,
+          "R@5": 96.8,
+          "R@10": 98.1,
+          "MRR": 88.7911,
+          "median_rank": 1,
+          "mean_rank": 1.727
+        }
+      },
+      "delta_vs_E1": {
+        "text_to_image": {
+          "R@1": -0.4,
+          "R@5": -0.62,
+          "R@10": -0.46,
+          "MRR": -0.4613
+        },
+        "image_to_text": {
+          "R@1": 0.7,
+          "R@5": 0.8,
+          "R@10": 0.0,
+          "MRR": 0.4146
+        }
+      },
+      "top50_recall": {
+        "text_to_image": 98.1,
+        "image_to_text": 99.8
+      },
+      "result_path": "results\\data\\checkpoints\\E2_valid_step_008000.json"
+    },
+    {
+      "checkpoint": "experiments\\E2\\bce_long100\\checkpoints\\step_017000.pt",
+      "mean_recall": 86.3633,
+      "metrics": {
+        "count": {
+          "images": 1000,
+          "texts": 5000,
+          "average_captions_per_image": 5.0
+        },
+        "text_to_image": {
+          "R@1": 62.7,
+          "R@5": 86.12,
+          "R@10": 91.46,
+          "MRR": 73.0668,
+          "median_rank": 1,
+          "mean_rank": 5.5964
+        },
+        "image_to_text": {
+          "R@1": 82.6,
+          "R@5": 96.6,
+          "R@10": 98.7,
+          "MRR": 88.4279,
+          "median_rank": 1,
+          "mean_rank": 1.705
+        }
+      },
+      "delta_vs_E1": {
+        "text_to_image": {
+          "R@1": -0.04,
+          "R@5": -0.6,
+          "R@10": -0.84,
+          "MRR": -0.285
+        },
+        "image_to_text": {
+          "R@1": 0.3,
+          "R@5": 0.6,
+          "R@10": 0.6,
+          "MRR": 0.0514
+        }
+      },
+      "top50_recall": {
+        "text_to_image": 98.1,
+        "image_to_text": 99.8
+      },
+      "result_path": "results\\data\\checkpoints\\E2_valid_step_017000.json"
+    },
+    {
+      "checkpoint": "experiments\\E2\\bce_long100\\checkpoints\\final.pt",
+      "mean_recall": 86.3633,
+      "metrics": {
+        "count": {
+          "images": 1000,
+          "texts": 5000,
+          "average_captions_per_image": 5.0
+        },
+        "text_to_image": {
+          "R@1": 62.48,
+          "R@5": 85.62,
+          "R@10": 91.48,
+          "MRR": 72.7789,
+          "median_rank": 1,
+          "mean_rank": 5.6374
+        },
+        "image_to_text": {
+          "R@1": 83.1,
+          "R@5": 96.6,
+          "R@10": 98.9,
+          "MRR": 88.9056,
+          "median_rank": 1,
+          "mean_rank": 1.676
+        }
+      },
+      "delta_vs_E1": {
+        "text_to_image": {
+          "R@1": -0.26,
+          "R@5": -1.1,
+          "R@10": -0.82,
+          "MRR": -0.5729
+        },
+        "image_to_text": {
+          "R@1": 0.8,
+          "R@5": 0.6,
+          "R@10": 0.8,
+          "MRR": 0.5291
+        }
+      },
+      "top50_recall": {
+        "text_to_image": 98.1,
+        "image_to_text": 99.8
+      },
+      "result_path": "results\\data\\checkpoints\\E2_valid_final.json"
+    },
+    {
+      "checkpoint": "experiments\\E2\\bce_long100\\checkpoints\\step_011000.pt",
+      "mean_recall": 86.3533,
+      "metrics": {
+        "count": {
+          "images": 1000,
+          "texts": 5000,
+          "average_captions_per_image": 5.0
+        },
+        "text_to_image": {
+          "R@1": 62.86,
+          "R@5": 86.0,
+          "R@10": 91.66,
+          "MRR": 73.1862,
+          "median_rank": 1,
+          "mean_rank": 5.5908
+        },
+        "image_to_text": {
+          "R@1": 83.1,
+          "R@5": 96.2,
+          "R@10": 98.3,
+          "MRR": 88.7756,
+          "median_rank": 1,
+          "mean_rank": 1.74
+        }
+      },
+      "delta_vs_E1": {
+        "text_to_image": {
+          "R@1": 0.12,
+          "R@5": -0.72,
+          "R@10": -0.64,
+          "MRR": -0.1656
+        },
+        "image_to_text": {
+          "R@1": 0.8,
+          "R@5": 0.2,
+          "R@10": 0.2,
+          "MRR": 0.3991
+        }
+      },
+      "top50_recall": {
+        "text_to_image": 98.1,
+        "image_to_text": 99.8
+      },
+      "result_path": "results\\data\\checkpoints\\E2_valid_step_011000.json"
+    },
+    {
+      "checkpoint": "experiments\\E2\\bce_long100\\checkpoints\\step_021000.pt",
+      "mean_recall": 86.3533,
+      "metrics": {
+        "count": {
+          "images": 1000,
+          "texts": 5000,
+          "average_captions_per_image": 5.0
+        },
+        "text_to_image": {
+          "R@1": 63.0,
+          "R@5": 86.0,
+          "R@10": 91.42,
+          "MRR": 73.112,
+          "median_rank": 1,
+          "mean_rank": 5.617
+        },
+        "image_to_text": {
+          "R@1": 82.4,
+          "R@5": 96.6,
+          "R@10": 98.7,
+          "MRR": 88.3585,
+          "median_rank": 1,
+          "mean_rank": 1.683
+        }
+      },
+      "delta_vs_E1": {
+        "text_to_image": {
+          "R@1": 0.26,
+          "R@5": -0.72,
+          "R@10": -0.88,
+          "MRR": -0.2398
+        },
+        "image_to_text": {
+          "R@1": 0.1,
+          "R@5": 0.6,
+          "R@10": 0.6,
+          "MRR": -0.018
+        }
+      },
+      "top50_recall": {
+        "text_to_image": 98.1,
+        "image_to_text": 99.8
+      },
+      "result_path": "results\\data\\checkpoints\\E2_valid_step_021000.json"
+    },
+    {
+      "checkpoint": "experiments\\E2\\bce_long100\\checkpoints\\step_022000.pt",
+      "mean_recall": 86.3467,
+      "metrics": {
+        "count": {
+          "images": 1000,
+          "texts": 5000,
+          "average_captions_per_image": 5.0
+        },
+        "text_to_image": {
+          "R@1": 62.5,
+          "R@5": 86.14,
+          "R@10": 91.64,
+          "MRR": 72.9656,
+          "median_rank": 1,
+          "mean_rank": 5.5866
+        },
+        "image_to_text": {
+          "R@1": 82.7,
+          "R@5": 96.3,
+          "R@10": 98.8,
+          "MRR": 88.6982,
+          "median_rank": 1,
+          "mean_rank": 1.697
+        }
+      },
+      "delta_vs_E1": {
+        "text_to_image": {
+          "R@1": -0.24,
+          "R@5": -0.58,
+          "R@10": -0.66,
+          "MRR": -0.3862
+        },
+        "image_to_text": {
+          "R@1": 0.4,
+          "R@5": 0.3,
+          "R@10": 0.7,
+          "MRR": 0.3217
+        }
+      },
+      "top50_recall": {
+        "text_to_image": 98.1,
+        "image_to_text": 99.8
+      },
+      "result_path": "results\\data\\checkpoints\\E2_valid_step_022000.json"
+    },
+    {
+      "checkpoint": "experiments\\E2\\bce_long100\\checkpoints\\step_023000.pt",
+      "mean_recall": 86.29,
+      "metrics": {
+        "count": {
+          "images": 1000,
+          "texts": 5000,
+          "average_captions_per_image": 5.0
+        },
+        "text_to_image": {
+          "R@1": 62.42,
+          "R@5": 85.88,
+          "R@10": 91.54,
+          "MRR": 72.7986,
+          "median_rank": 1,
+          "mean_rank": 5.6164
+        },
+        "image_to_text": {
+          "R@1": 83.1,
+          "R@5": 95.9,
+          "R@10": 98.9,
+          "MRR": 88.7535,
+          "median_rank": 1,
+          "mean_rank": 1.701
+        }
+      },
+      "delta_vs_E1": {
+        "text_to_image": {
+          "R@1": -0.32,
+          "R@5": -0.84,
+          "R@10": -0.76,
+          "MRR": -0.5532
+        },
+        "image_to_text": {
+          "R@1": 0.8,
+          "R@5": -0.1,
+          "R@10": 0.8,
+          "MRR": 0.377
+        }
+      },
+      "top50_recall": {
+        "text_to_image": 98.1,
+        "image_to_text": 99.8
+      },
+      "result_path": "results\\data\\checkpoints\\E2_valid_step_023000.json"
+    },
+    {
+      "checkpoint": "experiments\\E2\\bce_long100\\checkpoints\\step_010000.pt",
+      "mean_recall": 86.2733,
+      "metrics": {
+        "count": {
+          "images": 1000,
+          "texts": 5000,
+          "average_captions_per_image": 5.0
+        },
+        "text_to_image": {
+          "R@1": 62.76,
+          "R@5": 85.88,
+          "R@10": 91.7,
+          "MRR": 73.1217,
+          "median_rank": 1,
+          "mean_rank": 5.5832
+        },
+        "image_to_text": {
+          "R@1": 82.8,
+          "R@5": 96.0,
+          "R@10": 98.5,
+          "MRR": 88.4615,
+          "median_rank": 1,
+          "mean_rank": 1.743
+        }
+      },
+      "delta_vs_E1": {
+        "text_to_image": {
+          "R@1": 0.02,
+          "R@5": -0.84,
+          "R@10": -0.6,
+          "MRR": -0.2301
+        },
+        "image_to_text": {
+          "R@1": 0.5,
+          "R@5": 0.0,
+          "R@10": 0.4,
+          "MRR": 0.085
+        }
+      },
+      "top50_recall": {
+        "text_to_image": 98.1,
+        "image_to_text": 99.8
+      },
+      "result_path": "results\\data\\checkpoints\\E2_valid_step_010000.json"
+    },
+    {
+      "checkpoint": "experiments\\E2\\bce_long100\\checkpoints\\step_020000.pt",
+      "mean_recall": 86.2633,
+      "metrics": {
+        "count": {
+          "images": 1000,
+          "texts": 5000,
+          "average_captions_per_image": 5.0
+        },
+        "text_to_image": {
+          "R@1": 62.66,
+          "R@5": 85.58,
+          "R@10": 91.64,
+          "MRR": 73.0262,
+          "median_rank": 1,
+          "mean_rank": 5.5938
+        },
+        "image_to_text": {
+          "R@1": 82.7,
+          "R@5": 96.1,
+          "R@10": 98.9,
+          "MRR": 88.5029,
+          "median_rank": 1,
+          "mean_rank": 1.689
+        }
+      },
+      "delta_vs_E1": {
+        "text_to_image": {
+          "R@1": -0.08,
+          "R@5": -1.14,
+          "R@10": -0.66,
+          "MRR": -0.3256
+        },
+        "image_to_text": {
+          "R@1": 0.4,
+          "R@5": 0.1,
+          "R@10": 0.8,
+          "MRR": 0.1264
+        }
+      },
+      "top50_recall": {
+        "text_to_image": 98.1,
+        "image_to_text": 99.8
+      },
+      "result_path": "results\\data\\checkpoints\\E2_valid_step_020000.json"
+    },
+    {
+      "checkpoint": "experiments\\E2\\bce_long100\\checkpoints\\step_012000.pt",
+      "mean_recall": 86.24,
+      "metrics": {
+        "count": {
+          "images": 1000,
+          "texts": 5000,
+          "average_captions_per_image": 5.0
+        },
+        "text_to_image": {
+          "R@1": 62.78,
+          "R@5": 85.96,
+          "R@10": 91.7,
+          "MRR": 73.1425,
+          "median_rank": 1,
+          "mean_rank": 5.5766
+        },
+        "image_to_text": {
+          "R@1": 82.5,
+          "R@5": 96.0,
+          "R@10": 98.5,
+          "MRR": 88.4053,
+          "median_rank": 1,
+          "mean_rank": 1.721
+        }
+      },
+      "delta_vs_E1": {
+        "text_to_image": {
+          "R@1": 0.04,
+          "R@5": -0.76,
+          "R@10": -0.6,
+          "MRR": -0.2093
+        },
+        "image_to_text": {
+          "R@1": 0.2,
+          "R@5": 0.0,
+          "R@10": 0.4,
+          "MRR": 0.0288
+        }
+      },
+      "top50_recall": {
+        "text_to_image": 98.1,
+        "image_to_text": 99.8
+      },
+      "result_path": "results\\data\\checkpoints\\E2_valid_step_012000.json"
+    },
+    {
+      "checkpoint": "experiments\\E2\\bce_long100\\checkpoints\\step_009000.pt",
+      "mean_recall": 86.15,
+      "metrics": {
+        "count": {
+          "images": 1000,
+          "texts": 5000,
+          "average_captions_per_image": 5.0
+        },
+        "text_to_image": {
+          "R@1": 62.34,
+          "R@5": 86.04,
+          "R@10": 91.72,
+          "MRR": 72.9693,
+          "median_rank": 1,
+          "mean_rank": 5.5592
+        },
+        "image_to_text": {
+          "R@1": 82.5,
+          "R@5": 96.2,
+          "R@10": 98.1,
+          "MRR": 88.4124,
+          "median_rank": 1,
+          "mean_rank": 1.743
+        }
+      },
+      "delta_vs_E1": {
+        "text_to_image": {
+          "R@1": -0.4,
+          "R@5": -0.68,
+          "R@10": -0.58,
+          "MRR": -0.3825
+        },
+        "image_to_text": {
+          "R@1": 0.2,
+          "R@5": 0.2,
+          "R@10": 0.0,
+          "MRR": 0.0359
+        }
+      },
+      "top50_recall": {
+        "text_to_image": 98.1,
+        "image_to_text": 99.8
+      },
+      "result_path": "results\\data\\checkpoints\\E2_valid_step_009000.json"
+    },
+    {
+      "checkpoint": "experiments\\E2\\bce_long100\\checkpoints\\step_005000.pt",
+      "mean_recall": 86.0933,
+      "metrics": {
+        "count": {
+          "images": 1000,
+          "texts": 5000,
+          "average_captions_per_image": 5.0
+        },
+        "text_to_image": {
+          "R@1": 62.16,
+          "R@5": 86.12,
+          "R@10": 91.88,
+          "MRR": 72.6987,
+          "median_rank": 1,
+          "mean_rank": 5.5922
+        },
+        "image_to_text": {
+          "R@1": 82.0,
+          "R@5": 96.1,
+          "R@10": 98.3,
+          "MRR": 88.0569,
+          "median_rank": 1,
+          "mean_rank": 1.756
+        }
+      },
+      "delta_vs_E1": {
+        "text_to_image": {
+          "R@1": -0.58,
+          "R@5": -0.6,
+          "R@10": -0.42,
+          "MRR": -0.6531
+        },
+        "image_to_text": {
+          "R@1": -0.3,
+          "R@5": 0.1,
+          "R@10": 0.2,
+          "MRR": -0.3196
+        }
+      },
+      "top50_recall": {
+        "text_to_image": 98.1,
+        "image_to_text": 99.8
+      },
+      "result_path": "results\\data\\checkpoints\\E2_valid_step_005000.json"
+    },
+    {
+      "checkpoint": "experiments\\E2\\bce_long100\\checkpoints\\step_007000.pt",
+      "mean_recall": 86.02,
+      "metrics": {
+        "count": {
+          "images": 1000,
+          "texts": 5000,
+          "average_captions_per_image": 5.0
+        },
+        "text_to_image": {
+          "R@1": 61.74,
+          "R@5": 85.9,
+          "R@10": 91.58,
+          "MRR": 72.3751,
+          "median_rank": 1,
+          "mean_rank": 5.6522
+        },
+        "image_to_text": {
+          "R@1": 82.8,
+          "R@5": 96.0,
+          "R@10": 98.1,
+          "MRR": 88.4912,
+          "median_rank": 1,
+          "mean_rank": 1.79
+        }
+      },
+      "delta_vs_E1": {
+        "text_to_image": {
+          "R@1": -1.0,
+          "R@5": -0.82,
+          "R@10": -0.72,
+          "MRR": -0.9767
+        },
+        "image_to_text": {
+          "R@1": 0.5,
+          "R@5": 0.0,
+          "R@10": 0.0,
+          "MRR": 0.1147
+        }
+      },
+      "top50_recall": {
+        "text_to_image": 98.1,
+        "image_to_text": 99.8
+      },
+      "result_path": "results\\data\\checkpoints\\E2_valid_step_007000.json"
+    },
+    {
+      "checkpoint": "experiments\\E2\\bce_long100\\checkpoints\\step_006000.pt",
+      "mean_recall": 85.9333,
+      "metrics": {
+        "count": {
+          "images": 1000,
+          "texts": 5000,
+          "average_captions_per_image": 5.0
+        },
+        "text_to_image": {
+          "R@1": 62.26,
+          "R@5": 86.18,
+          "R@10": 91.66,
+          "MRR": 72.8424,
+          "median_rank": 1,
+          "mean_rank": 5.5914
+        },
+        "image_to_text": {
+          "R@1": 82.1,
+          "R@5": 95.6,
+          "R@10": 97.8,
+          "MRR": 88.094,
+          "median_rank": 1,
+          "mean_rank": 1.798
+        }
+      },
+      "delta_vs_E1": {
+        "text_to_image": {
+          "R@1": -0.48,
+          "R@5": -0.54,
+          "R@10": -0.64,
+          "MRR": -0.5094
+        },
+        "image_to_text": {
+          "R@1": -0.2,
+          "R@5": -0.4,
+          "R@10": -0.3,
+          "MRR": -0.2825
+        }
+      },
+      "top50_recall": {
+        "text_to_image": 98.1,
+        "image_to_text": 99.8
+      },
+      "result_path": "results\\data\\checkpoints\\E2_valid_step_006000.json"
+    },
+    {
+      "checkpoint": "experiments\\E2\\bce_long100\\checkpoints\\step_004000.pt",
+      "mean_recall": 85.6033,
+      "metrics": {
+        "count": {
+          "images": 1000,
+          "texts": 5000,
+          "average_captions_per_image": 5.0
+        },
+        "text_to_image": {
+          "R@1": 61.64,
+          "R@5": 85.84,
+          "R@10": 91.84,
+          "MRR": 72.3154,
+          "median_rank": 1,
+          "mean_rank": 5.6334
+        },
+        "image_to_text": {
+          "R@1": 80.6,
+          "R@5": 95.7,
+          "R@10": 98.0,
+          "MRR": 87.2043,
+          "median_rank": 1,
+          "mean_rank": 1.804
+        }
+      },
+      "delta_vs_E1": {
+        "text_to_image": {
+          "R@1": -1.1,
+          "R@5": -0.88,
+          "R@10": -0.46,
+          "MRR": -1.0364
+        },
+        "image_to_text": {
+          "R@1": -1.7,
+          "R@5": -0.3,
+          "R@10": -0.1,
+          "MRR": -1.1722
+        }
+      },
+      "top50_recall": {
+        "text_to_image": 98.1,
+        "image_to_text": 99.8
+      },
+      "result_path": "results\\data\\checkpoints\\E2_valid_step_004000.json"
+    },
+    {
+      "checkpoint": "experiments\\E2\\bce_long100\\checkpoints\\step_003000.pt",
+      "mean_recall": 85.0667,
+      "metrics": {
+        "count": {
+          "images": 1000,
+          "texts": 5000,
+          "average_captions_per_image": 5.0
+        },
+        "text_to_image": {
+          "R@1": 60.68,
+          "R@5": 85.34,
+          "R@10": 91.58,
+          "MRR": 71.6382,
+          "median_rank": 1,
+          "mean_rank": 5.714
+        },
+        "image_to_text": {
+          "R@1": 79.5,
+          "R@5": 95.2,
+          "R@10": 98.1,
+          "MRR": 86.591,
+          "median_rank": 1,
+          "mean_rank": 1.836
+        }
+      },
+      "delta_vs_E1": {
+        "text_to_image": {
+          "R@1": -2.06,
+          "R@5": -1.38,
+          "R@10": -0.72,
+          "MRR": -1.7136
+        },
+        "image_to_text": {
+          "R@1": -2.8,
+          "R@5": -0.8,
+          "R@10": 0.0,
+          "MRR": -1.7855
+        }
+      },
+      "top50_recall": {
+        "text_to_image": 98.1,
+        "image_to_text": 99.8
+      },
+      "result_path": "results\\data\\checkpoints\\E2_valid_step_003000.json"
+    },
+    {
+      "checkpoint": "experiments\\E2\\bce_long100\\checkpoints\\step_002000.pt",
+      "mean_recall": 84.4133,
+      "metrics": {
+        "count": {
+          "images": 1000,
+          "texts": 5000,
+          "average_captions_per_image": 5.0
+        },
+        "text_to_image": {
+          "R@1": 59.38,
+          "R@5": 84.82,
+          "R@10": 91.18,
+          "MRR": 70.5889,
+          "median_rank": 1,
+          "mean_rank": 5.8508
+        },
+        "image_to_text": {
+          "R@1": 77.9,
+          "R@5": 94.9,
+          "R@10": 98.3,
+          "MRR": 85.3232,
+          "median_rank": 1,
+          "mean_rank": 1.903
+        }
+      },
+      "delta_vs_E1": {
+        "text_to_image": {
+          "R@1": -3.36,
+          "R@5": -1.9,
+          "R@10": -1.12,
+          "MRR": -2.7629
+        },
+        "image_to_text": {
+          "R@1": -4.4,
+          "R@5": -1.1,
+          "R@10": 0.2,
+          "MRR": -3.0533
+        }
+      },
+      "top50_recall": {
+        "text_to_image": 98.1,
+        "image_to_text": 99.8
+      },
+      "result_path": "results\\data\\checkpoints\\E2_valid_step_002000.json"
+    },
+    {
+      "checkpoint": "experiments\\E2\\bce_long100\\checkpoints\\step_001000.pt",
+      "mean_recall": 82.03,
+      "metrics": {
+        "count": {
+          "images": 1000,
+          "texts": 5000,
+          "average_captions_per_image": 5.0
+        },
+        "text_to_image": {
+          "R@1": 56.5,
+          "R@5": 82.16,
+          "R@10": 89.42,
+          "MRR": 68.0546,
+          "median_rank": 1,
+          "mean_rank": 6.289
+        },
+        "image_to_text": {
+          "R@1": 74.1,
+          "R@5": 92.4,
+          "R@10": 97.6,
+          "MRR": 82.2133,
+          "median_rank": 1,
+          "mean_rank": 2.128
+        }
+      },
+      "delta_vs_E1": {
+        "text_to_image": {
+          "R@1": -6.24,
+          "R@5": -4.56,
+          "R@10": -2.88,
+          "MRR": -5.2972
+        },
+        "image_to_text": {
+          "R@1": -8.2,
+          "R@5": -3.6,
+          "R@10": -0.5,
+          "MRR": -6.1632
+        }
+      },
+      "top50_recall": {
+        "text_to_image": 98.1,
+        "image_to_text": 99.8
+      },
+      "result_path": "results\\data\\checkpoints\\E2_valid_step_001000.json"
+    }
+  ]
+}

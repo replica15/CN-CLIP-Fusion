@@ -1,0 +1,129 @@
+{
+  "experiment": "E6-structured-attribute-fusion",
+  "status": "rejected",
+  "selection_split": "valid",
+  "test_evaluated": false,
+  "test_not_evaluated_reason": "The valid-only selection chose beta=0, so E6 reduces exactly to E5.",
+  "attribute_method": {
+    "source": "each caption independently",
+    "categories": [
+      "color",
+      "scene",
+      "person",
+      "animal",
+      "object",
+      "action",
+      "pattern",
+      "quantity"
+    ],
+    "encoder": "E1 text LoRA",
+    "lexicon_version": "handcrafted-v1",
+    "fallback": "original caption when no category matches"
+  },
+  "attribute_coverage": {
+    "42": 94.89999999999999,
+    "43": 94.89999999999999,
+    "44": 94.89999999999999
+  },
+  "selection_metric": "mean over seeds of bidirectional R@1/R@5/R@10 macro recall",
+  "selected_attribute_weight": 0.0,
+  "pure_e5_mean_macro_recall": 88.3211,
+  "best_nonzero_weight": {
+    "attribute_weight": 0.05,
+    "mean_macro_recall": 88.3144,
+    "direction_scores": {
+      "text_to_image": 82.44,
+      "image_to_text": 94.1889
+    },
+    "macro_delta_vs_pure_e5": -0.0067
+  },
+  "lowest_nonzero_probe": {
+    "attribute_weight": 0.05,
+    "mean_macro_recall": 88.3144,
+    "direction_scores": {
+      "text_to_image": 82.44,
+      "image_to_text": 94.1889
+    },
+    "macro_delta_vs_pure_e5": -0.0067
+  },
+  "low_weight_seed_macro_deltas": {
+    "42": -0.07,
+    "43": 0.0167,
+    "44": 0.0333
+  },
+  "curve": [
+    {
+      "attribute_weight": 0.0,
+      "mean_macro_recall": 88.3211,
+      "direction_scores": {
+        "text_to_image": 82.5089,
+        "image_to_text": 94.1333
+      },
+      "macro_delta_vs_pure_e5": 0.0
+    },
+    {
+      "attribute_weight": 0.05,
+      "mean_macro_recall": 88.3144,
+      "direction_scores": {
+        "text_to_image": 82.44,
+        "image_to_text": 94.1889
+      },
+      "macro_delta_vs_pure_e5": -0.0067
+    },
+    {
+      "attribute_weight": 0.1,
+      "mean_macro_recall": 88.2222,
+      "direction_scores": {
+        "text_to_image": 82.3222,
+        "image_to_text": 94.1222
+      },
+      "macro_delta_vs_pure_e5": -0.0989
+    },
+    {
+      "attribute_weight": 0.2,
+      "mean_macro_recall": 88.0522,
+      "direction_scores": {
+        "text_to_image": 82.0933,
+        "image_to_text": 94.0111
+      },
+      "macro_delta_vs_pure_e5": -0.2689
+    },
+    {
+      "attribute_weight": 0.3,
+      "mean_macro_recall": 87.6178,
+      "direction_scores": {
+        "text_to_image": 81.7244,
+        "image_to_text": 93.5111
+      },
+      "macro_delta_vs_pure_e5": -0.7033
+    },
+    {
+      "attribute_weight": 0.5,
+      "mean_macro_recall": 86.6467,
+      "direction_scores": {
+        "text_to_image": 80.8267,
+        "image_to_text": 92.4667
+      },
+      "macro_delta_vs_pure_e5": -1.6744
+    },
+    {
+      "attribute_weight": 0.75,
+      "mean_macro_recall": 85.13,
+      "direction_scores": {
+        "text_to_image": 79.2822,
+        "image_to_text": 90.9778
+      },
+      "macro_delta_vs_pure_e5": -3.1911
+    },
+    {
+      "attribute_weight": 1.0,
+      "mean_macro_recall": 82.9956,
+      "direction_scores": {
+        "text_to_image": 76.5578,
+        "image_to_text": 89.4333
+      },
+      "macro_delta_vs_pure_e5": -5.3255
+    }
+  ],
+  "decision": "Keep E5 as the main method. Structured attribute residuals are rejected because every nonzero global weight fails to improve three-seed validation macro recall."
+}

@@ -1,0 +1,77 @@
+{
+  "experiment": "E2-top50-bce",
+  "split": "valid",
+  "checkpoint": "experiments\\E2\\bce_long100\\checkpoints\\final.pt",
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "image_cache": "D:\\codex file\\2026-12-01\\new-chat-3\\outputs\\CN-CLIP-Fusion\\experiments\\E1\\valid_image_features.npz",
+  "text_cache": "D:\\codex file\\2026-12-01\\new-chat-3\\outputs\\CN-CLIP-Fusion\\experiments\\E2\\valid_e1_text_features.npz",
+  "top50_recall": {
+    "text_to_image": 98.1,
+    "image_to_text": 99.8
+  },
+  "baseline": {
+    "count": {
+      "images": 1000,
+      "texts": 5000,
+      "average_captions_per_image": 5.0
+    },
+    "text_to_image": {
+      "R@1": 62.72,
+      "R@5": 86.72,
+      "R@10": 92.32,
+      "MRR": 73.342,
+      "median_rank": 1,
+      "mean_rank": 5.4012
+    },
+    "image_to_text": {
+      "R@1": 82.4,
+      "R@5": 96.0,
+      "R@10": 98.1,
+      "MRR": 88.4348,
+      "median_rank": 1,
+      "mean_rank": 1.727
+    }
+  },
+  "comparison_reference": "E1 official metrics",
+  "reranked": {
+    "count": {
+      "images": 1000,
+      "texts": 5000,
+      "average_captions_per_image": 5.0
+    },
+    "text_to_image": {
+      "R@1": 62.48,
+      "R@5": 85.62,
+      "R@10": 91.48,
+      "MRR": 72.7789,
+      "median_rank": 1,
+      "mean_rank": 5.6374
+    },
+    "image_to_text": {
+      "R@1": 83.1,
+      "R@5": 96.6,
+      "R@10": 98.9,
+      "MRR": 88.9056,
+      "median_rank": 1,
+      "mean_rank": 1.676
+    }
+  },
+  "delta_vs_E1": {
+    "text_to_image": {
+      "R@1": -0.26,
+      "R@5": -1.1,
+      "R@10": -0.82,
+      "MRR": -0.5729
+    },
+    "image_to_text": {
+      "R@1": 0.8,
+      "R@5": 0.6,
+      "R@10": 0.8,
+      "MRR": 0.5291
+    }
+  },
+  "elapsed_seconds": 1.803,
+  "peak_allocated_mib": 152.0,
+  "peak_reserved_mib": 166.0
+}
